@@ -409,6 +409,74 @@ legend { font-size: .84rem; color: var(--muted); font-weight: 600; margin-bottom
 .steps { padding-left: 18px; color: var(--muted); font-size: .86rem; display: flex; flex-direction: column; gap: 4px; margin: 10px 0 0; }
 .status-line { font-size: .84rem; margin-top: 10px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Match-Badge ---------- */
+.badge.match { top: 8px; right: 8px; color: var(--good); border: 1px solid rgba(61, 220, 151, .35); }
+.badge.match.mid { color: var(--warn); border-color: rgba(255, 204, 102, .32); }
+.badge.match.wild { color: #9ec5ff; border-color: rgba(106, 168, 255, .38); }
+.badge.score-low { top: 34px; right: 8px; color: var(--warn); }
+
+/* ---------- Streaming-Brücke ---------- */
+.plat-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-size: .72rem; font-weight: 800; background: rgba(255, 255, 255, .07); border: 1px solid var(--line2); color: var(--text); letter-spacing: .01em; }
+.plat-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--plat, var(--accent)); }
+.plat-picker { display: flex; flex-wrap: wrap; gap: 6px; }
+.plat-opt { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: .8rem; font-weight: 700; cursor: pointer; transition: .14s; }
+.plat-opt:hover { border-color: var(--line2); color: var(--text); }
+.plat-opt.on { background: color-mix(in srgb, var(--plat, #ff6b5b) 22%, var(--surface)); border-color: var(--plat, var(--accent)); color: var(--text); }
+.bridge-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 14px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--plat, #ff6b5b) 55%, transparent); background: color-mix(in srgb, var(--plat, #ff6b5b) 22%, var(--surface2)); color: var(--text); font-weight: 750; font-size: .86rem; cursor: pointer; text-decoration: none; transition: filter .15s, transform .1s; }
+.bridge-cta:hover { filter: brightness(1.15); }
+.bridge-cta:active { transform: scale(.97); }
+.bridge-cta.sm { padding: 6px 10px; font-size: .79rem; border-radius: 9px; }
+.time-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.time-input { width: 96px; padding: 7px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg2); text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; font-size: .88rem; }
+.time-input:focus { outline: none; border-color: var(--accent); }
+.cont-card { scroll-snap-align: start; display: flex; gap: 12px; padding: 13px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); min-width: 300px; }
+.cont-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+
+/* ---------- TikTok-Style „Für dich“-Feed ---------- */
+.fyp-shell { max-width: 640px; margin: 4px auto 0; }
+.fyp-card { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--line2); background: var(--surface); box-shadow: 0 22px 54px rgba(0, 0, 0, .55); transition: transform .22s ease, opacity .22s ease; touch-action: pan-y; }
+.fyp-card.swipe-left { transform: translateX(-42px) rotate(-2.5deg); opacity: .25; }
+.fyp-card.swipe-right { transform: translateX(42px) rotate(2.5deg); opacity: .25; }
+.fyp-bg { position: absolute; inset: -30px; z-index: 0; overflow: hidden; }
+.fyp-bg img { width: 100%; height: 100%; object-fit: cover; filter: blur(28px) saturate(1.3) brightness(.36); transform: scale(1.1); }
+.fyp-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 12, 17, .28) 0%, rgba(10, 12, 17, .82) 52%, rgba(10, 12, 17, .97) 100%); }
+.fyp-inner { position: relative; z-index: 2; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.fyp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.fyp-live { display: inline-flex; align-items: center; gap: 6px; font-size: .74rem; font-weight: 750; color: var(--muted); background: rgba(10, 12, 17, .55); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; }
+.fyp-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--good); display: inline-block; }
+.fyp-main { display: grid; grid-template-columns: 165px 1fr; gap: 18px; align-items: start; }
+.fyp-poster { position: relative; aspect-ratio: 2 / 3; border-radius: 14px; overflow: hidden; background: var(--surface2); box-shadow: 0 14px 36px rgba(0, 0, 0, .6); border: 1px solid rgba(255, 255, 255, .1); cursor: pointer; }
+.fyp-body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.fyp-body h3 { font-size: 1.38rem; line-height: 1.15; cursor: pointer; }
+.fyp-body h3:hover { color: var(--accent2); }
+.fyp-ov { color: #cfd5e2; font-size: .88rem; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.fyp-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, .08); }
+.fyp-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 11px 6px; border-radius: 14px; border: 1px solid var(--line2); background: rgba(16, 19, 26, .82); color: var(--text); font-weight: 750; font-size: .76rem; cursor: pointer; transition: transform .12s, background .15s, border-color .15s; }
+.fyp-btn b { font-size: 1.15rem; line-height: 1; }
+.fyp-btn:hover { background: var(--surface2); transform: translateY(-2px); }
+.fyp-btn:active { transform: scale(.95); }
+.fyp-btn.skip:hover { border-color: var(--bad); color: var(--bad); }
+.fyp-btn.save:hover { border-color: var(--info); color: var(--info); }
+.fyp-btn.watch { background: rgba(255, 107, 91, .18); border-color: rgba(255, 107, 91, .48); }
+.fyp-btn.watch:hover { background: rgba(255, 107, 91, .3); }
+.fyp-btn.love { background: rgba(61, 220, 151, .16); border-color: rgba(61, 220, 151, .45); color: var(--good); }
+.fyp-btn.love:hover { background: rgba(61, 220, 151, .28); }
+.fyp-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .78rem; color: var(--faint); flex-wrap: wrap; }
+@media (max-width: 560px) {
+  .fyp-main { grid-template-columns: 112px 1fr; gap: 14px; }
+  .fyp-inner { padding: 16px; }
+  .fyp-body h3 { font-size: 1.15rem; }
+  .fyp-actions { gap: 6px; }
+  .fyp-btn { padding: 10px 4px; font-size: .7rem; }
+}
+
+/* ---------- Interessen-Browser ---------- */
+.chip.toggle { cursor: pointer; transition: .14s; }
+.chip.toggle:hover { border-color: var(--line2); color: var(--text); }
+.chip.toggle.on { background: rgba(255, 107, 91, .18); border-color: var(--accent); color: var(--text); }
+.interest-group { margin-top: 16px; }
+.interest-group h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); margin-bottom: 8px; }
 </style>
 </head>
 <body>
@@ -437,110 +505,244 @@ legend { font-size: .84rem; color: var(--muted); font-weight: 600; margin-bottom
    1. KONSTANTEN & STAMMDATEN
    ========================================================================= */
 
-const SCHEMA_VERSION = 1;
-const STORAGE_KEY = 'cinematch.data.v1';      // Nutzerdaten (Profil, Liste, Interessen, eigene Titel)
-const TOKEN_KEY = 'cinematch.tmdbToken';      // TMDB-Schlüssel – bewusst getrennt, nie im Export
+const SCHEMA_VERSION = 2;
+const STORAGE_KEY = 'cinematch.data.v1';      // Nutzerdaten (Profil, Liste, Interessen, Streaming-Dienste, Signale)
 const CACHE_PREFIX = 'cinematch.cache:';      // API-Zwischenspeicher
 const CACHE_TTL = 6 * 60 * 60 * 1000;         // 6 Stunden
 const DAY = 24 * 60 * 60 * 1000;
-const TMDB_BASE = 'https://api.themoviedb.org/3';
-const TMDB_IMG = 'https://image.tmdb.org/t/p/';
+const TMDB_IMG = 'https://image.tmdb.org/t/p/'; // nur für ggf. bereits gespeicherte Poster-Pfade
 const TVMAZE_BASE = 'https://api.tvmaze.com';
 const ITUNES_BASE = 'https://itunes.apple.com';
-const FREE_KEY = 'cinematch.freeSources';     // kostenlose Quellen (iTunes/TVmaze) an/aus
+const ANILIST_BASE = 'https://graphql.anilist.co';
+const FREE_KEY = 'cinematch.freeSources';     // Online-Datenbanken an/aus
 const CURRENT_YEAR = new Date().getFullYear();
 
 const STATUS = { seen: 'Gesehen', paused: 'Pausiert', watchlist: 'Merkliste' };
 const STATUS_ICON = { seen: '✓', paused: '⏸', watchlist: '🔖' };
 
-/** Einheitliches Genre-Vokabular für Katalog und TMDB. */
-const GENRES = ['Action', 'Abenteuer', 'Animation', 'Komödie', 'Krimi', 'Doku', 'Drama', 'Familie', 'Fantasy',
-  'Historie', 'Horror', 'Musik', 'Mystery', 'Romantik', 'Sci-Fi', 'Thriller', 'Krieg', 'Western', 'Kinder',
-  'Reality', 'Politik', 'TV-Film', 'Soap', 'Talk', 'News'];
-const PICKABLE_GENRES = GENRES.slice(0, 20);
-
-/** TMDB-Genre-IDs (Film + Serie) → eigene Genre-Namen. Kombi-Genres werden aufgeteilt. */
-const TMDB_GENRES = {
-  28: ['Action'], 12: ['Abenteuer'], 16: ['Animation'], 35: ['Komödie'], 80: ['Krimi'], 99: ['Doku'],
-  18: ['Drama'], 10751: ['Familie'], 14: ['Fantasy'], 36: ['Historie'], 27: ['Horror'], 10402: ['Musik'],
-  9648: ['Mystery'], 10749: ['Romantik'], 878: ['Sci-Fi'], 10770: ['TV-Film'], 53: ['Thriller'],
-  10752: ['Krieg'], 37: ['Western'], 10759: ['Action', 'Abenteuer'], 10762: ['Kinder'], 10763: ['News'],
-  10764: ['Reality'], 10765: ['Sci-Fi', 'Fantasy'], 10766: ['Soap'], 10767: ['Talk'], 10768: ['Krieg', 'Politik'],
-};
-
-/** Begriffe, die bei Interessen als Genre erkannt werden (normalisiert, ohne Umlaute). */
-const GENRE_SYNONYMS = {
-  'krimi': 'Krimi', 'krimis': 'Krimi', 'crime': 'Krimi', 'sci fi': 'Sci-Fi', 'scifi': 'Sci-Fi',
-  'science fiction': 'Sci-Fi', 'komodie': 'Komödie', 'komodien': 'Komödie', 'comedy': 'Komödie',
-  'horror': 'Horror', 'grusel': 'Horror', 'action': 'Action', 'abenteuer': 'Abenteuer', 'adventure': 'Abenteuer',
-  'animation': 'Animation', 'anime': 'Animation', 'zeichentrick': 'Animation', 'doku': 'Doku', 'dokus': 'Doku',
-  'dokumentation': 'Doku', 'documentary': 'Doku', 'drama': 'Drama', 'familie': 'Familie', 'familienfilm': 'Familie',
-  'fantasy': 'Fantasy', 'historie': 'Historie', 'geschichte': 'Historie', 'history': 'Historie', 'musik': 'Musik',
-  'musical': 'Musik', 'mystery': 'Mystery', 'romantik': 'Romantik', 'romance': 'Romantik', 'liebesfilm': 'Romantik',
-  'thriller': 'Thriller', 'krieg': 'Krieg', 'kriegsfilm': 'Krieg', 'western': 'Western', 'kinder': 'Kinder',
-  'reality': 'Reality', 'politik': 'Politik',
-};
-
-/** Bekannte Reihen: Erkennung über den Titel, damit auch Online-Titel einer Reihe zugeordnet werden. */
-const FRANCHISES = [
-  { name: 'Marvel', re: /\b(marvel|avengers|iron ?man|thor|captain america|spider-?man|guardians of the galaxy|black panther|black widow|deadpool|x-men|wolverine|ant-man|doctor strange|loki|wandavision|hawkeye|she-hulk|hulk|thunderbolts|fantastic four|eternals|shang-chi|daredevil|venom|moon knight|ironheart|agatha)\b/i },
-  { name: 'DC', re: /\b(batman|superman|justice league|joker|aquaman|wonder woman|the flash|peacemaker|the penguin|suicide squad|shazam|black adam|blue beetle|supergirl|creature commandos)\b/i },
-  { name: 'Star Wars', re: /\b(star wars|mandalorian|andor|ahsoka|obi-wan|boba fett|skeleton crew|acolyte|rogue one)\b/i },
-  { name: 'John Wick', re: /\b(john wick|the continental)\b/i },
-  { name: 'Harry Potter', re: /(harry potter|phantastische tierwesen|fantastic beasts|hogwarts)/i },
-  { name: 'Herr der Ringe', re: /(herr der ringe|der hobbit|ringe der macht|lord of the rings|the hobbit|rings of power)/i },
-  { name: 'Game of Thrones', re: /(game of thrones|house of the dragon|knight of the seven kingdoms)/i },
-  { name: 'Star Trek', re: /star trek/i },
-  { name: 'James Bond', re: /(james bond|\b007\b)/i },
-  { name: 'Mission: Impossible', re: /mission:? impossible/i },
-  { name: 'Fast & Furious', re: /(fast (&|and) furious|\bfast x\b|hobbs (&|und) shaw)/i },
-  { name: 'Jurassic Park', re: /jurassic/i },
-  { name: 'Dune', re: /\bdune\b/i },
-  { name: 'Matrix', re: /\bmatrix\b/i },
-  { name: 'Alien', re: /(\baliens?\b|prometheus)/i },
-  { name: 'MonsterVerse', re: /(godzilla|\bkong\b)/i },
-  { name: 'Transformers', re: /transformers/i },
+/** Streaming-Dienste für die Brückenbauer-Funktion (öffnen auf dem iPhone direkt die jeweilige App via Universal Link). */
+const STREAMING_SERVICES = [
+  { id: 'netflix', name: 'Netflix', color: '#e50914', supportsQuery: true, url: q => `https://www.netflix.com/search?q=${encodeURIComponent(q)}` },
+  { id: 'disney', name: 'Disney+', color: '#0072d2', supportsQuery: false, url: () => 'https://www.disneyplus.com/search' },
+  { id: 'prime', name: 'Prime Video', color: '#00a8e1', supportsQuery: true, url: q => `https://www.primevideo.com/search/ref=atv_nb_sr?phrase=${encodeURIComponent(q)}` },
+  { id: 'apple', name: 'Apple TV+', color: '#d9dde7', supportsQuery: true, url: q => `https://tv.apple.com/de/search?term=${encodeURIComponent(q)}` },
+  { id: 'paramount', name: 'Paramount+', color: '#0064ff', supportsQuery: false, url: () => 'https://www.paramountplus.com/de/search/' },
+  { id: 'wow', name: 'WOW', color: '#00d4b4', supportsQuery: false, url: () => 'https://www.wowtv.de/suche' },
+  { id: 'rtl', name: 'RTL+', color: '#ff3b8d', supportsQuery: true, url: q => `https://plus.rtl.de/suche?q=${encodeURIComponent(q)}` },
+  { id: 'crunchyroll', name: 'Crunchyroll', color: '#f47521', supportsQuery: true, url: q => `https://www.crunchyroll.com/search?q=${encodeURIComponent(q)}` },
+  { id: 'joyn', name: 'Joyn', color: '#00e096', supportsQuery: true, url: q => `https://www.joyn.de/suche?q=${encodeURIComponent(q)}` },
+  { id: 'ard', name: 'ARD Mediathek', color: '#3d82ff', supportsQuery: true, url: q => `https://www.ardmediathek.de/suche/${encodeURIComponent(q)}` },
+  { id: 'zdf', name: 'ZDF Mediathek', color: '#fa7d19', supportsQuery: true, url: q => `https://www.zdf.de/suche?q=${encodeURIComponent(q)}` },
 ];
+const SERVICE_BY_ID = Object.fromEntries(STREAMING_SERVICES.map(s => [s.id, s]));
 
-const SUGGESTED_INTERESTS = ['Marvel', 'Star Wars', 'John Wick', 'DC', 'Harry Potter', 'Avengers', 'Krimi',
-  'Sci-Fi', 'Horror', 'Komödie', 'Thriller', 'Fantasy', 'Animation', 'Doku'];
+/** Alle Genres – vollständig auswählbar bei Interessen, Filtern und eigenen Titeln. */
+const GENRES = [
+  'Action', 'Abenteuer', 'Animation', 'Anime', 'Biographie', 'Doku', 'Drama', 'Familie', 'Fantasy',
+  'Historie', 'Horror', 'Katastrophen', 'Kinder', 'Komödie', 'Krieg', 'Krimi', 'Musik', 'Mystery',
+  'Politik', 'Reality', 'Romantik', 'Sci-Fi', 'Sport', 'Superhelden', 'Thriller', 'Western',
+];
+const PICKABLE_GENRES = GENRES;
 
-/** Beispielkatalog (≈25 bekannte Titel). tmdbId wird beim ersten Laden mit TMDB abgeglichen. */
+/** Begriffe, die bei Interessen oder API-Daten als Genre erkannt werden (normalisiert). */
+const GENRE_SYNONYMS = {
+  'action': 'Action', 'abenteuer': 'Abenteuer', 'adventure': 'Abenteuer',
+  'animation': 'Animation', 'zeichentrick': 'Animation', 'anime': 'Anime', 'manga': 'Anime',
+  'biographie': 'Biographie', 'biografie': 'Biographie', 'biography': 'Biographie', 'biopic': 'Biographie',
+  'doku': 'Doku', 'dokus': 'Doku', 'dokumentation': 'Doku', 'dokumentarfilm': 'Doku', 'documentary': 'Doku',
+  'drama': 'Drama', 'familie': 'Familie', 'familienfilm': 'Familie', 'family': 'Familie',
+  'fantasy': 'Fantasy', 'supernatural': 'Fantasy', 'historie': 'Historie', 'geschichte': 'Historie', 'history': 'Historie',
+  'horror': 'Horror', 'grusel': 'Horror', 'slasher': 'Horror', 'katastrophen': 'Katastrophen', 'disaster': 'Katastrophen',
+  'kinder': 'Kinder', 'kids': 'Kinder', 'children': 'Kinder',
+  'komodie': 'Komödie', 'komodien': 'Komödie', 'comedy': 'Komödie', 'sitcom': 'Komödie',
+  'krieg': 'Krieg', 'kriegsfilm': 'Krieg', 'war': 'Krieg',
+  'krimi': 'Krimi', 'krimis': 'Krimi', 'crime': 'Krimi', 'detektiv': 'Krimi',
+  'musik': 'Musik', 'musical': 'Musik', 'music': 'Musik',
+  'mystery': 'Mystery', 'mysterie': 'Mystery', 'politik': 'Politik', 'political': 'Politik',
+  'reality': 'Reality', 'romantik': 'Romantik', 'romance': 'Romantik', 'liebesfilm': 'Romantik', 'romanze': 'Romantik',
+  'sci fi': 'Sci-Fi', 'scifi': 'Sci-Fi', 'science fiction': 'Sci-Fi', 'sf': 'Sci-Fi',
+  'sport': 'Sport', 'sports': 'Sport', 'superhelden': 'Superhelden', 'superhero': 'Superhelden',
+  'thriller': 'Thriller', 'suspense': 'Thriller', 'espionage': 'Thriller', 'western': 'Western',
+};
+
+/** 60+ bekannte Film-, Serien- & Anime-Reihen inkl. Kategorie und automatischer Titel-Erkennung. */
+const FRANCHISES = [
+  // Superhelden & Sci-Fi
+  { name: 'Marvel', cat: 'Superhelden & Sci-Fi', home: 'disney', re: /\b(marvel|avengers|iron ?man|thor|captain america|spider-?man|guardians of the galaxy|black panther|black widow|deadpool|x-men|wolverine|ant-man|doctor strange|loki|wandavision|hawkeye|she-hulk|hulk|thunderbolts|fantastic four|eternals|shang-chi|daredevil|venom|moon knight|ironheart|agatha|ms\.? marvel)\b/i },
+  { name: 'DC', cat: 'Superhelden & Sci-Fi', home: 'wow', re: /\b(batman|superman|justice league|joker|aquaman|wonder woman|the flash|peacemaker|the penguin|suicide squad|shazam|black adam|blue beetle|supergirl|creature commandos|gotham)\b/i },
+  { name: 'Star Wars', cat: 'Superhelden & Sci-Fi', home: 'disney', re: /\b(star wars|mandalorian|andor|ahsoka|obi-wan|boba fett|skeleton crew|acolyte|rogue one|clone wars|bad batch)\b/i },
+  { name: 'Star Trek', cat: 'Superhelden & Sci-Fi', home: 'paramount', re: /\b(star trek|picard|strange new worlds|lower decks)\b/i },
+  { name: 'Dune', cat: 'Superhelden & Sci-Fi', re: /\bdune\b/i },
+  { name: 'Matrix', cat: 'Superhelden & Sci-Fi', re: /\bmatrix\b/i },
+  { name: 'Avatar', cat: 'Superhelden & Sci-Fi', home: 'disney', re: /\bavatar\b/i },
+  { name: 'Alien', cat: 'Superhelden & Sci-Fi', home: 'disney', re: /(\baliens?\b|prometheus|romulus)/i },
+  { name: 'Predator', cat: 'Superhelden & Sci-Fi', home: 'disney', re: /\b(predator|prey)\b/i },
+  { name: 'Terminator', cat: 'Superhelden & Sci-Fi', re: /terminator/i },
+  { name: 'Transformers', cat: 'Superhelden & Sci-Fi', home: 'paramount', re: /(transformers|bumblebee)/i },
+  { name: 'MonsterVerse', cat: 'Superhelden & Sci-Fi', re: /(godzilla|\bkong\b|monarch)/i },
+  { name: 'Planet der Affen', cat: 'Superhelden & Sci-Fi', home: 'disney', re: /(planet der affen|planet of the apes)/i },
+  { name: 'Jurassic Park', cat: 'Superhelden & Sci-Fi', re: /jurassic/i },
+  { name: 'Zurück in die Zukunft', cat: 'Superhelden & Sci-Fi', re: /(zurück in die zukunft|back to the future)/i },
+  { name: 'Ghostbusters', cat: 'Superhelden & Sci-Fi', re: /ghostbusters/i },
+  { name: 'Men in Black', cat: 'Superhelden & Sci-Fi', re: /men in black/i },
+  { name: 'Blade Runner', cat: 'Superhelden & Sci-Fi', re: /blade runner/i },
+  { name: 'Tron', cat: 'Superhelden & Sci-Fi', home: 'disney', re: /\btron\b/i },
+  // Action & Thriller
+  { name: 'John Wick', cat: 'Action & Thriller', re: /\b(john wick|the continental|ballerina)\b/i },
+  { name: 'James Bond', cat: 'Action & Thriller', home: 'prime', re: /(james bond|\b007\b|skyfall|casino royale|no time to die|keine zeit zu sterben)/i },
+  { name: 'Mission: Impossible', cat: 'Action & Thriller', home: 'paramount', re: /mission:? impossible/i },
+  { name: 'Fast & Furious', cat: 'Action & Thriller', re: /(fast (&|and) furious|\bfast x\b|hobbs (&|und) shaw|tokyo drift)/i },
+  { name: 'Indiana Jones', cat: 'Action & Thriller', home: 'disney', re: /indiana jones/i },
+  { name: 'Fluch der Karibik', cat: 'Action & Thriller', home: 'disney', re: /(fluch der karibik|pirates of the caribbean)/i },
+  { name: 'Mad Max', cat: 'Action & Thriller', re: /(mad max|furiosa)/i },
+  { name: 'Stirb Langsam', cat: 'Action & Thriller', home: 'disney', re: /(stirb langsam|die hard)/i },
+  { name: 'Rocky / Creed', cat: 'Action & Thriller', home: 'prime', re: /\b(rocky|creed)\b/i },
+  { name: 'Rambo', cat: 'Action & Thriller', re: /\brambo\b/i },
+  { name: 'Bourne', cat: 'Action & Thriller', re: /\bbourne\b/i },
+  { name: "Ocean's", cat: 'Action & Thriller', re: /ocean'?s (11|12|13|8|eleven|twelve|thirteen|eight)/i },
+  { name: 'Bad Boys', cat: 'Action & Thriller', re: /bad boys/i },
+  { name: 'Kingsman', cat: 'Action & Thriller', home: 'disney', re: /kingsman/i },
+  { name: 'The Equalizer', cat: 'Action & Thriller', re: /equalizer/i },
+  { name: 'Top Gun', cat: 'Action & Thriller', home: 'paramount', re: /top gun/i },
+  { name: 'Sherlock', cat: 'Action & Thriller', re: /sherlock/i },
+  // Fantasy & Abenteuer
+  { name: 'Harry Potter', cat: 'Fantasy & Abenteuer', re: /(harry potter|phantastische tierwesen|fantastic beasts|hogwarts)/i },
+  { name: 'Herr der Ringe', cat: 'Fantasy & Abenteuer', home: 'prime', re: /(herr der ringe|der hobbit|ringe der macht|lord of the rings|the hobbit|rings of power)/i },
+  { name: 'Game of Thrones', cat: 'Fantasy & Abenteuer', home: 'wow', re: /(game of thrones|house of the dragon|knight of the seven kingdoms)/i },
+  { name: 'Die Tribute von Panem', cat: 'Fantasy & Abenteuer', re: /(tribute von panem|hunger games)/i },
+  { name: 'Twilight', cat: 'Fantasy & Abenteuer', re: /\btwilight\b/i },
+  { name: 'Die Chroniken von Narnia', cat: 'Fantasy & Abenteuer', home: 'disney', re: /\bnarnia\b/i },
+  { name: 'Maze Runner', cat: 'Fantasy & Abenteuer', home: 'disney', re: /maze runner/i },
+  { name: 'Percy Jackson', cat: 'Fantasy & Abenteuer', home: 'disney', re: /percy jackson/i },
+  { name: 'The Witcher', cat: 'Fantasy & Abenteuer', home: 'netflix', re: /witcher/i },
+  // Animation & Familie
+  { name: 'Disney Klassiker', cat: 'Animation & Familie', home: 'disney', re: /(könig der löwen|lion king|aladdin|mulan|vaiana|moana|encanto|zoomania|zootopia|rapunzel|arielle|bambi|cinderella|die schöne und das biest)/i },
+  { name: 'Pixar', cat: 'Animation & Familie', home: 'disney', re: /(alles steht kopf|inside out|findet nemo|finding nemo|findet dorie|ratatouille|wall-e|oben|\bup\b|coco|soul|elemental|die unglaublichen|incredibles|monster ag|monsters inc)/i },
+  { name: 'Toy Story', cat: 'Animation & Familie', home: 'disney', re: /(toy story|lightyear)/i },
+  { name: 'Die Eiskönigin', cat: 'Animation & Familie', home: 'disney', re: /(eiskönigin|frozen)/i },
+  { name: 'Cars', cat: 'Animation & Familie', home: 'disney', re: /\bcars\b/i },
+  { name: 'Studio Ghibli', cat: 'Animation & Familie', home: 'netflix', re: /(chihiro|totoro|mononoke|wandelnde schloss|howl's moving castle|ponyo|kikis kleiner lieferservice|ghibli|der junge und der reiher)/i },
+  { name: 'Shrek', cat: 'Animation & Familie', re: /(shrek|gestiefelte kater|puss in boots)/i },
+  { name: 'Minions / Ich – Einfach unverbesserlich', cat: 'Animation & Familie', re: /(minions|einfach unverbesserlich|despicable me)/i },
+  { name: 'Kung Fu Panda', cat: 'Animation & Familie', re: /kung fu panda/i },
+  { name: 'Drachenzähmen leicht gemacht', cat: 'Animation & Familie', re: /(drachenzähmen|how to train your dragon)/i },
+  { name: 'Ice Age', cat: 'Animation & Familie', home: 'disney', re: /ice age/i },
+  { name: 'Spider-Verse', cat: 'Animation & Familie', re: /(spider-verse|into the spider|across the spider)/i },
+  // Horror
+  { name: 'Conjuring', cat: 'Horror', re: /(conjuring|annabelle|the nun)/i },
+  { name: 'Scream', cat: 'Horror', re: /\bscream\b/i },
+  { name: 'Saw', cat: 'Horror', re: /\bsaw\b/i },
+  { name: 'Halloween', cat: 'Horror', re: /\bhalloween\b/i },
+  { name: 'ES / Stephen King', cat: 'Horror', re: /(\bstephen king\b|shining|friedhof der kuscheltiere|green mile|die verurteilten|\bit chapter\b)/i },
+  { name: 'A Quiet Place', cat: 'Horror', home: 'paramount', re: /quiet place/i },
+  { name: 'Insidious', cat: 'Horror', re: /insidious/i },
+  { name: 'Resident Evil', cat: 'Horror', re: /resident evil/i },
+  // Serien-Welten
+  { name: 'Breaking Bad', cat: 'Serien-Welten', home: 'netflix', re: /(breaking bad|better call saul|el camino)/i },
+  { name: 'Stranger Things', cat: 'Serien-Welten', home: 'netflix', re: /stranger things/i },
+  { name: 'The Walking Dead', cat: 'Serien-Welten', home: 'disney', re: /(walking dead|daryl dixon|dead city)/i },
+  { name: 'The Boys', cat: 'Serien-Welten', home: 'prime', re: /(the boys|gen v)/i },
+  { name: 'Haus des Geldes', cat: 'Serien-Welten', home: 'netflix', re: /(haus des geldes|money heist|la casa de papel|\bberlin\b)/i },
+  { name: 'Squid Game', cat: 'Serien-Welten', home: 'netflix', re: /squid game/i },
+  { name: 'Wednesday / Addams', cat: 'Serien-Welten', home: 'netflix', re: /(wednesday|addams family)/i },
+  { name: 'Bridgerton', cat: 'Serien-Welten', home: 'netflix', re: /bridgerton/i },
+  { name: 'Peaky Blinders', cat: 'Serien-Welten', home: 'netflix', re: /peaky blinders/i },
+  { name: 'Vikings', cat: 'Serien-Welten', home: 'netflix', re: /vikings/i },
+  { name: 'Yellowstone', cat: 'Serien-Welten', home: 'paramount', re: /(yellowstone|\b1883\b|\b1923\b)/i },
+  { name: 'The Last of Us', cat: 'Serien-Welten', home: 'wow', re: /last of us/i },
+  { name: 'Fallout', cat: 'Serien-Welten', home: 'prime', re: /\bfallout\b/i },
+  { name: 'Arcane / League of Legends', cat: 'Serien-Welten', home: 'netflix', re: /\barcane\b/i },
+  // Anime-Reihen
+  { name: 'One Piece', cat: 'Anime-Reihen', home: 'crunchyroll', re: /one piece/i },
+  { name: 'Naruto', cat: 'Anime-Reihen', home: 'crunchyroll', re: /\b(naruto|boruto|shippuden)\b/i },
+  { name: 'Dragon Ball', cat: 'Anime-Reihen', home: 'crunchyroll', re: /dragon ?ball/i },
+  { name: 'Attack on Titan', cat: 'Anime-Reihen', home: 'crunchyroll', re: /(attack on titan|shingeki no kyojin)/i },
+  { name: 'Demon Slayer', cat: 'Anime-Reihen', home: 'crunchyroll', re: /(demon slayer|kimetsu no yaiba)/i },
+  { name: 'Jujutsu Kaisen', cat: 'Anime-Reihen', home: 'crunchyroll', re: /jujutsu kaisen/i },
+  { name: 'Solo Leveling', cat: 'Anime-Reihen', home: 'crunchyroll', re: /solo leveling/i },
+  { name: 'Death Note', cat: 'Anime-Reihen', home: 'netflix', re: /death note/i },
+  { name: 'My Hero Academia', cat: 'Anime-Reihen', home: 'crunchyroll', re: /(my hero academia|boku no hero)/i },
+  { name: 'Pokémon', cat: 'Anime-Reihen', home: 'netflix', re: /pok[eé]mon/i },
+  { name: 'Chainsaw Man', cat: 'Anime-Reihen', home: 'crunchyroll', re: /chainsaw man/i },
+  { name: 'Spy x Family', cat: 'Anime-Reihen', home: 'crunchyroll', re: /spy ?x ?family/i },
+];
+const FRANCHISE_BY_NAME = Object.fromEntries(FRANCHISES.map(f => [norm(f.name), f]));
+
+/** Stimmungen & Themen für den TikTok-Algorithmus und die Interessen-Auswahl. */
+const MOODS = [
+  { name: 'Mindfuck & Plot-Twist', re: /(traum|simulation|zeitreise|multiversum|geheimnis|illusion|gedächtnis|paradox|mind|twist|inception|dark|matrix|severance|shutter)/i },
+  { name: 'Düster & Spannend', re: /(düster|unterwelt|killer|mord|abgrund|chaos|dunkel|rache|dämon|blut|psychopath|verbrechen|krimi|thriller)/i },
+  { name: 'Feel-Good & Humor', re: /(komödie|humor|witzig|lachen|freundschaft|herz|charmant|familie|abenteuer|sommer|liebe|comedy|ted lasso)/i },
+  { name: 'Zeitreise & Multiversum', re: /(zeitreise|zeitlinie|multiversum|zukunft|vergangenheit|wurmloch|time travel|loop)/i },
+  { name: 'Post-Apokalypse & Überleben', re: /(apokalypse|zusammenbruch|überleben|endzeit|zombies|ödland|vault|bunker|survival|dystopie|weltuntergang)/i },
+  { name: 'Heist & Raubzug', re: /(raub|raubüberfall|heist|einbruch|dieb|tresor|bank|gangster|kartell|betrug|ocean)/i },
+  { name: 'Weltraum & Galaxis', re: /(weltraum|galaxis|planet|astronaut|raumschiff|universum|all|star wars|star trek|dune|interstellar|sci-fi)/i },
+  { name: 'Mittelalter & Episch', re: /(könig|thron|drache|schwert|ritter|ring|zauber|magie|wikinger|reich|episch|schlacht)/i },
+  { name: 'True Crime & Ermittlung', re: /(kommissar|ermittelt|detektiv|fall|polizei|fbi|spion|agent|mörder|vermisst|kriminal)/i },
+  { name: 'Rache & Action-Power', re: /(rache|auftragskiller|söldner|kämpft|kampf|explosiv|mission|jagd|revenge|wick)/i },
+  { name: 'Coming-of-Age & Schule', re: /(schule|jugend|teen|highschool|freunde|erwachsen|internat|hogwarts|akademie|student)/i },
+  { name: 'Familienabend', re: /(familie|kinder|pixar|disney|zauberhaft|tier|märchen|abenteuer|animation)/i },
+];
+const MOOD_BY_NAME = Object.fromEntries(MOODS.map(m => [norm(m.name), m]));
+
+/** Kuratierter Starter-Katalog (45+ Top-Titel über alle Dienste & Reihen – sofort nutzbar, auch offline). */
 const SAMPLE_CATALOG = [
-  { id: 'cat:avengers-endgame', type: 'movie', title: 'Avengers: Endgame', year: 2019, genres: ['Action', 'Abenteuer', 'Sci-Fi'], franchise: 'Marvel', tmdbId: 299534, overview: 'Nach Thanos’ Fingerschnipsen setzen die verbliebenen Avengers alles daran, die Hälfte des Universums zurückzuholen.' },
-  { id: 'cat:guardians-galaxy', type: 'movie', title: 'Guardians of the Galaxy', year: 2014, genres: ['Action', 'Sci-Fi', 'Komödie', 'Abenteuer'], franchise: 'Marvel', tmdbId: 118340, overview: 'Der Abenteurer Peter Quill gerät mit einer Truppe schräger Außenseiter in einen Kampf um eine mächtige Kugel.' },
-  { id: 'cat:spiderman-nwh', type: 'movie', title: 'Spider-Man: No Way Home', year: 2021, genres: ['Action', 'Abenteuer', 'Sci-Fi'], franchise: 'Marvel', tmdbId: 634649, overview: 'Nachdem seine Identität enthüllt wurde, bittet Peter Parker Doctor Strange um Hilfe – und öffnet das Multiversum.' },
-  { id: 'cat:deadpool-wolverine', type: 'movie', title: 'Deadpool & Wolverine', year: 2024, genres: ['Action', 'Komödie', 'Sci-Fi'], franchise: 'Marvel', tmdbId: 533535, overview: 'Der vorlaute Söldner Deadpool muss sich mit einem widerwilligen Wolverine zusammentun, um seine Welt zu retten.' },
-  { id: 'cat:john-wick', type: 'movie', title: 'John Wick', year: 2014, genres: ['Action', 'Thriller', 'Krimi'], franchise: 'John Wick', tmdbId: 245891, overview: 'Ein ehemaliger Auftragskiller kehrt in die Unterwelt zurück, nachdem Gangster ihm das Letzte genommen haben, was ihm geblieben war.' },
-  { id: 'cat:john-wick-4', type: 'movie', title: 'John Wick: Kapitel 4', year: 2023, genres: ['Action', 'Thriller', 'Krimi'], franchise: 'John Wick', tmdbId: 603692, overview: 'John Wick sucht einen Weg, die Hohe Kammer zu besiegen – und kämpft sich dabei von Berlin bis Paris.' },
-  { id: 'cat:dark-knight', type: 'movie', title: 'The Dark Knight', year: 2008, genres: ['Action', 'Krimi', 'Drama', 'Thriller'], franchise: 'DC', tmdbId: 155, overview: 'Batman stellt sich dem Joker, der Gotham City mit seinem Chaos an den Rand des Abgrunds treibt.' },
-  { id: 'cat:inception', type: 'movie', title: 'Inception', year: 2010, genres: ['Sci-Fi', 'Action', 'Thriller'], tmdbId: 27205, overview: 'Ein Dieb, der Geheimnisse aus Träumen stiehlt, soll diesmal eine Idee in den Kopf eines Erben einpflanzen.' },
-  { id: 'cat:interstellar', type: 'movie', title: 'Interstellar', year: 2014, genres: ['Sci-Fi', 'Drama', 'Abenteuer'], tmdbId: 157336, overview: 'Ein Team von Astronauten reist durch ein Wurmloch, um eine neue Heimat für die Menschheit zu finden.' },
-  { id: 'cat:dune', type: 'movie', title: 'Dune', year: 2021, genres: ['Sci-Fi', 'Abenteuer', 'Drama'], franchise: 'Dune', tmdbId: 438631, overview: 'Paul Atreides kommt auf den gefährlichen Wüstenplaneten Arrakis – die einzige Quelle der wertvollsten Substanz des Universums.' },
-  { id: 'cat:matrix', type: 'movie', title: 'Matrix', year: 1999, genres: ['Sci-Fi', 'Action'], franchise: 'Matrix', tmdbId: 603, overview: 'Der Hacker Neo erfährt, dass seine Welt eine Simulation ist, und schließt sich dem Widerstand an.' },
-  { id: 'cat:parasite', type: 'movie', title: 'Parasite', year: 2019, genres: ['Drama', 'Thriller', 'Komödie'], tmdbId: 496243, overview: 'Eine arme Familie schleicht sich nach und nach in den Haushalt einer reichen Familie ein – mit ungeahnten Folgen.' },
-  { id: 'cat:oppenheimer', type: 'movie', title: 'Oppenheimer', year: 2023, genres: ['Drama', 'Historie'], tmdbId: 872585, overview: 'Die Geschichte des Physikers J. Robert Oppenheimer und der Entwicklung der Atombombe.' },
-  { id: 'cat:lotr-1', type: 'movie', title: 'Der Herr der Ringe: Die Gefährten', year: 2001, genres: ['Fantasy', 'Abenteuer', 'Action'], franchise: 'Herr der Ringe', tmdbId: 120, overview: 'Der Hobbit Frodo bricht mit acht Gefährten auf, um den Einen Ring im Feuer des Schicksalsberges zu zerstören.' },
-  { id: 'cat:breaking-bad', type: 'tv', title: 'Breaking Bad', year: 2008, seasons: 5, genres: ['Krimi', 'Drama', 'Thriller'], tmdbId: 1396, overview: 'Ein Chemielehrer mit Krebsdiagnose beginnt, Crystal Meth herzustellen, um seine Familie abzusichern.' },
-  { id: 'cat:dark', type: 'tv', title: 'Dark', year: 2017, seasons: 3, genres: ['Sci-Fi', 'Mystery', 'Drama', 'Thriller'], tmdbId: 70523, overview: 'In der Kleinstadt Winden verschwinden Kinder – und vier Familien stoßen auf ein Geheimnis, das Generationen umspannt.' },
-  { id: 'cat:stranger-things', type: 'tv', title: 'Stranger Things', year: 2016, seasons: 5, genres: ['Sci-Fi', 'Horror', 'Mystery', 'Drama'], tmdbId: 66732, overview: 'Nach dem Verschwinden eines Jungen stoßen seine Freunde in Hawkins auf übernatürliche Kräfte und geheime Experimente.' },
-  { id: 'cat:got', type: 'tv', title: 'Game of Thrones', year: 2011, seasons: 8, genres: ['Fantasy', 'Drama', 'Abenteuer', 'Action'], franchise: 'Game of Thrones', tmdbId: 1399, overview: 'Adelshäuser ringen in Westeros um den Eisernen Thron, während im Norden eine uralte Bedrohung erwacht.' },
-  { id: 'cat:mandalorian', type: 'tv', title: 'The Mandalorian', year: 2019, seasons: 3, genres: ['Sci-Fi', 'Action', 'Abenteuer'], franchise: 'Star Wars', tmdbId: 82856, overview: 'Ein einsamer Kopfgeldjäger beschützt in den äußeren Bereichen der Galaxis ein geheimnisvolles Kind.' },
-  { id: 'cat:last-of-us', type: 'tv', title: 'The Last of Us', year: 2023, seasons: 2, genres: ['Drama', 'Sci-Fi', 'Action', 'Horror'], tmdbId: 100088, overview: 'Zwanzig Jahre nach dem Zusammenbruch der Zivilisation soll Joel die junge Ellie quer durch die USA bringen.' },
-  { id: 'cat:loki', type: 'tv', title: 'Loki', year: 2021, seasons: 2, genres: ['Sci-Fi', 'Fantasy', 'Abenteuer'], franchise: 'Marvel', tmdbId: 84958, overview: 'Der Gott des Schabernacks gerät in die Fänge der Time Variance Authority und reist durch die Zeitlinien.' },
-  { id: 'cat:haus-des-geldes', type: 'tv', title: 'Haus des Geldes', year: 2017, seasons: 5, genres: ['Krimi', 'Thriller', 'Drama'], tmdbId: 71446, overview: 'Ein Mann, der sich „der Professor“ nennt, plant mit acht Spezialisten den größten Raubüberfall der Geschichte Spaniens.' },
-  { id: 'cat:babylon-berlin', type: 'tv', title: 'Babylon Berlin', year: 2017, seasons: 4, genres: ['Krimi', 'Drama', 'Historie'], tmdbId: 69851, overview: 'Berlin 1929: Kommissar Gereon Rath ermittelt zwischen Glamour, Unterwelt und politischem Umbruch.' },
-  { id: 'cat:sherlock', type: 'tv', title: 'Sherlock', year: 2010, seasons: 4, genres: ['Krimi', 'Mystery', 'Drama'], tmdbId: 19885, overview: 'Sherlock Holmes und Dr. Watson lösen im modernen London spektakuläre Kriminalfälle.' },
-  { id: 'cat:arcane', type: 'tv', title: 'Arcane', year: 2021, seasons: 2, genres: ['Animation', 'Sci-Fi', 'Fantasy', 'Action'], tmdbId: 94605, overview: 'Die Schwestern Vi und Jinx stehen auf verschiedenen Seiten des Konflikts zwischen Piltover und Zhaun.' },
-].map(t => ({ source: 'sample', seasons: null, franchise: null, poster: null, tmdbRating: null, ...t }));
+  { id: 'cat:avengers-endgame', type: 'movie', title: 'Avengers: Endgame', year: 2019, runtime: 181, platform: 'disney', genres: ['Action', 'Abenteuer', 'Sci-Fi', 'Superhelden'], franchise: 'Marvel', tmdbRating: 8.4, ratingSource: 'Katalog', overview: 'Nach Thanos’ Fingerschnipsen setzen die verbliebenen Avengers alles daran, die Hälfte des Universums zurückzuholen.' },
+  { id: 'cat:guardians-galaxy', type: 'movie', title: 'Guardians of the Galaxy', year: 2014, runtime: 121, platform: 'disney', genres: ['Action', 'Sci-Fi', 'Komödie', 'Abenteuer', 'Superhelden'], franchise: 'Marvel', tmdbRating: 8.0, ratingSource: 'Katalog', overview: 'Der Abenteurer Peter Quill gerät mit einer Truppe schräger Außenseiter in einen Kampf um eine mächtige Kugel.' },
+  { id: 'cat:spiderman-nwh', type: 'movie', title: 'Spider-Man: No Way Home', year: 2021, runtime: 148, platform: 'disney', genres: ['Action', 'Abenteuer', 'Sci-Fi', 'Superhelden'], franchise: 'Marvel', tmdbRating: 8.2, ratingSource: 'Katalog', overview: 'Nachdem seine Identität enthüllt wurde, bittet Peter Parker Doctor Strange um Hilfe – und öffnet das Multiversum.' },
+  { id: 'cat:deadpool-wolverine', type: 'movie', title: 'Deadpool & Wolverine', year: 2024, runtime: 128, platform: 'disney', genres: ['Action', 'Komödie', 'Sci-Fi', 'Superhelden'], franchise: 'Marvel', tmdbRating: 7.8, ratingSource: 'Katalog', overview: 'Der vorlaute Söldner Deadpool muss sich mit einem widerwilligen Wolverine zusammentun, um seine Welt zu retten.' },
+  { id: 'cat:loki', type: 'tv', title: 'Loki', year: 2021, seasons: 2, platform: 'disney', genres: ['Sci-Fi', 'Fantasy', 'Abenteuer', 'Superhelden'], franchise: 'Marvel', tmdbRating: 8.2, ratingSource: 'Katalog', overview: 'Der Gott des Schabernacks gerät in die Fänge der Time Variance Authority und reist durch die Zeitlinien.' },
+  { id: 'cat:mandalorian', type: 'tv', title: 'The Mandalorian', year: 2019, seasons: 3, platform: 'disney', genres: ['Sci-Fi', 'Action', 'Abenteuer'], franchise: 'Star Wars', tmdbRating: 8.6, ratingSource: 'Katalog', overview: 'Ein einsamer Kopfgeldjäger beschützt in den äußeren Bereichen der Galaxis ein geheimnisvolles Kind.' },
+  { id: 'cat:andor', type: 'tv', title: 'Andor', year: 2022, seasons: 2, platform: 'disney', genres: ['Sci-Fi', 'Thriller', 'Drama', 'Action'], franchise: 'Star Wars', tmdbRating: 8.5, ratingSource: 'Katalog', overview: 'Cassian Andors Weg vom Außenseiter zum entscheidenden Kämpfer der aufkeimenden Rebellion gegen das Imperium.' },
+  { id: 'cat:avatar-2', type: 'movie', title: 'Avatar: The Way of Water', year: 2022, runtime: 192, platform: 'disney', genres: ['Sci-Fi', 'Abenteuer', 'Action', 'Fantasy'], franchise: 'Avatar', tmdbRating: 7.6, ratingSource: 'Katalog', overview: 'Jake Sully und Neytiri müssen ihre Heimat verlassen und suchen bei den Wasser-Clans von Pandora Zuflucht.' },
+  { id: 'cat:inside-out-2', type: 'movie', title: 'Alles steht Kopf 2', year: 2024, runtime: 96, platform: 'disney', genres: ['Animation', 'Familie', 'Komödie', 'Abenteuer'], franchise: 'Pixar', tmdbRating: 7.7, ratingSource: 'Katalog', overview: 'Als Riley in die Pubertät kommt, ziehen plötzlich ganz neue Emotionen wie Zweifel und Neid im Kopf ein.' },
+  { id: 'cat:pirates-1', type: 'movie', title: 'Fluch der Karibik', year: 2003, runtime: 143, platform: 'disney', genres: ['Abenteuer', 'Action', 'Fantasy', 'Komödie'], franchise: 'Fluch der Karibik', tmdbRating: 8.1, ratingSource: 'Katalog', overview: 'Captain Jack Sparrow und der Schmied Will Turner jagen das verfluchte Piratenschiff Black Pearl.' },
+  { id: 'cat:shogun', type: 'tv', title: 'Shōgun', year: 2024, seasons: 1, platform: 'disney', genres: ['Drama', 'Historie', 'Krieg', 'Abenteuer'], tmdbRating: 8.7, ratingSource: 'Katalog', overview: 'Japan im Jahr 1600: Ein englischer Navigator gerät mitten in den Machtkampf verfeindeter Samurai-Fürsten.' },
+  { id: 'cat:john-wick', type: 'movie', title: 'John Wick', year: 2014, runtime: 101, platform: 'prime', genres: ['Action', 'Thriller', 'Krimi'], franchise: 'John Wick', tmdbRating: 7.5, ratingSource: 'Katalog', overview: 'Ein ehemaliger Auftragskiller kehrt in die Unterwelt zurück, nachdem Gangster ihm das Letzte genommen haben, was ihm geblieben war.' },
+  { id: 'cat:john-wick-4', type: 'movie', title: 'John Wick: Kapitel 4', year: 2023, runtime: 169, platform: 'prime', genres: ['Action', 'Thriller', 'Krimi'], franchise: 'John Wick', tmdbRating: 7.8, ratingSource: 'Katalog', overview: 'John Wick sucht einen Weg, die Hohe Kammer zu besiegen – und kämpft sich dabei von Berlin bis Paris.' },
+  { id: 'cat:dark-knight', type: 'movie', title: 'The Dark Knight', year: 2008, runtime: 152, platform: 'prime', genres: ['Action', 'Krimi', 'Drama', 'Thriller', 'Superhelden'], franchise: 'DC', tmdbRating: 9.0, ratingSource: 'Katalog', overview: 'Batman stellt sich dem Joker, der Gotham City mit seinem Chaos an den Rand des Abgrunds treibt.' },
+  { id: 'cat:inception', type: 'movie', title: 'Inception', year: 2010, runtime: 148, platform: 'prime', genres: ['Sci-Fi', 'Action', 'Thriller', 'Mystery'], tmdbRating: 8.8, ratingSource: 'Katalog', overview: 'Ein Dieb, der Geheimnisse aus Träumen stiehlt, soll diesmal eine Idee in den Kopf eines Erben einpflanzen.' },
+  { id: 'cat:interstellar', type: 'movie', title: 'Interstellar', year: 2014, runtime: 169, platform: 'prime', genres: ['Sci-Fi', 'Drama', 'Abenteuer'], tmdbRating: 8.7, ratingSource: 'Katalog', overview: 'Ein Team von Astronauten reist durch ein Wurmloch, um eine neue Heimat für die Menschheit zu finden.' },
+  { id: 'cat:dune', type: 'movie', title: 'Dune', year: 2021, runtime: 155, platform: 'prime', genres: ['Sci-Fi', 'Abenteuer', 'Drama'], franchise: 'Dune', tmdbRating: 8.0, ratingSource: 'Katalog', overview: 'Paul Atreides kommt auf den gefährlichen Wüstenplaneten Arrakis – die einzige Quelle der wertvollsten Substanz des Universums.' },
+  { id: 'cat:dune-2', type: 'movie', title: 'Dune: Part Two', year: 2024, runtime: 166, platform: 'wow', genres: ['Sci-Fi', 'Abenteuer', 'Action', 'Drama'], franchise: 'Dune', tmdbRating: 8.5, ratingSource: 'Katalog', overview: 'Paul Atreides schließt sich den Fremen an und beginnt einen epischen Rachefeldzug um die Zukunft von Arrakis.' },
+  { id: 'cat:matrix', type: 'movie', title: 'Matrix', year: 1999, runtime: 136, platform: 'prime', genres: ['Sci-Fi', 'Action'], franchise: 'Matrix', tmdbRating: 8.7, ratingSource: 'Katalog', overview: 'Der Hacker Neo erfährt, dass seine Welt eine Simulation ist, und schließt sich dem Widerstand an.' },
+  { id: 'cat:parasite', type: 'movie', title: 'Parasite', year: 2019, runtime: 132, platform: 'prime', genres: ['Drama', 'Thriller', 'Komödie'], tmdbRating: 8.5, ratingSource: 'Katalog', overview: 'Eine arme Familie schleicht sich nach und nach in den Haushalt einer reichen Familie ein – mit ungeahnten Folgen.' },
+  { id: 'cat:oppenheimer', type: 'movie', title: 'Oppenheimer', year: 2023, runtime: 180, platform: 'wow', genres: ['Drama', 'Historie', 'Biographie', 'Thriller'], tmdbRating: 8.3, ratingSource: 'Katalog', overview: 'Die Geschichte des Physikers J. Robert Oppenheimer und der Entwicklung der Atombombe.' },
+  { id: 'cat:lotr-1', type: 'movie', title: 'Der Herr der Ringe: Die Gefährten', year: 2001, runtime: 178, platform: 'prime', genres: ['Fantasy', 'Abenteuer', 'Action'], franchise: 'Herr der Ringe', tmdbRating: 8.9, ratingSource: 'Katalog', overview: 'Der Hobbit Frodo bricht mit acht Gefährten auf, um den Einen Ring im Feuer des Schicksalsberges zu zerstören.' },
+  { id: 'cat:harry-potter-1', type: 'movie', title: 'Harry Potter und der Stein der Weisen', year: 2001, runtime: 152, platform: 'prime', genres: ['Fantasy', 'Abenteuer', 'Familie'], franchise: 'Harry Potter', tmdbRating: 7.9, ratingSource: 'Katalog', overview: 'An seinem elften Geburtstag erfährt Harry Potter, dass er ein Zauberer ist, und reist nach Hogwarts.' },
+  { id: 'cat:top-gun-maverick', type: 'movie', title: 'Top Gun: Maverick', year: 2022, runtime: 130, platform: 'paramount', genres: ['Action', 'Drama'], franchise: 'Top Gun', tmdbRating: 8.3, ratingSource: 'Katalog', overview: 'Nach über dreißig Jahren Dienst bildet Pete „Maverick“ Mitchell eine neue Generation Elite-Kampfpiloten aus.' },
+  { id: 'cat:spider-verse', type: 'movie', title: 'Spider-Man: Across the Spider-Verse', year: 2023, runtime: 140, platform: 'netflix', genres: ['Animation', 'Action', 'Abenteuer', 'Sci-Fi', 'Superhelden'], franchise: 'Spider-Verse', tmdbRating: 8.6, ratingSource: 'Katalog', overview: 'Miles Morales reist durch das Multiversum und trifft auf ein ganzes Team aus Spider-Heldinnen und -Helden.' },
+  { id: 'cat:ghibli-chihiro', type: 'movie', title: 'Chihiros Reise ins Zauberland', year: 2001, runtime: 125, platform: 'netflix', genres: ['Anime', 'Animation', 'Fantasy', 'Abenteuer', 'Familie'], franchise: 'Studio Ghibli', tmdbRating: 8.6, ratingSource: 'Katalog', overview: 'Die zehnjährige Chihiro landet in einer magischen Geisterwelt und muss ihre verzauberten Eltern retten.' },
+  { id: 'cat:conjuring', type: 'movie', title: 'Conjuring – Die Heimsuchung', year: 2013, runtime: 112, platform: 'netflix', genres: ['Horror', 'Mystery', 'Thriller'], franchise: 'Conjuring', tmdbRating: 7.5, ratingSource: 'Katalog', overview: 'Die Dämonologen Ed und Lorraine Warren helfen einer Familie auf einem abgelegenen Bauernhof gegen eine dunkle Präsenz.' },
+  { id: 'cat:breaking-bad', type: 'tv', title: 'Breaking Bad', year: 2008, seasons: 5, platform: 'netflix', genres: ['Krimi', 'Drama', 'Thriller'], franchise: 'Breaking Bad', tmdbRating: 9.5, ratingSource: 'Katalog', overview: 'Ein Chemielehrer mit Krebsdiagnose beginnt, Crystal Meth herzustellen, um seine Familie abzusichern.' },
+  { id: 'cat:dark', type: 'tv', title: 'Dark', year: 2017, seasons: 3, platform: 'netflix', genres: ['Sci-Fi', 'Mystery', 'Drama', 'Thriller'], tmdbRating: 8.7, ratingSource: 'Katalog', overview: 'In der Kleinstadt Winden verschwinden Kinder – und vier Familien stoßen auf ein Geheimnis, das Generationen und Zeitreisen umspannt.' },
+  { id: 'cat:stranger-things', type: 'tv', title: 'Stranger Things', year: 2016, seasons: 5, platform: 'netflix', genres: ['Sci-Fi', 'Horror', 'Mystery', 'Drama'], franchise: 'Stranger Things', tmdbRating: 8.7, ratingSource: 'Katalog', overview: 'Nach dem Verschwinden eines Jungen stoßen seine Freunde in Hawkins auf übernatürliche Kräfte und geheime Experimente.' },
+  { id: 'cat:squid-game', type: 'tv', title: 'Squid Game', year: 2021, seasons: 2, platform: 'netflix', genres: ['Thriller', 'Drama', 'Action', 'Mystery'], franchise: 'Squid Game', tmdbRating: 8.0, ratingSource: 'Katalog', overview: 'Hunderte verschuldete Spieler treten bei harmlos wirkenden Kinderspielen an – doch wer verliert, bezahlt mit dem Leben.' },
+  { id: 'cat:wednesday', type: 'tv', title: 'Wednesday', year: 2022, seasons: 2, platform: 'netflix', genres: ['Mystery', 'Fantasy', 'Komödie', 'Horror'], franchise: 'Wednesday / Addams', tmdbRating: 8.1, ratingSource: 'Katalog', overview: 'Wednesday Addams ermittelt an der Nevermore Academy in einer rätselhaften Mordserie voller dunkler Geheimnisse.' },
+  { id: 'cat:haus-des-geldes', type: 'tv', title: 'Haus des Geldes', year: 2017, seasons: 5, platform: 'netflix', genres: ['Krimi', 'Thriller', 'Drama', 'Action'], franchise: 'Haus des Geldes', tmdbRating: 8.2, ratingSource: 'Katalog', overview: 'Ein Mann, der sich „der Professor“ nennt, plant mit acht Spezialisten den größten Raubüberfall der Geschichte Spaniens.' },
+  { id: 'cat:peaky-blinders', type: 'tv', title: 'Peaky Blinders', year: 2013, seasons: 6, platform: 'netflix', genres: ['Krimi', 'Drama', 'Historie'], franchise: 'Peaky Blinders', tmdbRating: 8.8, ratingSource: 'Katalog', overview: 'Im Birmingham der 1920er Jahre baut Gangsterboss Thomas Shelby rücksichtslos das Imperium seiner Familie aus.' },
+  { id: 'cat:arcane', type: 'tv', title: 'Arcane', year: 2021, seasons: 2, platform: 'netflix', genres: ['Animation', 'Sci-Fi', 'Fantasy', 'Action', 'Drama'], franchise: 'Arcane / League of Legends', tmdbRating: 9.0, ratingSource: 'Katalog', overview: 'Die Schwestern Vi und Jinx stehen auf verschiedenen Seiten des Konflikts zwischen Piltover und Zhaun.' },
+  { id: 'cat:got', type: 'tv', title: 'Game of Thrones', year: 2011, seasons: 8, platform: 'wow', genres: ['Fantasy', 'Drama', 'Abenteuer', 'Action'], franchise: 'Game of Thrones', tmdbRating: 9.2, ratingSource: 'Katalog', overview: 'Adelshäuser ringen in Westeros um den Eisernen Thron, während im Norden eine uralte Bedrohung erwacht.' },
+  { id: 'cat:last-of-us', type: 'tv', title: 'The Last of Us', year: 2023, seasons: 2, platform: 'wow', genres: ['Drama', 'Sci-Fi', 'Action', 'Horror'], franchise: 'The Last of Us', tmdbRating: 8.7, ratingSource: 'Katalog', overview: 'Zwanzig Jahre nach dem Zusammenbruch der Zivilisation soll Joel die junge Ellie quer durch die USA bringen.' },
+  { id: 'cat:the-boys', type: 'tv', title: 'The Boys', year: 2019, seasons: 4, platform: 'prime', genres: ['Action', 'Sci-Fi', 'Komödie', 'Superhelden', 'Thriller'], franchise: 'The Boys', tmdbRating: 8.7, ratingSource: 'Katalog', overview: 'Eine Truppe von Außenseitern nimmt den Kampf gegen korrupte Superhelden auf, die ihre Kräfte skrupellos missbrauchen.' },
+  { id: 'cat:fallout', type: 'tv', title: 'Fallout', year: 2024, seasons: 1, platform: 'prime', genres: ['Sci-Fi', 'Action', 'Abenteuer', 'Komödie'], franchise: 'Fallout', tmdbRating: 8.4, ratingSource: 'Katalog', overview: '200 Jahre nach der Apokalypse verlässt Lucy ihren friedlichen Bunker und betritt das verrückte Ödland.' },
+  { id: 'cat:severance', type: 'tv', title: 'Severance', year: 2022, seasons: 2, platform: 'apple', genres: ['Sci-Fi', 'Thriller', 'Mystery', 'Drama'], tmdbRating: 8.7, ratingSource: 'Katalog', overview: 'Mitarbeiter eines Konzerns lassen ihre Erinnerungen chirurgisch zwischen Arbeit und Privatleben trennen.' },
+  { id: 'cat:ted-lasso', type: 'tv', title: 'Ted Lasso', year: 2020, seasons: 3, platform: 'apple', genres: ['Komödie', 'Sport', 'Drama'], tmdbRating: 8.8, ratingSource: 'Katalog', overview: 'Ein grenzenlos optimistischer Football-Coach aus den USA soll plötzlich einen englischen Fußballclub trainieren.' },
+  { id: 'cat:babylon-berlin', type: 'tv', title: 'Babylon Berlin', year: 2017, seasons: 4, platform: 'ard', genres: ['Krimi', 'Drama', 'Historie'], tmdbRating: 8.4, ratingSource: 'Katalog', overview: 'Berlin 1929: Kommissar Gereon Rath ermittelt zwischen Glamour, Unterwelt und politischem Umbruch.' },
+  { id: 'cat:sherlock', type: 'tv', title: 'Sherlock', year: 2010, seasons: 4, platform: 'prime', genres: ['Krimi', 'Mystery', 'Drama'], franchise: 'Sherlock', tmdbRating: 9.1, ratingSource: 'Katalog', overview: 'Sherlock Holmes und Dr. Watson lösen im modernen London spektakuläre Kriminalfälle.' },
+  { id: 'cat:attack-on-titan', type: 'tv', title: 'Attack on Titan', year: 2013, seasons: 4, platform: 'crunchyroll', genres: ['Anime', 'Action', 'Fantasy', 'Drama', 'Mystery'], franchise: 'Attack on Titan', tmdbRating: 9.1, ratingSource: 'Katalog', overview: 'Die Menschheit lebt hinter gewaltigen Mauern, um sich vor menschenfressenden Titanen zu schützen.' },
+  { id: 'cat:demon-slayer', type: 'tv', title: 'Demon Slayer', year: 2019, seasons: 4, platform: 'crunchyroll', genres: ['Anime', 'Action', 'Fantasy', 'Abenteuer'], franchise: 'Demon Slayer', tmdbRating: 8.6, ratingSource: 'Katalog', overview: 'Nach dem Angriff von Dämonen auf seine Familie wird Tanjiro zum Dämonenjäger, um seine Schwester zu retten.' },
+  { id: 'cat:solo-leveling', type: 'tv', title: 'Solo Leveling', year: 2024, seasons: 2, platform: 'crunchyroll', genres: ['Anime', 'Action', 'Fantasy', 'Abenteuer'], franchise: 'Solo Leveling', tmdbRating: 8.5, ratingSource: 'Katalog', overview: 'Der schwächste Hunter der Welt erhält plötzlich ein geheimes System, mit dem er grenzenlos aufleveln kann.' },
+].map(t => ({ source: 'sample', seasons: null, runtime: null, franchise: null, poster: null, tmdbRating: null, platform: null, ...t }));
 const SAMPLE_BY_ID = Object.fromEntries(SAMPLE_CATALOG.map(t => [t.id, t]));
 
-/** Online-Abschnitte (Reiter „Entdecken“). */
+/** Online-Abschnitte (Reiter „Entdecken“) – komplett schlüsselfrei & legal. */
 const ONLINE_LISTS = {
-  now_playing: { label: 'Neu im Kino', freeLabel: 'Neu erschienen', freeTag: 'new_release', path: '/movie/now_playing', params: { region: 'DE', language: 'de-DE' }, type: 'movie' },
-  upcoming: { label: 'Demnächst', path: '/movie/upcoming', params: { region: 'DE', language: 'de-DE' }, type: 'movie' },
-  on_the_air: { label: 'Neue Serien', path: '/tv/on_the_air', params: { language: 'de-DE' }, type: 'tv' },
-  trending: { label: 'Beliebt gerade', path: '/trending/all/week', params: { language: 'de-DE' }, type: null },
+  trending: { label: 'Trends', tag: 'trending' },
+  new_release: { label: 'Neu erschienen', tag: 'new_release' },
+  on_the_air: { label: 'Top & Neue Serien', tag: 'on_the_air' },
+  anime: { label: 'Anime', tag: 'anime' },
+  upcoming: { label: 'Demnächst', tag: 'upcoming' },
 };
 
 /* =========================================================================
@@ -549,19 +751,24 @@ const ONLINE_LISTS = {
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ß]+/g, ' ').trim();
+function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ß]+/g, ' ').trim(); }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 const fmt1 = n => (Math.round(n * 10) / 10).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + fmt1(Math.abs(n));
-const typeLabel = t => (t.type === 'tv' ? 'Serie' : 'Film');
+const typeLabel = t => ((t.genres || []).includes('Anime') ? 'Anime' : t.type === 'tv' ? 'Serie' : 'Film');
 const safePath = p => (typeof p === 'string' && /^\/[A-Za-z0-9._-]+$/.test(p) ? p : null);
-/** Erlaubt nur Bild-/Link-URLs der bekannten Quellen (Apple, TVmaze). */
-const safeUrl = u => (typeof u === 'string' && /^https:\/\/([a-z0-9-]+\.)*(mzstatic\.com|tvmaze\.com|apple\.com)\/[^\s"'<>]*$/i.test(u) ? u : null);
-const ONLINE_SOURCES = ['tmdb', 'itunes', 'tvmaze'];
+/** Erlaubt nur Bild-/Link-URLs der offiziellen Quellen (Apple, TVmaze, AniList). */
+const safeUrl = u => (typeof u === 'string' && /^https:\/\/([a-z0-9-]+\.)*(mzstatic\.com|tvmaze\.com|apple\.com|anilist\.co)\/[^\s"'<>]*$/i.test(u) ? u : null);
+/** Erlaubt sichere https-Links für vom Nutzer eingefügte Streaming-Direktlinks. */
+const safeStreamUrl = u => {
+  const s = String(u || '').trim();
+  return /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"'<>]*)?$/i.test(s) ? s : '';
+};
+const ONLINE_SOURCES = ['tmdb', 'itunes', 'tvmaze', 'anilist'];
 const isOnlineSource = src => ONLINE_SOURCES.includes(src);
-const SOURCE_LABEL = { tmdb: 'TMDB', itunes: 'iTunes', tvmaze: 'TVmaze', custom: 'eigener Titel' };
+const SOURCE_LABEL = { itunes: 'Apple iTunes', tvmaze: 'TVmaze', anilist: 'AniList', custom: 'eigener Titel' };
 const stripHtml = html => (html ? (new DOMParser().parseFromString(html, 'text/html').body.textContent || '').trim() : '');
 const localDay = (offsetDays = 0) => {
   const d = new Date(Date.now() + offsetDays * 86400000);
@@ -574,6 +781,62 @@ const formatLocalDate = iso => {
 };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const trailerSearchURL = t => `https://www.youtube.com/results?search_query=${encodeURIComponent(`${t.title}${t.year ? ' ' + t.year : ''} Trailer deutsch`)}`;
+const justWatchURL = t => `https://www.justwatch.com/de/Suche?q=${encodeURIComponent(t.title)}`;
+const werStreamtURL = t => `https://www.werstreamt.es/filme-serien/?q=${encodeURIComponent(t.title)}`;
+
+/** Formatiert Sekunden als „42:15“ oder „1:12:30“. */
+function fmtTime(sec) {
+  const s = Math.max(0, Math.round(Number(sec) || 0));
+  if (!s) return '';
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  const pad = n => String(n).padStart(2, '0');
+  return h ? `${h}:${pad(m)}:${pad(r)}` : `${m}:${pad(r)}`;
+}
+
+/** Parst Zeitangaben wie „48“, „42:15“ oder „1:12:30“ in Sekunden. */
+function parseTime(str) {
+  const raw = String(str || '').trim();
+  if (!raw) return 0;
+  if (/^\d+$/.test(raw)) return clamp(parseInt(raw, 10) * 60, 0, 36000);
+  const parts = raw.split(':').map(x => parseInt(x, 10));
+  if (parts.some(n => Number.isNaN(n) || n < 0)) return 0;
+  if (parts.length === 2) return clamp(parts[0] * 60 + parts[1], 0, 36000);
+  if (parts.length === 3) return clamp(parts[0] * 3600 + parts[1] * 60 + parts[2], 0, 36000);
+  return 0;
+}
+
+/** Vermutet den passenden Streaming-Dienst anhand von Sender, Reihe oder Nutzer-Abos. */
+function guessPlatform(t, entry = null) {
+  if (entry?.platform && SERVICE_BY_ID[entry.platform]) return entry.platform;
+  if (t.platform && SERVICE_BY_ID[t.platform]) return t.platform;
+  const net = norm(t.network || '');
+  if (net) {
+    if (net.includes('netflix')) return 'netflix';
+    if (net.includes('disney')) return 'disney';
+    if (net.includes('amazon') || net.includes('prime')) return 'prime';
+    if (net.includes('apple')) return 'apple';
+    if (net.includes('paramount')) return 'paramount';
+    if (net.includes('hbo') || net.includes('sky') || net.includes('wow')) return 'wow';
+    if (net.includes('rtl')) return 'rtl';
+    if (net.includes('crunchyroll')) return 'crunchyroll';
+    if (net.includes('joyn')) return 'joyn';
+    if (net.includes('ard') || net.includes('das erste')) return 'ard';
+    if (net.includes('zdf')) return 'zdf';
+  }
+  const f = t.franchise && FRANCHISE_BY_NAME[norm(t.franchise)];
+  if (f?.home && SERVICE_BY_ID[f.home]) return f.home;
+  if ((t.genres || []).includes('Anime')) return 'crunchyroll';
+  return Store.state.services?.[0] || 'netflix';
+}
+
+function bridgeUrl(t, entry, platId) {
+  if (entry?.streamUrl) return { url: entry.streamUrl, direct: true, svc: SERVICE_BY_ID[platId] || null };
+  const svc = SERVICE_BY_ID[platId] || SERVICE_BY_ID.netflix;
+  return { url: svc.url(t.title), direct: false, svc };
+}
+
 function interleave(a, b, ratio = 2) {
   const out = [];
   let i = 0, j = 0;
@@ -609,6 +872,7 @@ const ICONS = {
   check: '<path d="M20 6L9 17l-5-5"/>',
   shuffle: '<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
   play: '<path d="M7 4.5v15l12-7.5z"/>',
+  external: '<path d="M14 3h7v7M10 14L21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>',
   bookmark: '<path d="M6 3h12v18l-6-4-6 4z"/>',
   ban: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
   download: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
@@ -621,10 +885,8 @@ const icon = (name, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" fill=
 
 /* =========================================================================
    3. DATENSCHICHT – Persistenz
-   Der Store spricht nur mit einem Adapter (async load/save/clear).
-   Für einen späteren Server-Login (Supabase, Firebase …) genügt ein
-   zweiter Adapter mit derselben Schnittstelle; profile.id dient dann als
-   Schlüssel für den Nutzerdatensatz.
+   Alle Nutzerdaten bleiben lokal im Browser. Der Store spricht nur mit
+   einem Adapter (async load/save/clear).
    ========================================================================= */
 
 const LocalStorageAdapter = {
@@ -643,9 +905,11 @@ function defaultState() {
   return {
     schemaVersion: SCHEMA_VERSION,
     profile: { id: uid(), name: '', createdAt: Date.now() },
-    entries: {},      // titleId → { status, season, episode, rating, vote, dismissed, note, addedAt, updatedAt }
-    titles: {},       // eigene Titel + übernommene Online-Titel (Snapshot inkl. tmdbId)
+    entries: {},      // titleId → { status, season, episode, positionSec, platform, streamUrl, rating, vote, dismissed, note, addedAt, updatedAt }
+    titles: {},       // eigene Titel + übernommene Online-Titel
     interests: [],
+    services: [],     // ausgewählte Streaming-Dienste, z. B. ['netflix', 'disney']
+    signals: [],      // TikTok-Verhaltenssignale (zeitgewichtet, max. 240)
     meta: { updatedAt: Date.now() },
   };
 }
@@ -662,10 +926,16 @@ function migrate(raw) {
     entries: isObj(raw.entries) ? raw.entries : {},
     titles: isObj(raw.titles) ? raw.titles : {},
     interests: Array.isArray(raw.interests) ? raw.interests : [],
+    services: Array.isArray(raw.services) ? raw.services : [],
+    signals: Array.isArray(raw.signals) ? raw.signals : [],
     meta: { ...d.meta, ...(isObj(raw.meta) ? raw.meta : {}) },
   };
   s.profile.name = String(s.profile.name || '').slice(0, 40);
-  s.interests = [...new Set(s.interests.filter(x => typeof x === 'string' && x.trim()).map(x => x.trim().slice(0, 60)))].slice(0, 100);
+  s.interests = [...new Set(s.interests.filter(x => typeof x === 'string' && x.trim()).map(x => x.trim().slice(0, 60)))].slice(0, 150);
+  s.services = [...new Set(s.services.filter(id => !!SERVICE_BY_ID[id]))];
+  s.signals = s.signals
+    .filter(x => isObj(x) && typeof x.w === 'number' && Number.isFinite(x.w))
+    .slice(-240);
   for (const [id, t] of Object.entries(s.titles)) {
     if (!isObj(t) || typeof t.title !== 'string' || !t.title.trim()) { delete s.titles[id]; continue; }
     t.id = id;
@@ -674,11 +944,13 @@ function migrate(raw) {
     t.year = parseInt(t.year, 10) || null;
     t.genres = Array.isArray(t.genres) ? t.genres.filter(g => typeof g === 'string') : [];
     t.seasons = parseInt(t.seasons, 10) || null;
-    t.tmdbId = parseInt(t.tmdbId, 10) || null;
+    t.runtime = parseInt(t.runtime, 10) || null;
     t.poster = safePath(t.poster) || safeUrl(t.poster) || null;
     t.link = safeUrl(t.link) || null;
     t.itunesId = parseInt(t.itunesId, 10) || null;
     t.tvmazeId = parseInt(t.tvmazeId, 10) || null;
+    t.anilistId = parseInt(t.anilistId, 10) || null;
+    t.platform = SERVICE_BY_ID[t.platform] ? t.platform : null;
     t.franchise = typeof t.franchise === 'string' && t.franchise.trim() ? t.franchise.trim() : null;
     t.overview = typeof t.overview === 'string' ? t.overview : '';
     if (!isObj(t.episodes)) delete t.episodes;
@@ -692,9 +964,12 @@ function migrate(raw) {
     e.note = typeof e.note === 'string' ? e.note.trim().slice(0, 400) : '';
     e.season = Math.max(1, parseInt(e.season, 10) || 1);
     e.episode = Math.max(1, parseInt(e.episode, 10) || 1);
+    e.positionSec = clamp(parseInt(e.positionSec, 10) || 0, 0, 36000);
+    e.platform = SERVICE_BY_ID[e.platform] ? e.platform : null;
+    e.streamUrl = safeStreamUrl(e.streamUrl);
     e.addedAt = Number(e.addedAt) || Date.now();
     e.updatedAt = Number(e.updatedAt) || e.addedAt;
-    if (!e.status && !e.rating && !e.vote && !e.dismissed && !e.note) delete s.entries[id];
+    if (!e.status && !e.rating && !e.vote && !e.dismissed && !e.note && !e.positionSec && !e.streamUrl) delete s.entries[id];
   }
   return s;
 }
@@ -735,18 +1010,13 @@ const Store = {
 };
 
 const Settings = {
-  getToken() { try { return (localStorage.getItem(TOKEN_KEY) || '').trim(); } catch { return ''; } },
-  setToken(t) { try { localStorage.setItem(TOKEN_KEY, t.trim()); } catch { /* ignorieren */ } },
-  clearToken() { try { localStorage.removeItem(TOKEN_KEY); } catch { /* ignorieren */ } },
-  freeEnabled() { try { return localStorage.getItem(FREE_KEY) !== '0'; } catch { return true; } },
-  setFree(on) { try { localStorage.setItem(FREE_KEY, on ? '1' : '0'); } catch { /* ignorieren */ } },
+  onlineEnabled() { try { return localStorage.getItem(FREE_KEY) !== '0'; } catch { return true; } },
+  setOnline(on) { try { localStorage.setItem(FREE_KEY, on ? '1' : '0'); } catch { /* ignorieren */ } },
 };
 
 /* =========================================================================
-   4. API-SCHICHT – TMDB
-   fetchTMDB() ist der einzige Ort, der mit dem Netzwerk spricht. Ein
-   Server-Proxy oder eine andere Quelle lässt sich hier austauschen, ohne
-   dass der Rest der App angepasst werden muss.
+   4. API-SCHICHT – Offizielle, legale Datenbanken ohne Schlüssel
+   Apple iTunes (Filme DE) · TVmaze (Serien, CC BY-SA) · AniList (Anime)
    ========================================================================= */
 
 const Cache = {
@@ -763,7 +1033,6 @@ const Cache = {
     try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(CACHE_PREFIX)) out.push(k); } } catch { /* ignorieren */ }
     return out;
   },
-  /** Entfernt die ältere Hälfte der Einträge, wenn der Speicher voll ist. */
   prune() {
     const items = this.keys().map(k => { let ts = 0; try { ts = JSON.parse(localStorage.getItem(k)).ts || 0; } catch { /* defekt */ } return { k, ts }; });
     items.sort((a, b) => a.ts - b.ts).slice(0, Math.ceil(items.length / 2)).forEach(({ k }) => localStorage.removeItem(k));
@@ -772,17 +1041,10 @@ const Cache = {
 };
 
 class ApiError extends Error {
-  constructor(code, message, status = 0, source = 'TMDB') { super(message); this.code = code; this.status = status; this.source = source; }
+  constructor(code, message, status = 0, source = 'Online-Dienst') { super(message); this.code = code; this.status = status; this.source = source; }
 }
 
-/** Erkennt v3-API-Key (32 Hex-Zeichen) oder v4-Read-Access-Token (JWT). */
-function tmdbAuth(token) {
-  return /^[a-f0-9]{32}$/i.test(token)
-    ? { query: { api_key: token }, headers: {} }
-    : { query: {}, headers: { Authorization: `Bearer ${token}` } };
-}
-
-/** JSONP-Ausweichweg für Dienste, die keinen Browser-Zugriff per CORS erlauben (iTunes). */
+/** JSONP-Ausweichweg für Dienste ohne CORS-Header (Apple iTunes). */
 function loadJSONP(url, timeout, source) {
   return new Promise((resolve, reject) => {
     const cb = '__cineMatchJsonp_' + uid().replace(/\W/g, '');
@@ -796,35 +1058,30 @@ function loadJSONP(url, timeout, source) {
   });
 }
 
-async function httpJSON(url, { headers = {}, timeout = 12000, source = 'TMDB', jsonp = false } = {}) {
+async function httpJSON(url, { method = 'GET', body = null, headers = {}, timeout = 12000, source = 'Online-Dienst', jsonp = false } = {}) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeout);
   let res;
   try {
-    res = await fetch(url, { headers: { accept: 'application/json', ...headers }, signal: ctrl.signal });
+    const reqHeaders = { accept: 'application/json', ...headers };
+    if (body) reqHeaders['content-type'] = 'application/json';
+    res = await fetch(url, { method, body: body ? JSON.stringify(body) : undefined, headers: reqHeaders, signal: ctrl.signal });
   } catch {
-    if (jsonp) return loadJSONP(url, timeout, source);
+    if (jsonp && method === 'GET') return loadJSONP(url, timeout, source);
     throw new ApiError('NETWORK', `Keine Verbindung zu ${source}.`, 0, source);
   } finally {
     clearTimeout(timer);
   }
   if (!res.ok) {
-    const code = res.status === 401 ? 'AUTH'
-      : res.status === 429 || (res.status === 403 && source === 'iTunes') ? 'RATE'
+    const code = res.status === 429 || (res.status === 403 && source === 'Apple iTunes') ? 'RATE'
       : res.status === 404 ? 'NOT_FOUND' : 'HTTP';
     throw new ApiError(code, `${source} antwortet mit Status ${res.status}.`, res.status, source);
   }
   return res.json();
 }
 
-/**
- * Gemeinsamer Abruf mit Cache für alle Online-Quellen.
- * @param {object} opts { ttl, force, cache, transform, timeout, headers, source, jsonp }
- * @returns {Promise<{data, fetchedAt, fromCache, stale, error?}>}
- * Bei Netzwerkfehlern wird – falls vorhanden – ein veralteter Cache-Eintrag geliefert.
- */
 async function cachedRequest(cacheKey, url, opts = {}) {
-  const { ttl = CACHE_TTL, force = false, cache = true, transform = null, source = 'TMDB' } = opts;
+  const { ttl = CACHE_TTL, force = false, cache = true, transform = null, source = 'Online-Dienst' } = opts;
   if (cache && !force) {
     const hit = Cache.get(cacheKey);
     if (hit && Date.now() - hit.ts < ttl) return { data: hit.data, fetchedAt: hit.ts, fromCache: true, stale: false };
@@ -836,7 +1093,7 @@ async function cachedRequest(cacheKey, url, opts = {}) {
     return { data, fetchedAt: Date.now(), fromCache: false, stale: false };
   } catch (err) {
     const e = err instanceof ApiError ? err : new ApiError('UNKNOWN', String(err?.message || err), 0, source);
-    if (cache && e.code !== 'AUTH' && e.code !== 'NOT_FOUND') {
+    if (cache && e.code !== 'NOT_FOUND') {
       const hit = Cache.get(cacheKey);
       if (hit) return { data: hit.data, fetchedAt: hit.ts, fromCache: true, stale: true, error: e };
     }
@@ -844,30 +1101,11 @@ async function cachedRequest(cacheKey, url, opts = {}) {
   }
 }
 
-/**
- * Holt Daten von TMDB.
- * @param {string} path   z. B. '/movie/now_playing'
- * @param {object} params Query-Parameter
- * @param {object} opts   siehe cachedRequest
- */
-async function fetchTMDB(path, params = {}, opts = {}) {
-  const token = Settings.getToken();
-  if (!token) throw new ApiError('NO_KEY', 'Kein TMDB-Schlüssel hinterlegt.');
-  const auth = tmdbAuth(token);
-  const url = new URL(TMDB_BASE + path);
-  for (const [k, v] of Object.entries({ ...params, ...auth.query })) url.searchParams.set(k, v);
-  const cacheKey = path + '?' + new URLSearchParams(Object.entries(params).sort()).toString();
-  return cachedRequest(cacheKey, url.toString(), { ...opts, headers: auth.headers, source: 'TMDB' });
-}
-
-/** Holt JSON von schlüsselfreien Quellen (iTunes, TVmaze). */
-const fetchJSON = (url, opts = {}) => cachedRequest(url, url, opts);
+const fetchJSON = (url, opts = {}) => cachedRequest(opts.cacheKey || url, url, opts);
 
 function apiErrorText(err) {
   const src = err?.source || 'Der Online-Dienst';
   switch (err?.code) {
-    case 'NO_KEY': return 'Hinterlege deinen TMDB-Schlüssel in den Einstellungen, um aktuelle Releases zu sehen.';
-    case 'AUTH': return 'Der TMDB-Schlüssel wurde abgelehnt. Bitte prüfe ihn im Konto-Bereich.';
     case 'RATE': return `${src} meldet gerade zu viele Anfragen. Bitte versuche es gleich noch einmal.`;
     case 'NETWORK': return `Keine Verbindung zu ${src}. Prüfe deine Internetverbindung.`;
     case 'NOT_FOUND': return 'Dieser Eintrag wurde online nicht gefunden.';
@@ -875,9 +1113,7 @@ function apiErrorText(err) {
   }
 }
 
-const genreNames = ids => [...new Set((ids || []).flatMap(id => TMDB_GENRES[id] || []))];
-
-/** Ordnet einen Titel einer Reihe zu: bekannte Muster + Reihen aus eigenen Titeln. */
+/** Ordnet einen Titel einer Reihe zu: 60+ bekannte Muster + Reihen aus eigenen Titeln. */
 function detectFranchise(t) {
   const text = `${t.title || ''} ${t.originalTitle || ''}`;
   const known = FRANCHISES.find(f => f.re.test(text));
@@ -889,80 +1125,19 @@ function detectFranchise(t) {
   return null;
 }
 
-const slimResult = r => ({
-  id: r.id, media_type: r.media_type, title: r.title, name: r.name, original_title: r.original_title,
-  original_name: r.original_name, release_date: r.release_date, first_air_date: r.first_air_date,
-  genre_ids: r.genre_ids, overview: r.overview, poster_path: r.poster_path, vote_average: r.vote_average,
-  vote_count: r.vote_count, popularity: r.popularity,
-});
+/** Erkennt passende Stimmungen/Vibes aus Titel, Beschreibung und Genres. */
+function detectMoods(t) {
+  const text = `${t.title || ''} ${t.originalTitle || ''} ${t.overview || ''} ${(t.genres || []).join(' ')}`;
+  return MOODS.filter(m => m.re.test(text)).map(m => m.name);
+}
 
-const TMDB = {
-  /** Wandelt ein TMDB-Ergebnis in das einheitliche Titel-Format um. */
-  normalize(raw, forcedType) {
-    const type = forcedType || raw.media_type;
-    if ((type !== 'movie' && type !== 'tv') || !raw.id) return null;
-    const title = raw.title || raw.name;
-    if (!title) return null;
-    const date = (type === 'movie' ? raw.release_date : raw.first_air_date) || '';
-    const t = {
-      id: `tmdb:${type}:${raw.id}`, source: 'tmdb', tmdbId: raw.id, type, title,
-      originalTitle: raw.original_title || raw.original_name || '',
-      year: parseInt(date, 10) || null, releaseDate: date || null,
-      genres: genreNames(raw.genre_ids || (raw.genres || []).map(g => g.id)),
-      overview: raw.overview || '', poster: safePath(raw.poster_path),
-      tmdbRating: raw.vote_average ? Math.round(raw.vote_average * 10) / 10 : null,
-      tmdbVotes: raw.vote_count || 0, popularity: raw.popularity || 0, seasons: null,
-    };
-    t.franchise = detectFranchise(t);
-    return t;
-  },
-  async list(key, force = false) {
-    const def = ONLINE_LISTS[key];
-    const r = await fetchTMDB(def.path, { ...def.params, page: 1 }, {
-      force, transform: d => ({ results: (d.results || []).map(slimResult) }),
-    });
-    return { ...r, items: (r.data.results || []).map(x => TMDB.normalize(x, def.type)).filter(Boolean) };
-  },
-  details(type, id) {
-    return fetchTMDB(`/${type}/${id}`, { language: 'de-DE', append_to_response: 'videos', include_video_language: 'de,en' }, {
-      ttl: 7 * DAY,
-      transform: d => {
-        const vids = (d.videos?.results || []).filter(v => v.site === 'YouTube' && /^[A-Za-z0-9_-]{6,20}$/.test(v.key || ''));
-        const trailer = vids.find(v => v.type === 'Trailer' && v.iso_639_1 === 'de')
-          || vids.find(v => v.type === 'Trailer')
-          || vids.find(v => v.type === 'Teaser')
-          || null;
-        return {
-          id: d.id, title: d.title, name: d.name, release_date: d.release_date, first_air_date: d.first_air_date,
-          poster_path: d.poster_path, vote_average: d.vote_average, vote_count: d.vote_count, overview: d.overview,
-          genres: d.genres, number_of_seasons: d.number_of_seasons, runtime: d.runtime, tagline: d.tagline,
-          trailerKey: trailer?.key || null,
-          seasons: (d.seasons || []).map(s => ({ season_number: s.season_number, episode_count: s.episode_count })),
-        };
-      },
-    });
-  },
-  providers(type, id) {
-    return fetchTMDB(`/${type}/${id}/watch/providers`, {}, {
-      ttl: DAY, transform: d => ({ id: d.id, results: { DE: d.results?.DE || null } }),
-    });
-  },
-  async search(query) {
-    const r = await fetchTMDB('/search/multi', { query, language: 'de-DE', include_adult: 'false', page: 1 }, {
-      transform: d => ({ results: (d.results || []).filter(x => x.media_type === 'movie' || x.media_type === 'tv').map(slimResult) }),
-    });
-    return (r.data.results || []).map(x => TMDB.normalize(x)).filter(Boolean);
-  },
-};
-
-/* ---------- Kostenlose Quellen ohne Schlüssel: iTunes (Filme) & TVmaze (Serien) ---------- */
-
-/** Genre-Namen aus iTunes (deutsch/englisch) und TVmaze (englisch) → eigenes Vokabular. */
+/** Genre-Namen aus iTunes, TVmaze & AniList → eigenes einheitliches Vokabular. */
 const LOOSE_GENRES = {
-  ...GENRE_SYNONYMS, 'science fiction': 'Sci-Fi', 'kids': 'Kinder', 'children': 'Kinder', 'family': 'Familie',
-  'dokumentarfilm': 'Doku', 'liebesfilm': 'Romantik', 'romanze': 'Romantik', 'supernatural': 'Fantasy',
-  'espionage': 'Thriller', 'medical': 'Drama', 'legal': 'Drama', 'war': 'Krieg', 'music': 'Musik',
-  'sports': 'Doku', 'nature': 'Doku', 'travel': 'Doku', 'food': 'Doku',
+  ...GENRE_SYNONYMS, 'science fiction': 'Sci-Fi', 'sci fi': 'Sci-Fi', 'kids': 'Kinder', 'children': 'Kinder',
+  'family': 'Familie', 'dokumentarfilm': 'Doku', 'liebesfilm': 'Romantik', 'romanze': 'Romantik',
+  'supernatural': 'Fantasy', 'mahou shoujo': 'Fantasy', 'mecha': 'Sci-Fi', 'psychological': 'Thriller',
+  'slice of life': 'Drama', 'espionage': 'Thriller', 'medical': 'Drama', 'legal': 'Drama',
+  'war': 'Krieg', 'music': 'Musik', 'sports': 'Sport', 'nature': 'Doku', 'travel': 'Doku', 'food': 'Doku',
 };
 function looseGenres(names) {
   const out = new Set();
@@ -977,9 +1152,9 @@ function looseGenres(names) {
   return [...out];
 }
 
-/** Apple-Artwork in Postergröße anfordern. */
 const bigArtwork = u => (typeof u === 'string' ? u.replace(/\/\d+x\d+[a-z]*(-\d+)?\.(jpg|png)$/i, '/400x600bb.jpg') : null);
 
+/* ---------- 1) Apple iTunes (Filme DE – offiziell, kostenlos, ohne Schlüssel) ---------- */
 const Itunes = {
   normalize(r) {
     const id = r?.trackId || r?.collectionId;
@@ -988,6 +1163,7 @@ const Itunes = {
     const t = {
       id: `itunes:${id}`, source: 'itunes', itunesId: id, type: 'movie', title, originalTitle: '',
       year: parseInt(r.releaseDate, 10) || null, releaseDate: r.releaseDate ? r.releaseDate.slice(0, 10) : null,
+      runtime: r.trackTimeMillis ? Math.round(r.trackTimeMillis / 60000) : null,
       genres: looseGenres([r.primaryGenreName]), overview: r.longDescription || r.shortDescription || '',
       poster: safeUrl(bigArtwork(r.artworkUrl100)), link: safeUrl(r.trackViewUrl),
       price: r.trackPrice ?? null, rentalPrice: r.trackRentalPrice ?? null, currency: r.currency || 'EUR',
@@ -1006,7 +1182,7 @@ const Itunes = {
     const date = e['im:releaseDate']?.label || '';
     const t = {
       id: `itunes:${id}`, source: 'itunes', itunesId: id, type: 'movie', title, originalTitle: '',
-      year: parseInt(date, 10) || null, releaseDate: date ? date.slice(0, 10) : null,
+      year: parseInt(date, 10) || null, releaseDate: date ? date.slice(0, 10) : null, runtime: null,
       genres: looseGenres([e.category?.attributes?.label]), overview: e.summary?.label || '',
       poster: safeUrl(bigArtwork(images[images.length - 1]?.label)), link: safeUrl(href),
       price: parseFloat(e['im:price']?.attributes?.amount) || null,
@@ -1016,28 +1192,28 @@ const Itunes = {
     t.franchise = detectFranchise(t);
     return t;
   },
-  /** Top-Filme im deutschen iTunes Store (Charts). */
   topMovies(force = false) {
     return fetchJSON(`${ITUNES_BASE}/de/rss/topmovies/limit=100/json`, {
-      force, source: 'iTunes', jsonp: true,
+      force, source: 'Apple iTunes', jsonp: true,
       transform: d => ({ items: [].concat(d?.feed?.entry || []).map((e, i) => Itunes.normalizeFeed(e, i)).filter(Boolean) }),
     });
   },
   search(term) {
     const q = new URLSearchParams({ term, country: 'de', media: 'movie', entity: 'movie', limit: '25' });
     return fetchJSON(`${ITUNES_BASE}/search?${q}`, {
-      source: 'iTunes', jsonp: true, ttl: DAY,
+      source: 'Apple iTunes', jsonp: true, ttl: DAY,
       transform: d => ({ items: (d?.results || []).map(r => Itunes.normalize(r)).filter(Boolean) }),
     });
   },
   lookup(id) {
     return fetchJSON(`${ITUNES_BASE}/lookup?id=${encodeURIComponent(id)}&country=de`, {
-      source: 'iTunes', jsonp: true, ttl: DAY,
+      source: 'Apple iTunes', jsonp: true, ttl: DAY,
       transform: d => ({ items: (d?.results || []).map(r => Itunes.normalize(r)).filter(Boolean) }),
     });
   },
 };
 
+/* ---------- 2) TVmaze (Serien – offiziell, kostenlos, CC BY-SA, ohne Schlüssel) ---------- */
 const slimShow = s => s && ({
   id: s.id, name: s.name, premiered: s.premiered, genres: s.genres, summary: s.summary,
   image: s.image ? { medium: s.image.medium } : null, rating: s.rating, weight: s.weight, language: s.language, url: s.url,
@@ -1058,7 +1234,6 @@ const Tvmaze = {
     t.franchise = detectFranchise(t);
     return t;
   },
-  /** Heute laufende Folgen: deutsches TV + Streamingdienste. Liefert die zugehörigen Serien. */
   async schedule(force = false) {
     const day = localDay();
     const opts = {
@@ -1081,6 +1256,20 @@ const Tvmaze = {
     }
     return { ...mergeMeta(ok), shows: [...byId.values()].sort((a, b) => (b.show.weight || 0) - (a.show.weight || 0)) };
   },
+  /** Beliebte Serien aus dem TVmaze-Index (gecacht für 24 Std.). */
+  popular(force = false) {
+    return fetchJSON(`${TVMAZE_BASE}/shows?page=0`, {
+      force, source: 'TVmaze', ttl: DAY,
+      transform: d => ({
+        items: (Array.isArray(d) ? d : [])
+          .filter(s => s && (s.weight || 0) >= 88 && (!s.language || ['English', 'German'].includes(s.language)))
+          .sort((a, b) => (b.weight || 0) - (a.weight || 0) || (b.rating?.average || 0) - (a.rating?.average || 0))
+          .slice(0, 60)
+          .map(s => Tvmaze.normalize(slimShow(s)))
+          .filter(Boolean),
+      }),
+    });
+  },
   search(q) {
     return fetchJSON(`${TVMAZE_BASE}/search/shows?q=${encodeURIComponent(q)}`, {
       source: 'TVmaze', ttl: DAY,
@@ -1095,7 +1284,51 @@ const Tvmaze = {
   },
 };
 
-/** Fasst Cache-Infos mehrerer Abrufe zusammen. */
+/* ---------- 3) AniList (Anime – offizielle GraphQL-API, kostenlos, ohne Schlüssel) ---------- */
+const ANILIST_FIELDS = 'id format title { english romaji } seasonYear episodes duration genres description(asHtml:false) averageScore popularity coverImage { large } siteUrl trailer { id site }';
+
+const AniList = {
+  normalize(m) {
+    if (!m?.id) return null;
+    const title = m.title?.english || m.title?.romaji;
+    if (!title) return null;
+    const isMovie = m.format === 'MOVIE';
+    const genres = [...new Set(['Anime', ...looseGenres(m.genres)])];
+    const trailerKey = m.trailer?.site === 'youtube' && /^[A-Za-z0-9_-]{6,20}$/.test(m.trailer.id || '') ? m.trailer.id : null;
+    const t = {
+      id: `anilist:${m.id}`, source: 'anilist', anilistId: m.id, type: isMovie ? 'movie' : 'tv',
+      title, originalTitle: m.title?.romaji && m.title.romaji !== title ? m.title.romaji : '',
+      year: m.seasonYear || null, releaseDate: m.seasonYear ? `${m.seasonYear}-01-01` : null,
+      seasons: isMovie ? null : 1,
+      episodes: !isMovie && m.episodes ? { 1: m.episodes } : undefined,
+      runtime: isMovie ? (m.duration || null) : null,
+      genres, overview: stripHtml(m.description || '').replace(/\s+/g, ' ').slice(0, 480),
+      poster: safeUrl(m.coverImage?.large), link: safeUrl(m.siteUrl),
+      tmdbRating: m.averageScore ? Math.round(m.averageScore) / 10 : null,
+      tmdbVotes: m.popularity || 100, ratingSource: 'AniList',
+      popularity: Math.min(100, Math.round((m.popularity || 0) / 3000)),
+      platform: 'crunchyroll', trailerKey,
+    };
+    t.franchise = detectFranchise(t);
+    return t;
+  },
+  query(cacheKey, gql, variables, opts = {}) {
+    return cachedRequest(cacheKey, ANILIST_BASE, {
+      method: 'POST', body: { query: gql, variables }, source: 'AniList',
+      transform: d => ({ items: (d?.data?.Page?.media || []).map(AniList.normalize).filter(Boolean) }),
+      ...opts,
+    });
+  },
+  trending(force = false) {
+    const gql = `query { Page(page:1, perPage:30) { media(type:ANIME, sort:TRENDING_DESC, isAdult:false) { ${ANILIST_FIELDS} } } }`;
+    return this.query('anilist:trending', gql, {}, { force });
+  },
+  search(q) {
+    const gql = `query($q:String) { Page(page:1, perPage:16) { media(type:ANIME, search:$q, isAdult:false, sort:POPULARITY_DESC) { ${ANILIST_FIELDS} } } }`;
+    return this.query(`anilist:q:${norm(q)}`, gql, { q }, { ttl: DAY });
+  },
+};
+
 function mergeMeta(results) {
   return {
     fetchedAt: Math.min(...results.map(r => r.fetchedAt)),
@@ -1105,24 +1338,36 @@ function mergeMeta(results) {
   };
 }
 
-/** Die vier Reiter, gespeist aus iTunes-Charts und dem TVmaze-Sendeplan. */
-const FreeSource = {
+/** Kombiniert alle drei offiziellen, schlüsselfreien Datenbanken (iTunes + TVmaze + AniList). */
+const Sources = {
+  mode() { return Settings.onlineEnabled() ? 'online' : 'off'; },
+  name() { return this.mode() === 'online' ? 'iTunes · TVmaze · AniList' : 'Offline-Katalog'; },
   async list(key, force = false) {
+    if (key === 'anime') {
+      const r = await AniList.trending(force);
+      return { ...r, items: r.data.items };
+    }
     if (key === 'on_the_air') {
-      const r = await Tvmaze.schedule(force);
-      let shows = r.shows.filter(x => x.isNew);
-      if (shows.length < 12) shows = shows.concat(r.shows.filter(x => !x.isNew));
-      return { ...r, items: shows.slice(0, 40).map(x => Tvmaze.normalize(x.show)).filter(Boolean) };
+      const [sched, pop] = await Promise.allSettled([Tvmaze.schedule(force), Tvmaze.popular(force)]);
+      if (sched.status === 'rejected' && pop.status === 'rejected') throw sched.reason;
+      const ok = [sched, pop].filter(x => x.status === 'fulfilled').map(x => x.value);
+      const live = sched.status === 'fulfilled' ? sched.value.shows.slice(0, 24).map(x => Tvmaze.normalize(x.show)).filter(Boolean) : [];
+      const top = pop.status === 'fulfilled' ? pop.value.data.items.slice(0, 32) : [];
+      const seen = new Set();
+      const items = interleave(live, top, 1).filter(t => { if (seen.has(t.id)) return false; seen.add(t.id); return true; });
+      return { ...mergeMeta(ok), items };
     }
     if (key === 'trending') {
-      const [mov, tv] = await Promise.allSettled([Itunes.topMovies(force), Tvmaze.schedule(force)]);
-      if (mov.status === 'rejected' && tv.status === 'rejected') throw mov.reason;
-      const ok = [mov, tv].filter(x => x.status === 'fulfilled').map(x => x.value);
+      const [mov, tv, ani] = await Promise.allSettled([Itunes.topMovies(force), Tvmaze.schedule(force), AniList.trending(force)]);
+      const ok = [mov, tv, ani].filter(x => x.status === 'fulfilled').map(x => x.value);
+      if (!ok.length) throw mov.reason;
       const movies = mov.status === 'fulfilled' ? mov.value.data.items.slice(0, 26) : [];
-      const shows = tv.status === 'fulfilled' ? tv.value.shows.slice(0, 13).map(x => Tvmaze.normalize(x.show)).filter(Boolean) : [];
+      const shows = tv.status === 'fulfilled' ? tv.value.shows.slice(0, 14).map(x => Tvmaze.normalize(x.show)).filter(Boolean) : [];
+      const animes = ani.status === 'fulfilled' ? ani.value.data.items.slice(0, 10) : [];
+      const mixed = interleave(interleave(movies, shows, 2), animes, 4);
       const meta = mergeMeta(ok);
-      if (!meta.error) meta.error = [mov, tv].find(x => x.status === 'rejected')?.reason || null;
-      return { ...meta, items: interleave(movies, shows, 2) };
+      if (!meta.error) meta.error = [mov, tv, ani].find(x => x.status === 'rejected')?.reason || null;
+      return { ...meta, items: mixed };
     }
     const r = await Itunes.topMovies(force);
     const today = localDay(), yearAgo = localDay(-365);
@@ -1132,28 +1377,19 @@ const FreeSource = {
     return { ...r, items };
   },
   async search(q) {
-    const [mov, tv] = await Promise.allSettled([Itunes.search(q), Tvmaze.search(q)]);
-    if (mov.status === 'rejected' && tv.status === 'rejected') throw mov.reason;
+    const [mov, tv, ani] = await Promise.allSettled([Itunes.search(q), Tvmaze.search(q), AniList.search(q)]);
+    const ok = [mov, tv, ani].filter(x => x.status === 'fulfilled');
+    if (!ok.length) throw mov.reason;
     const movies = mov.status === 'fulfilled' ? mov.value.data.items : [];
     const shows = tv.status === 'fulfilled' ? tv.value.data.items : [];
-    return interleave(movies, shows, 1);
+    const animes = ani.status === 'fulfilled' ? ani.value.data.items.slice(0, 8) : [];
+    return interleave(interleave(movies, shows, 1), animes, 3);
   },
 };
 
-/** Welche Online-Quelle gerade aktiv ist: TMDB (mit Schlüssel), kostenlos (iTunes + TVmaze) oder aus. */
-const Sources = {
-  mode() { return Settings.getToken() ? 'tmdb' : Settings.freeEnabled() ? 'free' : 'off'; },
-  name() { return { tmdb: 'TMDB', free: 'iTunes & TVmaze', off: '–' }[this.mode()]; },
-  list(key, force) { return this.mode() === 'tmdb' ? TMDB.list(key, force) : FreeSource.list(key, force); },
-  search(q) { return this.mode() === 'tmdb' ? TMDB.search(q) : FreeSource.search(q); },
-};
+const listDef = key => ONLINE_LISTS[key] || ONLINE_LISTS.trending;
 
-function listDef(key) {
-  const d = ONLINE_LISTS[key];
-  return Sources.mode() === 'free' ? { ...d, label: d.freeLabel || d.label, tag: d.freeTag || key } : { ...d, tag: key };
-}
-
-/** Laufzeit-Speicher für online geladene Titel (nicht persistent; dafür gibt es den Cache). */
+/** Laufzeit-Speicher für online geladene Titel. */
 const Runtime = {
   titles: new Map(),
   tags: new Map(),
@@ -1199,7 +1435,6 @@ const Online = {
     await Promise.allSettled(Object.keys(ONLINE_LISTS).map(k => this.load(k, force)));
     App.softRender();
   },
-  /** Beim Wechsel der Quelle alles Online-Geladene verwerfen. */
   reset() {
     this.lists = {};
     Runtime.titles.clear();
@@ -1212,7 +1447,6 @@ const Online = {
   },
 };
 
-/** Ändert einen Titel und speichert die Änderung, falls er in den Nutzerdaten liegt. */
 function patchTitle(t, patch) {
   Object.assign(t, patch);
   const stored = Store.state.titles[t.id];
@@ -1220,31 +1454,6 @@ function patchTitle(t, patch) {
   if (stored) Store.persist();
 }
 
-/** Übernimmt TMDB-Details (Poster, Staffeln, Folgen pro Staffel …) in einen Titel. */
-function applyDetails(t, d) {
-  const date = d.release_date || d.first_air_date;
-  const y = parseInt(date, 10) || null;
-  if (t.source === 'sample' && !t._verified) {
-    // Schutz gegen falsche IDs im Beispielkatalog: Jahr muss passen
-    if (y && t.year && Math.abs(y - t.year) > 1) { t.tmdbId = null; return false; }
-    t._verified = true;
-  }
-  const patch = {};
-  if (safePath(d.poster_path)) patch.poster = d.poster_path;
-  if (d.vote_average) { patch.tmdbRating = Math.round(d.vote_average * 10) / 10; patch.tmdbVotes = d.vote_count || 0; patch.ratingSource = 'TMDB'; }
-  if (t.type === 'tv' && d.number_of_seasons) patch.seasons = d.number_of_seasons;
-  if (t.type === 'tv' && d.seasons?.length) {
-    patch.episodes = Object.fromEntries(d.seasons.filter(s => s.season_number > 0 && s.episode_count).map(s => [s.season_number, s.episode_count]));
-  }
-  if (!(t.genres || []).length && d.genres?.length) patch.genres = genreNames(d.genres.map(g => g.id));
-  if (!t.overview && d.overview) patch.overview = d.overview;
-  if (d.runtime && !t.runtime) patch.runtime = d.runtime;
-  if (d.trailerKey) patch.trailerKey = d.trailerKey;
-  patchTitle(t, patch);
-  return true;
-}
-
-/** Übernimmt TVmaze-Daten (Staffeln, Folgen, Sender, Poster) in einen Titel. */
 function applyTvmaze(t, s) {
   const seasons = (s._embedded?.seasons || []).filter(x => x.number > 0);
   const patch = { network: s.webChannel?.name || s.network?.name || t.network || null };
@@ -1256,16 +1465,28 @@ function applyTvmaze(t, s) {
   if (!t.poster && safeUrl(s.image?.medium)) patch.poster = s.image.medium;
   if (!t.tvmazeId) patch.tvmazeId = s.id;
   if (!t.link && safeUrl(s.url)) patch.link = s.url;
-  if (!t.tmdbRating && s.rating?.average) Object.assign(patch, { tmdbRating: s.rating.average, tmdbVotes: 100, ratingSource: 'TVmaze' });
+  if ((!t.tmdbRating || t.ratingSource === 'Katalog') && s.rating?.average) Object.assign(patch, { tmdbRating: s.rating.average, tmdbVotes: 100, ratingSource: 'TVmaze' });
   if (!(t.genres || []).length) patch.genres = looseGenres(s.genres);
   patchTitle(t, patch);
 }
 
-/**
- * Sucht einen Titel bei TVmaze (Serien) bzw. iTunes (Filme) und übernimmt Poster, Staffeln, Preise.
- * Liefert { kind, data } für die Anzeige „Wo ansehen?“ oder null.
- */
+/** Lädt Poster, Staffeln, Laufzeit oder Apple-TV-Infos von AniList / TVmaze / iTunes. */
 async function freeLookup(t) {
+  if ((t.genres || []).includes('Anime') && !t.poster) {
+    try {
+      const items = (await AniList.search(t.title)).data.items;
+      const n = norm(t.title);
+      const hit = items.find(x => norm(x.title) === n || norm(x.originalTitle) === n) || items[0] || null;
+      if (hit) {
+        patchTitle(t, {
+          poster: t.poster || hit.poster, anilistId: t.anilistId || hit.anilistId,
+          link: t.link || hit.link, trailerKey: t.trailerKey || hit.trailerKey,
+          tmdbRating: hit.tmdbRating || t.tmdbRating, ratingSource: hit.tmdbRating ? 'AniList' : t.ratingSource,
+        });
+        return { kind: 'anilist', data: hit };
+      }
+    } catch { /* Fallback auf TVmaze/iTunes */ }
+  }
   if (t.type === 'tv') {
     let show = null;
     try { show = (t.tvmazeId ? await Tvmaze.show(t.tvmazeId) : await Tvmaze.find(t.title)).data; }
@@ -1288,17 +1509,16 @@ async function freeLookup(t) {
   if (item) {
     patchTitle(t, {
       poster: t.poster || item.poster, itunesId: t.itunesId || item.itunesId, link: t.link || item.link,
-      price: item.price, rentalPrice: item.rentalPrice, currency: item.currency,
+      runtime: t.runtime || item.runtime, price: item.price, rentalPrice: item.rentalPrice, currency: item.currency,
     });
   }
   return item ? { kind: 'itunes', data: item } : null;
 }
 
-/** Holt einmalig Poster & Staffeldaten für den Beispielkatalog (gecacht). */
+/** Holt Poster & Staffeldaten für den Starter-Katalog (schonend & gecacht). */
 async function enrichCatalog() {
-  const mode = Sources.mode();
-  if (mode === 'off') return;
-  const todo = SAMPLE_CATALOG.filter(t => !t._tried && (mode === 'free' || (t.tmdbId && !t._verified)));
+  if (Sources.mode() === 'off') return;
+  const todo = SAMPLE_CATALOG.filter(t => !t._tried && !t.poster);
   if (!todo.length) return;
   let changed = false;
   const runBatch = async (items, concurrency, delayMs = 0) => {
@@ -1307,46 +1527,29 @@ async function enrichCatalog() {
       while (!stop && i < items.length) {
         const t = items[i++];
         t._tried = true;
-        try {
-          const ok = mode === 'tmdb'
-            ? applyDetails(t, (await TMDB.details(t.type, t.tmdbId)).data)
-            : !!(await freeLookup(t));
-          if (ok) changed = true;
-        } catch (err) {
-          if (['AUTH', 'NO_KEY', 'RATE'].includes(err.code)) stop = true;
-        }
+        try { if (await freeLookup(t)) changed = true; }
+        catch (err) { if (err.code === 'RATE') stop = true; }
         if (delayMs && !stop && i < items.length) await sleep(delayMs);
       }
     };
     await Promise.all(Array.from({ length: concurrency }, worker));
   };
-  if (mode === 'tmdb') {
-    await runBatch(todo, 4);
-  } else {
-    // TVmaze verträgt parallele Abfragen; iTunes hat ein enges Limit (~20/Min.) → einzeln mit Pause
-    const shows = todo.filter(t => t.type === 'tv');
-    const movies = todo.filter(t => t.type === 'movie');
-    await Promise.all([
-      runBatch(shows, 2, 120),
-      runBatch(movies, 1, 350),
-    ]);
-  }
+  const shows = todo.filter(t => t.type === 'tv');
+  const movies = todo.filter(t => t.type === 'movie').slice(0, 16);
+  await Promise.all([runBatch(shows, 2, 120), runBatch(movies, 1, 380)]);
   if (changed) App.softRender();
 }
 
 /* =========================================================================
-   5. BIBLIOTHEK – Titel & Einträge
+   5. BIBLIOTHEK – Titel, Einträge & Live-Signale
    ========================================================================= */
 
 const localTitles = () => [...SAMPLE_CATALOG, ...Object.values(Store.state.titles)];
 const getTitle = id => SAMPLE_BY_ID[id] || Store.state.titles[id] || Runtime.titles.get(id) || null;
 const getEntry = id => Store.state.entries[id] || null;
-const tmdbKey = t => (t.tmdbId ? `${t.type}:${t.tmdbId}` : null);
 const titleKey = t => `${t.type}|${norm(t.title)}|${t.year || ''}`;
-/** Alle Schlüssel, über die zwei Einträge als derselbe Titel erkannt werden. */
-const keysOf = t => [tmdbKey(t), t.itunesId && `itunes:${t.itunesId}`, t.tvmazeId && `tvmaze:${t.tvmazeId}`, titleKey(t)].filter(Boolean);
+const keysOf = t => [t.itunesId && `itunes:${t.itunesId}`, t.tvmazeId && `tvmaze:${t.tvmazeId}`, t.anilistId && `anilist:${t.anilistId}`, titleKey(t)].filter(Boolean);
 
-/** Findet zu einem Online-Titel den passenden lokalen Titel (gleiche ID oder Titel+Jahr). */
 function resolveLocal(t) {
   if (!t || SAMPLE_BY_ID[t.id] || Store.state.titles[t.id]) return t;
   const keys = keysOf(t);
@@ -1355,21 +1558,61 @@ function resolveLocal(t) {
 
 function snapshot(t) {
   const keys = ['id', 'source', 'type', 'title', 'originalTitle', 'year', 'releaseDate', 'genres', 'overview', 'poster',
-    'tmdbRating', 'tmdbVotes', 'ratingSource', 'popularity', 'tmdbId', 'itunesId', 'tvmazeId', 'link', 'network',
-    'price', 'rentalPrice', 'currency', 'seasons', 'episodes', 'franchise', 'runtime', 'trailerKey'];
+    'tmdbRating', 'tmdbVotes', 'ratingSource', 'popularity', 'itunesId', 'tvmazeId', 'anilistId', 'link', 'network',
+    'platform', 'price', 'rentalPrice', 'currency', 'seasons', 'episodes', 'franchise', 'runtime', 'trailerKey'];
   return Object.fromEntries(keys.filter(k => t[k] !== undefined).map(k => [k, t[k]]));
 }
 
-/** Setzt/ändert einen Listeneintrag. Online-Titel werden dabei inkl. ihrer ID (TMDB/iTunes/TVmaze) gespeichert. */
+const SIGNAL_WEIGHTS = {
+  watch_bridge: 2.6,  // Direkt auf Netflix/Disney+ gestartet (stärkstes Signal)
+  binge: 1.9,         // Nächste Folge / Staffel weitergeguckt
+  love: 2.4,          // ❤️ Mega im Für-dich-Feed
+  like: 2.0,          // 👍 Gefällt mir
+  watchlist: 0.9,     // Auf Merkliste gepackt
+  seen: 0.8,          // Als gesehen markiert
+  open: 0.35,         // Details angeschaut (Interesse)
+  skip: -0.9,         // Im Für-dich-Feed weggewischt
+  dislike: -2.6,      // 👎 Nicht interessiert
+};
+
+const decadeOf = y => (!y ? null : y >= 2020 ? '2020er' : y >= 2010 ? '2010er' : y >= 2000 ? '2000er' : 'Klassiker');
+
+/** Protokolliert ein Verhaltenssignal für den TikTok-Algorithmus (zeitgewichtet + Live-Session-Stimmung). */
+function logSignal(kind, t, customWeight = null) {
+  if (!t) return;
+  const w = customWeight !== null ? customWeight : (SIGNAL_WEIGHTS[kind] ?? 0);
+  if (!w) return;
+  const sig = {
+    ts: Date.now(), kind, id: t.id, w,
+    g: (t.genres || []).slice(0, 4),
+    f: t.franchise || null,
+    m: detectMoods(t).slice(0, 3),
+    tp: typeLabel(t),
+    dec: decadeOf(t.year),
+  };
+  UI.sessionMomentum.push(sig);
+  if (UI.sessionMomentum.length > 8) UI.sessionMomentum.shift();
+  Store.update(s => {
+    if (!Array.isArray(s.signals)) s.signals = [];
+    s.signals.push(sig);
+    if (s.signals.length > 240) s.signals = s.signals.slice(-240);
+  }, { silent: true });
+}
+
 function setEntry(title, patch, opts = {}) {
   const t = resolveLocal(title);
   Store.update(s => {
     if (!SAMPLE_BY_ID[t.id] && !s.titles[t.id]) s.titles[t.id] = snapshot(t);
-    const prev = s.entries[t.id] || { status: null, season: 1, episode: 1, rating: null, vote: null, dismissed: false, note: '', addedAt: Date.now() };
+    const prev = s.entries[t.id] || {
+      status: null, season: 1, episode: 1, positionSec: 0, platform: null, streamUrl: '',
+      rating: null, vote: null, dismissed: false, note: '', addedAt: Date.now(),
+    };
     const e = { ...prev, ...patch, updatedAt: Date.now() };
     if (typeof e.note === 'string') e.note = e.note.trim().slice(0, 400);
+    if (patch.streamUrl !== undefined) e.streamUrl = safeStreamUrl(patch.streamUrl);
+    if (patch.positionSec !== undefined) e.positionSec = clamp(parseInt(patch.positionSec, 10) || 0, 0, 36000);
     if (patch.status) e.dismissed = false;
-    if (!e.status && !e.rating && !e.vote && !e.dismissed && !e.note) {
+    if (!e.status && !e.rating && !e.vote && !e.dismissed && !e.note && !e.positionSec && !e.streamUrl) {
       delete s.entries[t.id];
       if (isOnlineSource(s.titles[t.id]?.source)) delete s.titles[t.id];
     } else {
@@ -1379,7 +1622,6 @@ function setEntry(title, patch, opts = {}) {
   return t;
 }
 
-/** Stellt einen früheren Eintrag wieder her (für „Rückgängig“). */
 function restoreEntry(t, prev) {
   Store.update(s => {
     if (prev) {
@@ -1402,73 +1644,143 @@ function entriesWith(pred) {
 const isRejected = e => e.dismissed || (e.vote === 'down' && !e.status);
 
 /* =========================================================================
-   6. EMPFEHLUNGS-ALGORITHMUS
-   Nachvollziehbare Punktwertung – jeder Bestandteil wird mit Begründung
-   gespeichert und in der Detailansicht angezeigt.
+   6. TIKTOK-STYLE „FOR YOU“-ALGORITHMUS
+   Zeitgewichtete Signale + Live-Session-Stimmung + 6-Achsen-Profil
+   (Genres, Reihen, Stimmungen, Typ, Ära, Favoriten-Ähnlichkeit) +
+   Anti-Blasen-Diversität & Entdeckungs-Wildcards.
    ========================================================================= */
 
 const WEIGHTS = {
-  genre: 2.0,             // × Genre-Neigung
-  franchise: 3.0,         // × Reihen-Neigung
-  interestTitle: 3.5,     // Interesse trifft Titel oder Reihe
-  interestGenre: 2.0,     // Interesse trifft Genre
-  interestText: 1.0,      // Interesse steht in der Beschreibung
-  recency: [1.0, 0.7, 0.4, 0.2], // dieses Jahr / letztes Jahr / vor 2 Jahren / bis 5 Jahre
-  quality: 0.25,          // × (Online-Note − 6,5), begrenzt auf −0,5 … +0,8
-  shrink: 1,              // Glättung: Neigung = Summe ÷ (Anzahl + 1)
+  genre: 2.1,
+  franchise: 3.2,
+  mood: 1.45,
+  type: 0.75,
+  decade: 0.55,
+  session: 1.5,          // Live-Stimmung der letzten Klicks/Swipes
+  itemSim: 1.6,          // Ähnlichkeit zu deinen Top-Favoriten
+  serviceBonus: 0.65,    // Läuft auf einem deiner Streaming-Dienste
+  interestTitle: 3.6,
+  interestGenre: 2.2,
+  interestMood: 2.0,
+  interestText: 1.1,
+  recency: [1.0, 0.75, 0.45, 0.2],
+  quality: 0.28,
+  shrink: 1.2,
 };
 
 const TAGS = {
-  now_playing: { bonus: 0.4, label: 'Läuft im Kino', reason: 'jetzt im Kino' },
-  new_release: { bonus: 0.4, label: 'Neu erschienen', reason: 'neu erschienen' },
+  new_release: { bonus: 0.45, label: 'Neu erschienen', reason: 'neu erschienen' },
   upcoming: { bonus: 0.3, label: 'Erscheint bald', reason: 'demnächst' },
-  on_the_air: { bonus: 0.3, label: 'Neue Folgen', reason: 'neue Folgen' },
-  trending: { bonus: 0.4, label: 'Gerade beliebt', reason: 'gerade beliebt' },
+  on_the_air: { bonus: 0.35, label: 'Neue Folgen', reason: 'neue Folgen' },
+  trending: { bonus: 0.45, label: 'Gerade im Trend', reason: 'gerade im Trend' },
+  anime: { bonus: 0.3, label: 'Anime-Trend', reason: 'beliebter Anime' },
 };
 
-/** Wie stark ein Eintrag den Geschmack beeinflusst (−4 … +3,5). */
+/** Halbwertszeit 14 Tage: Aktuelle Stimmung zählt deutlich stärker als alte Einträge. */
+function timeDecay(ts) {
+  const ageDays = Math.max(0, (Date.now() - (Number(ts) || Date.now())) / DAY);
+  return Math.max(0.25, Math.pow(0.5, ageDays / 14));
+}
+
 function entrySignal(e) {
   let s = 0;
-  if (e.rating) s += e.rating - 3;           // 1★ = −2 … 5★ = +2
-  if (e.vote === 'up') s += 1.5;
-  if (e.vote === 'down') s -= 2;
-  if (!e.rating && !e.vote) {                 // nur Status → schwaches Signal
-    if (e.status === 'paused') s += 0.75;
-    else if (e.status === 'seen') s += 0.5;
-    else if (e.status === 'watchlist') s += 0.4;
-    else if (e.dismissed) s -= 0.5;
+  if (e.rating) s += (e.rating - 3) * 1.1;
+  if (e.vote === 'up') s += 1.6;
+  if (e.vote === 'down') s -= 2.2;
+  if (!e.rating && !e.vote) {
+    if (e.status === 'paused') s += 1.1;
+    else if (e.status === 'seen') s += 0.65;
+    else if (e.status === 'watchlist') s += 0.5;
+    else if (e.dismissed) s -= 0.7;
   }
   return s;
 }
 
+function addVec(map, key, val, name = null) {
+  if (!key) return;
+  const x = map[key] || (map[key] = { sum: 0, n: 0, name: name || key });
+  x.sum += val;
+  x.n += 1;
+}
+
 function buildProfile() {
-  const genres = {}, franchises = {};
+  const genres = {}, franchises = {}, moods = {}, types = {}, decades = {};
+  const sessionGenres = {}, sessionMoods = {};
+  const loved = [];
   let count = 0;
+
+  // 1) Bewertungen & Status mit Zeitverfall
   for (const [id, e] of Object.entries(Store.state.entries)) {
     const t = getTitle(id);
     if (!t) continue;
-    const s = entrySignal(e);
-    if (!s) continue;
+    const raw = entrySignal(e);
+    if (!raw) continue;
+    const decay = timeDecay(e.updatedAt);
+    const s = raw * (0.65 + 0.55 * decay);
     count++;
-    for (const g of t.genres || []) { const x = genres[g] || (genres[g] = { sum: 0, n: 0 }); x.sum += s; x.n++; }
-    if (t.franchise) { const k = norm(t.franchise); const x = franchises[k] || (franchises[k] = { name: t.franchise, sum: 0, n: 0 }); x.sum += s; x.n++; }
+    for (const g of t.genres || []) addVec(genres, g, s);
+    if (t.franchise) addVec(franchises, norm(t.franchise), s, t.franchise);
+    for (const m of detectMoods(t)) addVec(moods, m, s);
+    addVec(types, typeLabel(t), s);
+    const dec = decadeOf(t.year);
+    if (dec) addVec(decades, dec, s);
+    if (raw >= 1.2) loved.push({ t, strength: raw * decay });
   }
+
+  // 2) Implizite & explizite Verhaltenssignale (Streaming-Start, Binge, Skip, Open)
+  for (const sig of Store.state.signals || []) {
+    const decay = timeDecay(sig.ts);
+    const s = sig.w * decay * 0.55;
+    count += 0.25;
+    for (const g of sig.g || []) addVec(genres, g, s);
+    if (sig.f) addVec(franchises, norm(sig.f), s, sig.f);
+    for (const m of sig.m || []) addVec(moods, m, s);
+    if (sig.tp) addVec(types, sig.tp, s * 0.7);
+    if (sig.dec) addVec(decades, sig.dec, s * 0.6);
+  }
+
+  // 3) Live-Session-Momentum (die letzten 8 Klicks/Swipes dieser Sitzung)
+  for (let i = 0; i < UI.sessionMomentum.length; i++) {
+    const sig = UI.sessionMomentum[i];
+    const rec = (i + 1) / UI.sessionMomentum.length; // neuestes Signal am stärksten
+    const s = sig.w * (0.5 + 0.5 * rec);
+    for (const g of sig.g || []) addVec(sessionGenres, g, s);
+    for (const m of sig.m || []) addVec(sessionMoods, m, s);
+  }
+
+  loved.sort((a, b) => b.strength - a.strength);
   const weightOf = x => (x ? x.sum / (x.n + WEIGHTS.shrink) : 0);
+  const sessionWeightOf = x => (x ? clamp(x.sum / (x.n + 1), -1.8, 1.8) : 0);
   return {
-    genres, franchises, count,
+    genres, franchises, moods, types, decades,
+    loved: loved.slice(0, 6),
+    count: Math.round(count),
+    sessionActive: UI.sessionMomentum.length > 0,
     genreWeight: g => weightOf(genres[g]),
     franchiseWeight: f => weightOf(franchises[norm(f)]),
+    moodWeight: m => weightOf(moods[m]),
+    typeWeight: tp => weightOf(types[tp]),
+    decadeWeight: d => weightOf(decades[d]),
+    sessionGenreWeight: g => sessionWeightOf(sessionGenres[g]),
+    sessionMoodWeight: m => sessionWeightOf(sessionMoods[m]),
   };
 }
 
 function interestGenre(q) { return GENRE_SYNONYMS[q] || GENRES.find(g => norm(g) === q) || null; }
 
-/** Prüft, ob ein Interesse zu einem Titel passt – stärkster Treffer gewinnt. */
+/** Prüft, ob ein Interesse (Genre, Filmreihe, Stimmung, Titel oder Text) zu einem Titel passt. */
 function matchInterest(interest, t) {
   const q = norm(interest);
   if (q.length < 2) return null;
   const genre = interestGenre(q);
   if (genre) return (t.genres || []).includes(genre) ? { kind: 'genre', genre, value: WEIGHTS.interestGenre } : null;
+  const mood = MOOD_BY_NAME[q];
+  if (mood) return detectMoods(t).includes(mood.name) ? { kind: 'mood', mood: mood.name, value: WEIGHTS.interestMood } : null;
+  const fDef = FRANCHISE_BY_NAME[q];
+  if (fDef) {
+    const text = `${t.title || ''} ${t.originalTitle || ''}`;
+    if ((t.franchise && norm(t.franchise) === q) || fDef.re.test(text)) return { kind: 'franchise', value: WEIGHTS.interestTitle };
+  }
   const titleText = ` ${norm(t.title)} ${norm(t.originalTitle)} `;
   if (q.length >= 3 && titleText.includes(` ${q}`)) return { kind: 'title', value: WEIGHTS.interestTitle };
   if (t.franchise) {
@@ -1481,10 +1793,11 @@ function matchInterest(interest, t) {
 
 const tagsFor = t => [...(Runtime.tags.get(t.id) || [])];
 
-/** Bewertet einen Titel. Liefert Punktzahl, Einzelposten und bis zu 3 Begründungen. */
+/** Bewertet einen Titel mit 6-Achsen-Vektor, Live-Stimmung, Favoriten-Ähnlichkeit & Match-Prozent. */
 function scoreTitle(t, profile, interests = Store.state.interests) {
   const parts = [];
   const genres = t.genres || [];
+  const moods = detectMoods(t);
 
   if (genres.length && profile.count) {
     let sum = 0, best = null, bestW = 0;
@@ -1494,13 +1807,59 @@ function scoreTitle(t, profile, interests = Store.state.interests) {
   }
   if (t.franchise) {
     const w = profile.franchiseWeight(t.franchise);
-    if (w) parts.push({ label: `Reihe: ${t.franchise}`, value: w * WEIGHTS.franchise, reason: w > 0 ? `weil du ${t.franchise} magst` : null });
+    if (Math.abs(w) >= 0.05) parts.push({ label: `Reihe: ${t.franchise}`, value: w * WEIGHTS.franchise, reason: w > 0 ? `weil du ${t.franchise} magst` : null });
+  }
+  if (moods.length && profile.count) {
+    let sum = 0, bestM = null, bestW = 0;
+    for (const m of moods) { const w = profile.moodWeight(m); sum += w; if (w > bestW) { bestW = w; bestM = m; } }
+    const v = (sum / Math.sqrt(moods.length)) * WEIGHTS.mood;
+    if (Math.abs(v) >= 0.1) parts.push({ label: `Stimmung (${moods[0]})`, value: v, reason: v > 0.35 && bestM ? bestM : null });
+  }
+  if (profile.sessionActive) {
+    let sSum = 0;
+    for (const g of genres) sSum += profile.sessionGenreWeight(g);
+    for (const m of moods) sSum += profile.sessionMoodWeight(m) * 0.7;
+    const v = clamp((sSum / Math.max(1, Math.sqrt(genres.length + moods.length))) * WEIGHTS.session, -2.5, 2.5);
+    if (Math.abs(v) >= 0.25) parts.push({ label: 'Live-Stimmung (diese Sitzung)', value: v, reason: v > 0.5 ? 'passt zu deinem Vibe' : null });
+  }
+  if (profile.loved.length) {
+    const gSet = new Set(genres);
+    let bestSim = 0, bestTitle = null;
+    for (const { t: fav, strength } of profile.loved) {
+      if (fav.id === t.id) continue;
+      const fg = fav.genres || [];
+      const ov = fg.filter(g => gSet.has(g)).length;
+      let sim = ov ? (ov / Math.sqrt(Math.max(1, gSet.size * fg.length))) : 0;
+      if (fav.franchise && t.franchise && norm(fav.franchise) === norm(t.franchise)) sim += 0.65;
+      if (fav.type === t.type) sim += 0.15;
+      const val = sim * Math.min(1.3, strength / 2);
+      if (val > bestSim) { bestSim = val; bestTitle = fav.title; }
+    }
+    if (bestSim >= 0.55 && bestTitle) {
+      parts.push({ label: `Ähnlich wie „${bestTitle}“`, value: clamp(bestSim * WEIGHTS.itemSim, 0, 2.2), reason: `ähnlich wie ${bestTitle}` });
+    }
+  }
+  if (profile.count >= 2) {
+    const tp = typeLabel(t);
+    const tw = profile.typeWeight(tp);
+    if (Math.abs(tw) >= 0.15) parts.push({ label: `Format (${tp})`, value: clamp(tw * WEIGHTS.type, -0.7, 0.9), reason: null });
+    const dec = decadeOf(t.year);
+    const dw = dec ? profile.decadeWeight(dec) : 0;
+    if (Math.abs(dw) >= 0.2) parts.push({ label: `Ära (${dec})`, value: clamp(dw * WEIGHTS.decade, -0.5, 0.6), reason: null });
   }
   for (const i of interests) {
     const m = matchInterest(i, t);
     if (!m) continue;
-    const reason = m.kind === 'genre' ? `passt zu ${m.genre}` : m.kind === 'text' ? `Thema: ${i}` : `weil du ${i} magst`;
+    const reason = m.kind === 'genre' ? `passt zu ${m.genre}` : m.kind === 'mood' ? m.mood : m.kind === 'text' ? `Thema: ${i}` : `weil du ${i} magst`;
     parts.push({ label: `Interesse „${i}“`, value: m.value, reason });
+  }
+  const userServices = Store.state.services || [];
+  if (userServices.length) {
+    const plat = guessPlatform(t);
+    if (userServices.includes(plat) && (t.platform === plat || t.network || (t.franchise && FRANCHISE_BY_NAME[norm(t.franchise)]?.home === plat))) {
+      const svc = SERVICE_BY_ID[plat];
+      parts.push({ label: `Dein Dienst: ${svc.name}`, value: WEIGHTS.serviceBonus, reason: `auf ${svc.name}` });
+    }
   }
   if (t.year) {
     const age = CURRENT_YEAR - t.year;
@@ -1508,8 +1867,8 @@ function scoreTitle(t, profile, interests = Store.state.interests) {
     if (v) parts.push({ label: `Erscheinungsjahr ${t.year}`, value: v, reason: age <= 1 ? 'neu' : null });
   }
   if (t.tmdbRating && (t.tmdbVotes ?? 100) >= 20) {
-    const v = clamp((t.tmdbRating - 6.5) * WEIGHTS.quality, -0.5, 0.8);
-    if (Math.abs(v) >= 0.05) parts.push({ label: `${t.ratingSource || 'TMDB'}-Note ${fmt1(t.tmdbRating)}`, value: v, reason: t.tmdbRating >= 8 ? 'top bewertet' : null });
+    const v = clamp((t.tmdbRating - 6.5) * WEIGHTS.quality, -0.5, 0.9);
+    if (Math.abs(v) >= 0.05) parts.push({ label: `${t.ratingSource || 'Bewertung'} ${fmt1(t.tmdbRating)}`, value: v, reason: t.tmdbRating >= 8.2 ? 'top bewertet' : null });
   }
   for (const tag of tagsFor(t)) {
     const def = TAGS[tag];
@@ -1517,9 +1876,11 @@ function scoreTitle(t, profile, interests = Store.state.interests) {
   }
 
   const score = parts.reduce((a, p) => a + p.value, 0);
+  // Intuitive Match-Prozent-Anzeige (52% – 99%) über glatte Sigmoid-Kurve
+  const matchPct = Math.round(52 + 47 / (1 + Math.exp(-(score - 2.4) / 2.6)));
   const reasons = [...new Set(parts.filter(p => p.reason && p.value > 0).sort((a, b) => b.value - a.value).map(p => p.reason))].slice(0, 3);
   if (!reasons.length) reasons.push(genres.length ? `${genres[0]} zum Entdecken` : 'zum Entdecken');
-  return { title: t, score, parts, reasons };
+  return { title: t, score, matchPct, parts, reasons, wildcard: false };
 }
 
 /** Alle Kandidaten: lokaler Katalog + Online-Titel, Dubletten zusammengeführt. */
@@ -1537,20 +1898,66 @@ function candidatePool() {
   return out;
 }
 
-/** Empfehlungen: alles, was noch nicht in der Liste ist (gesehen, pausiert, Merkliste, abgelehnt), nach Punkten sortiert. */
-function recommend(limit = 24, { type = 'all', genre = '' } = {}) {
+/**
+ * TikTok-Style Re-Ranking:
+ * 1) Bewertet alle ungesehenen Kandidaten
+ * 2) Diversitäts-Strafe (verhindert 4× gleiche Reihe/Genre hintereinander)
+ * 3) Exploration-Wildcard auf jedem 5. Platz gegen Filterblasen
+ */
+function recommend(limit = 24, { type = 'all', genre = '', excludeIds = null } = {}) {
   const profile = buildProfile();
-  const all = candidatePool()
-    .filter(t => !getEntry(t.id))
-    .filter(t => (type === 'all' || t.type === type) && (!genre || (t.genres || []).includes(genre)))
+  const scored = candidatePool()
+    .filter(t => !getEntry(t.id) && (!excludeIds || !excludeIds.has(t.id)))
+    .filter(t => (type === 'all' || (type === 'anime' ? (t.genres || []).includes('Anime') : t.type === type)) && (!genre || (t.genres || []).includes(genre)))
     .map(t => scoreTitle(t, profile))
     .sort((a, b) => b.score - a.score || (b.title.popularity || 0) - (a.title.popularity || 0));
-  return { profile, recs: all.slice(0, limit), total: all.length };
+
+  const pool = [...scored];
+  const picked = [];
+  const seenFranchise = new Map();
+  const seenPrimaryGenre = new Map();
+  const topGenres = new Set(Object.keys(profile.genres).filter(g => profile.genreWeight(g) > 0.35));
+
+  while (picked.length < limit && pool.length) {
+    const slot = picked.length;
+    // Jeder 5. Platz: Entdeckungs-Wildcard außerhalb der engsten Genre-Blase (wenn genug Auswahl)
+    if (slot > 0 && slot % 5 === 4 && pool.length > 6 && topGenres.size > 0) {
+      const wildIdx = pool.findIndex(r => {
+        const gs = r.title.genres || [];
+        const novel = gs.length && gs.every(g => !topGenres.has(g));
+        return novel && ((r.title.tmdbRating || 7) >= 7.2 || (r.title.popularity || 0) >= 40);
+      });
+      if (wildIdx >= 0) {
+        const w = { ...pool.splice(wildIdx, 1)[0], wildcard: true };
+        w.reasons = ['Überraschung für dich', ...w.reasons.slice(0, 2)];
+        picked.push(w);
+        continue;
+      }
+    }
+    // MMR-Diversität unter den Top 12 verbleibenden Kandidaten
+    let bestIdx = 0, bestEff = -Infinity;
+    const windowSize = Math.min(pool.length, 12);
+    for (let i = 0; i < windowSize; i++) {
+      const r = pool[i];
+      const f = r.title.franchise;
+      const g0 = r.title.genres?.[0];
+      const fPen = f ? (seenFranchise.get(f) || 0) * 1.6 : 0;
+      const gPen = g0 ? Math.max(0, (seenPrimaryGenre.get(g0) || 0) - 1) * 0.7 : 0;
+      const eff = r.score - fPen - gPen;
+      if (eff > bestEff) { bestEff = eff; bestIdx = i; }
+    }
+    const chosen = pool.splice(bestIdx, 1)[0];
+    if (chosen.title.franchise) seenFranchise.set(chosen.title.franchise, (seenFranchise.get(chosen.title.franchise) || 0) + 1);
+    const g0 = chosen.title.genres?.[0];
+    if (g0) seenPrimaryGenre.set(g0, (seenPrimaryGenre.get(g0) || 0) + 1);
+    picked.push(chosen);
+  }
+  return { profile, recs: picked, total: scored.length };
 }
 
-/** Findet bis zu `limit` ähnliche Titel aus dem Pool (Reihe, gemeinsame Genres, gleicher Typ). */
 function similarTitles(t, limit = 4) {
   const gSet = new Set(t.genres || []);
+  const mSet = new Set(detectMoods(t));
   const tKeys = new Set(keysOf(t));
   return candidatePool()
     .filter(c => c.id !== t.id && !keysOf(c).some(k => tKeys.has(k)))
@@ -1560,6 +1967,8 @@ function similarTitles(t, limit = 4) {
       const cg = c.genres || [];
       const overlap = cg.filter(g => gSet.has(g)).length;
       if (overlap) s += (overlap / Math.sqrt(Math.max(1, gSet.size * cg.length))) * 4;
+      const mOv = detectMoods(c).filter(m => mSet.has(m)).length;
+      if (mOv) s += mOv * 1.1;
       if (c.type === t.type) s += 0.6;
       if (c.tmdbRating) s += Math.max(0, (c.tmdbRating - 6.5) * 0.15);
       return { t: c, s };
@@ -1576,7 +1985,8 @@ function similarTitles(t, limit = 4) {
 
 const UI = {
   view: 'start',
-  discoverTab: 'now_playing',
+  discoverTab: 'trending',
+  homeMode: 'feed',         // 'feed' (TikTok-Style Für-dich-Feed) | 'grid' (Raster)
   recType: 'all',
   recGenre: '',
   listFilter: 'all',
@@ -1585,18 +1995,20 @@ const UI = {
   catalogQuery: '',
   catalogType: 'all',
   catalogGenre: '',
+  interestTab: 'franchises', // 'genres' | 'franchises' | 'moods'
+  interestQuery: '',
   showProfile: false,
-  showToken: false,
   onboardHidden: false,
   onboardSkipped: new Set(),
-  modal: null,          // { id, providers: { state, data } }
+  fypSkipped: new Set(),
+  sessionMomentum: [],
+  modal: null,
   lastFocus: null,
   dialogClose: null,
-  picker: null,         // { source: 'recs' | 'watchlist', id }
+  picker: null,
   search: { query: '', items: [], loading: false, error: null },
 };
 
-/** Poster: TMDB-Pfad oder vollständige URL von Apple/TVmaze. */
 function posterURL(t, size) {
   return safePath(t.poster) ? TMDB_IMG + size + t.poster : safeUrl(t.poster);
 }
@@ -1608,13 +2020,21 @@ function posterHTML(t, size = 'w342') {
   return url ? `${ph}<img src="${esc(url)}" alt="" loading="lazy" onerror="this.remove()">` : ph;
 }
 
+function platPillHTML(platId) {
+  const svc = SERVICE_BY_ID[platId];
+  if (!svc) return '';
+  return `<span class="plat-pill" style="--plat:${svc.color}"><span class="plat-dot"></span>${esc(svc.name)}</span>`;
+}
+
 function cardHTML(t, { rec = null, quick = false, overview = false, hideReason = null } = {}) {
   const e = getEntry(t.id);
   const reasons = rec ? rec.reasons.filter(r => r !== hideReason) : [];
+  const matchCls = rec?.wildcard ? 'wild' : (rec?.matchPct >= 78 ? '' : 'mid');
   return `<article class="card" data-action="open" data-id="${esc(t.id)}" tabindex="0" aria-label="${esc(t.title)}">
     <div class="poster">${posterHTML(t)}
       <span class="badge type">${typeLabel(t)}</span>
-      ${t.tmdbRating ? `<span class="badge score">★ ${fmt1(t.tmdbRating)}</span>` : ''}
+      ${rec ? `<span class="badge match ${matchCls}">${rec.wildcard ? '✨ Neu' : `${rec.matchPct}% Match`}</span>` : ''}
+      ${t.tmdbRating ? `<span class="badge ${rec ? 'score-low' : 'score'}">★ ${fmt1(t.tmdbRating)}</span>` : ''}
       ${e?.status ? `<span class="badge status s-${e.status}">${STATUS_ICON[e.status]} ${STATUS[e.status]}</span>` : ''}
       ${quick && !e ? `<div class="quick">
         <button class="ok-btn" data-action="quick-seen" data-id="${esc(t.id)}" title="Als gesehen markieren" aria-label="Als gesehen markieren">${icon('check')}</button>
@@ -1650,6 +2070,11 @@ function emptyHTML(emoji, title, text, btn = '') {
 }
 
 function progressInfo(t, e) {
+  if (t.type === 'movie') {
+    if (!e.positionSec) return null;
+    const totalSec = (t.runtime || 120) * 60;
+    return clamp((e.positionSec / totalSec) * 100, 2, 100);
+  }
   if (!t.seasons) return null;
   const count = t.episodes?.[e.season];
   const frac = count ? Math.min(e.episode / count, 1) : 0;
@@ -1658,45 +2083,42 @@ function progressInfo(t, e) {
 
 function continueCardHTML({ t, e }) {
   const id = esc(t.id);
-  const pct = t.type === 'tv' ? progressInfo(t, e) : null;
+  const pct = progressInfo(t, e);
   const count = t.episodes?.[e.season];
+  const plat = guessPlatform(t, e);
+  const svc = SERVICE_BY_ID[plat] || SERVICE_BY_ID.netflix;
+  const timeStr = fmtTime(e.positionSec);
+  const whereText = t.type === 'tv'
+    ? `S${e.season} · F${e.episode}${count ? `<span class="faint"> / ${count}</span>` : ''}${timeStr ? ` · ⏱ ${timeStr}` : ''}`
+    : (timeStr ? `⏱ Bei ${timeStr}${t.runtime ? `<span class="faint"> / ${t.runtime} Min.</span>` : ''}` : 'Film pausiert');
   return `<div class="cont-card">
     <div class="cont-poster" data-action="open" data-id="${id}">${posterHTML(t, 'w185')}</div>
     <div class="cont-body">
-      <h3 data-action="open" data-id="${id}" title="${esc(t.title)}">${esc(t.title)}</h3>
-      <div class="where">${t.type === 'tv' ? `Staffel ${e.season} · Folge ${e.episode}${count ? `<span class="faint"> / ${count}</span>` : ''}` : 'Film pausiert'}</div>
-      ${t.type === 'tv' ? `<div class="meta">${t.seasons ? `${t.seasons} Staffel${t.seasons > 1 ? 'n' : ''}` : 'Serie'}</div>` : `<div class="meta">${esc(t.genres.slice(0, 2).join(', '))}</div>`}
+      <div class="cont-top">
+        <h3 data-action="open" data-id="${id}" title="${esc(t.title)}">${esc(t.title)}</h3>
+        ${platPillHTML(plat)}
+      </div>
+      <div class="where">${whereText}</div>
       ${pct != null ? `<div class="progress" title="Fortschritt"><span style="width:${pct.toFixed(1)}%"></span></div>` : ''}
       <div class="cont-actions">
-        ${t.type === 'tv' ? `<button class="btn sm" data-action="ep-step" data-id="${id}" data-value="1">+1 Folge</button>
-        <button class="btn sm ghost" data-action="season-step" data-id="${id}" data-value="1">Nächste Staffel</button>` : ''}
-        <button class="btn sm ghost" data-action="mark-seen" data-id="${id}">✓ Fertig</button>
+        <button class="bridge-cta sm" style="--plat:${svc.color}" data-action="launch-bridge" data-id="${id}" data-value="${plat}">${icon('play')} Auf ${esc(svc.name)}</button>
+        ${t.type === 'tv'
+          ? `<button class="btn sm" data-action="ep-step" data-id="${id}" data-value="1">+1 Folge</button>`
+          : `<button class="btn sm" data-action="time-step" data-id="${id}" data-value="600">+10 Min</button>`}
+        <button class="btn sm ghost" data-action="mark-seen" data-id="${id}" title="Als gesehen markieren">✓</button>
       </div>
     </div>
   </div>`;
 }
 
 function offNotice() {
-  return `<div class="notice"><span class="ico">📴</span><div class="grow"><b>Online-Quellen sind ausgeschaltet</b><br>
-    Du siehst nur den lokalen Katalog. Schalte im Konto die kostenlosen Quellen (iTunes &amp; TVmaze) ein oder hinterlege einen TMDB-Schlüssel.
+  return `<div class="notice"><span class="ico">📴</span><div class="grow"><b>Online-Datenbanken sind ausgeschaltet</b><br>
+    Du siehst aktuell nur den eingebauten Katalog. Du kannst die kostenlosen Datenbanken jederzeit im Konto wieder einschalten.
     <div><a class="btn sm" href="#konto">Zu den Einstellungen</a></div></div></div>`;
 }
 
-function freeSourceNotice() {
-  return `<div class="notice"><span class="ico">🆓</span><div class="grow">Kostenlose Quellen aktiv: <b>Filme aus dem iTunes Store</b>, <b>Serien von TVmaze</b>.
-    Mit einem TMDB-Schlüssel kommen das Kinoprogramm und die Streaming-Anbieter (Netflix &amp; Co.) dazu. <a href="#konto">Einrichten</a></div></div>`;
-}
-
 function sourceAttribution() {
-  return Sources.mode() === 'tmdb'
-    ? '<p class="attrib" style="margin-top:18px">Daten: <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a></p>'
-    : '<p class="attrib" style="margin-top:18px">Filmdaten: Apple iTunes · Seriendaten: <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze</a> (CC BY-SA)</p>';
-}
-
-function noKeyNotice(extra = '') {
-  return `<div class="notice"><span class="ico">💡</span><div class="grow"><b>Aktuelle Releases freischalten</b><br>
-    Mit einem kostenlosen TMDB-Schlüssel siehst du neue Kinofilme, Serien und Streaming-Anbieter. ${extra}
-    <div><a class="btn sm" href="#konto">Schlüssel eintragen</a></div></div></div>`;
+  return '<p class="attrib" style="margin-top:18px">Offizielle, schlüsselfreie Datenbanken: Apple iTunes (Filme) · <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze</a> (Serien, CC BY-SA) · <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a> (Anime)</p>';
 }
 
 /* =========================================================================
@@ -1704,7 +2126,7 @@ function noKeyNotice(extra = '') {
    ========================================================================= */
 
 function onboardingHTML(rated) {
-  if (UI.onboardHidden || rated >= 5) return '';
+  if (UI.onboardHidden || rated >= 5 || UI.homeMode === 'feed') return '';
   const next = SAMPLE_CATALOG.find(t => !getEntry(t.id) && !UI.onboardSkipped.has(t.id));
   if (!next) return '';
   const id = esc(next.id);
@@ -1726,11 +2148,79 @@ function onboardingHTML(rated) {
   </section>`;
 }
 
+/** TikTok-Style „Für dich“-Feed-Karte mit Live-Anpassung und Streaming-Direktstart. */
+function fypFeedHTML(recs, profile) {
+  const cur = recs[0];
+  if (!cur) {
+    if (UI.fypSkipped.size) {
+      return emptyHTML('🔄', 'Runde durchgeschaut!', 'Du hast alle aktuellen Vorschläge gesichtet. Starte eine frische Runde oder wechsle den Filter.',
+        '<button class="btn primary" data-action="fyp-reset">Neue Runde starten</button>');
+    }
+    return emptyHTML('🎬', 'Alles gesehen!', 'Für diesen Filter gibt es gerade keine ungesehenen Titel mehr.',
+      '<button class="btn" data-action="rec-reset">Filter zurücksetzen</button>');
+  }
+  const t = cur.title;
+  const id = esc(t.id);
+  const plat = guessPlatform(t);
+  const svc = SERVICE_BY_ID[plat] || SERVICE_BY_ID.netflix;
+  const poster = posterURL(t, 'w500');
+  const hue = hashHue(t.title);
+  const trailerHref = t.trailerKey ? `https://www.youtube.com/watch?v=${encodeURIComponent(t.trailerKey)}` : trailerSearchURL(t);
+
+  return `<div class="fyp-shell">
+    <div class="fyp-card" id="fyp-card" data-id="${id}">
+      <div class="fyp-bg" style="background:linear-gradient(150deg,hsl(${hue} 48% 22%),hsl(${(hue + 50) % 360} 50% 10%))">
+        ${poster ? `<img src="${esc(poster)}" alt="" onerror="this.remove()">` : ''}
+      </div>
+      <div class="fyp-inner">
+        <div class="fyp-head">
+          <span class="fyp-live"><i></i> ${profile.sessionActive ? 'Live angepasst an deinen Vibe' : 'Für-dich-Algorithmus aktiv'}</span>
+          <div class="inline" style="gap:6px">
+            <span class="match-badge ${cur.wildcard ? 'low' : cur.matchPct >= 78 ? '' : 'mid'}">${cur.wildcard ? '✨ Überraschung' : `${cur.matchPct}% Match`}</span>
+            ${platPillHTML(plat)}
+          </div>
+        </div>
+        <div class="fyp-main">
+          <div class="fyp-poster" data-action="open" data-id="${id}">${posterHTML(t, 'w342')}</div>
+          <div class="fyp-body">
+            <div class="kicker">${typeLabel(t)} · ${t.year || '—'}${t.tmdbRating ? ` · ★ ${fmt1(t.tmdbRating)}` : ''}${t.seasons ? ` · ${t.seasons} St.` : ''}${t.runtime ? ` · ${t.runtime} Min.` : ''}</div>
+            <h3 data-action="open" data-id="${id}">${esc(t.title)}</h3>
+            <div class="chips">
+              ${(t.genres || []).slice(0, 4).map(g => `<span class="chip">${esc(g)}</span>`).join('')}
+              ${t.franchise ? `<span class="chip accent">${esc(t.franchise)}</span>` : ''}
+            </div>
+            <p class="fyp-ov">${esc(t.overview || 'Tippe auf den Titel für alle Details, Streaming-Links und ähnliche Empfehlungen.')}</p>
+            ${cur.reasons.length ? `<div class="reasons">${cur.reasons.map(r => `<span class="reason">${esc(r)}</span>`).join('')}</div>` : ''}
+            <div class="inline" style="margin-top:4px">
+              <a class="btn sm ghost" href="${esc(trailerHref)}" target="_blank" rel="noopener">${icon('play')} Trailer</a>
+              <button class="btn sm ghost" data-action="open" data-id="${id}">Details &amp; Wo ansehen</button>
+            </div>
+          </div>
+        </div>
+        <div class="fyp-actions">
+          <button class="fyp-btn skip" data-action="fyp-skip" data-id="${id}"><b>👎</b><span>Weiter</span></button>
+          <button class="fyp-btn save" data-action="fyp-watchlist" data-id="${id}"><b>🔖</b><span>Merken</span></button>
+          <button class="fyp-btn watch" data-action="fyp-watch" data-id="${id}" data-value="${plat}"><b>▶</b><span>${esc(svc.name)}</span></button>
+          <button class="fyp-btn love" data-action="fyp-love" data-id="${id}"><b>❤️</b><span>Mega!</span></button>
+        </div>
+        <div class="fyp-foot">
+          <span>Wische links/rechts oder tippe – jeder Klick schärft die nächste Karte sofort.</span>
+          <span>Noch ${recs.length} im Feed</span>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
 function renderHome() {
   const s = Store.state;
   const name = s.profile.name;
   const paused = entriesWith(e => e.status === 'paused');
-  const { profile, recs, total } = recommend(24, { type: UI.recType, genre: UI.recGenre });
+  const { profile, recs, total } = recommend(24, {
+    type: UI.recType,
+    genre: UI.recGenre,
+    excludeIds: UI.homeMode === 'feed' ? UI.fypSkipped : null,
+  });
   const count = st => Object.values(s.entries).filter(e => e.status === st).length;
   const rated = Object.values(s.entries).filter(e => e.rating || e.vote).length;
   const mode = Sources.mode();
@@ -1742,10 +2232,11 @@ function renderHome() {
   <section class="hero">
     <div>
       <h1>${name ? `Hallo, ${esc(name)} 👋` : 'Willkommen bei CineMatch'}</h1>
-      <p>${rated ? 'Deine Vorschläge werden mit jeder Bewertung genauer.' : 'Bewerte Filme und Serien – CineMatch lernt deinen Geschmack.'}</p>
+      <p>Dein Streaming-Brückenbauer für Netflix, Disney+ &amp; Co. – merkt sich deinen Stand und lernt deinen Geschmack live.</p>
       <div class="hero-actions">
         <button class="btn primary sm" data-action="open-picker">${icon('shuffle')} Was schauen wir heute?</button>
-        <a class="btn sm" href="#entdecken">${icon('compass')} Neuheiten entdecken</a>
+        <a class="btn sm" href="#interessen">${icon('spark')} Interessen (${s.interests.length})</a>
+        <a class="btn sm ghost" href="#konto">📺 Dienste (${(s.services || []).length})</a>
       </div>
     </div>
     <div class="stats">
@@ -1756,61 +2247,72 @@ function renderHome() {
     </div>
   </section>
 
-  ${onboardingHTML(rated)}
   ${mode === 'off' ? offNotice() : ''}
   ${onlineErr ? `<div class="notice warn"><span class="ico">📡</span><div class="grow">${esc(apiErrorText(onlineErr))} Die Empfehlungen stammen vorerst aus dem lokalen Katalog.</div></div>` : ''}
 
   ${paused.length ? `<section class="section">
-    <div class="section-head"><div><h2>Weiter schauen</h2><p>Hier hast du aufgehört</p></div></div>
+    <div class="section-head"><div><h2>Weiter schauen · Streaming-Brücke</h2><p>Mit einem Tipp direkt in deine Streaming-App – genau dort, wo du aufgehört hast</p></div></div>
     <div class="row-scroll">${paused.map(continueCardHTML).join('')}</div>
   </section>` : ''}
 
+  ${onboardingHTML(rated)}
+
   <section class="section">
     <div class="section-head">
-      <div><h2>Empfohlen für dich</h2>
-        <p>${profile.count ? `Basierend auf ${profile.count} Bewertung${profile.count === 1 ? '' : 'en'}/Einträgen${s.interests.length ? ` und ${s.interests.length} Interesse${s.interests.length === 1 ? '' : 'n'}` : ''}` : s.interests.length ? `Basierend auf deinen Interessen – bewerte Titel für mehr Genauigkeit` : 'Noch allgemein – bewerte ein paar Titel oder trage Interessen ein'}${loading ? ' · lade Online-Titel …' : ''}${filtered ? ` · ${total} Treffer` : ''}</p>
+      <div><h2>Für dich</h2>
+        <p>${profile.count ? `6-Achsen-Algorithmus aus ${profile.count} Signalen${s.interests.length ? ` &amp; ${s.interests.length} Interessen` : ''}` : s.interests.length ? 'Basierend auf deinen Interessen – swipen oder bewerten schärft den Feed live' : 'Swipen, liken oder auf Netflix/Disney+ starten – der Feed passt sich sofort an'}${loading ? ' · lade Datenbanken …' : ''}${filtered ? ` · ${total} Treffer` : ''}</p>
       </div>
-      <button class="btn sm ghost" data-action="toggle-profile" aria-expanded="${UI.showProfile}">${UI.showProfile ? 'Erklärung ausblenden' : 'So entstehen die Vorschläge'}</button>
+      <div class="inline" style="gap:8px">
+        <div class="seg" role="group" aria-label="Ansicht">
+          <button class="${UI.homeMode === 'feed' ? 'on' : ''}" data-action="home-mode" data-value="feed">🔥 Für-dich-Feed</button>
+          <button class="${UI.homeMode === 'grid' ? 'on' : ''}" data-action="home-mode" data-value="grid">▦ Raster</button>
+        </div>
+        <button class="btn sm ghost" data-action="toggle-profile" aria-expanded="${UI.showProfile}">${UI.showProfile ? 'Profil ausblenden' : 'Algorithmus'}</button>
+      </div>
     </div>
     ${UI.showProfile ? profilePanelHTML(profile) : ''}
     <div class="toolbar">
-      <div class="seg" role="group" aria-label="Typ filtern">${[['all', 'Alle'], ['movie', 'Filme'], ['tv', 'Serien']].map(([v, l]) => `<button class="${UI.recType === v ? 'on' : ''}" data-action="rec-type" data-value="${v}">${l}</button>`).join('')}</div>
+      <div class="seg" role="group" aria-label="Typ filtern">${[['all', 'Alle'], ['movie', 'Filme'], ['tv', 'Serien'], ['anime', 'Anime']].map(([v, l]) => `<button class="${UI.recType === v ? 'on' : ''}" data-action="rec-type" data-value="${v}">${l}</button>`).join('')}</div>
       <select class="input" data-change="rec-genre" aria-label="Genre filtern">
         <option value="">Alle Genres</option>
         ${PICKABLE_GENRES.map(g => `<option ${UI.recGenre === g ? 'selected' : ''}>${g}</option>`).join('')}
       </select>
       ${filtered ? '<button class="btn sm ghost" data-action="rec-reset">Filter zurücksetzen</button>' : ''}
     </div>
-    ${recs.length
-      ? `<div class="grid">${recs.map(r => cardHTML(r.title, { rec: r, quick: true })).join('')}</div>`
-      : filtered
-        ? emptyHTML('🔎', 'Keine passenden Empfehlungen', 'Für diese Filter-Kombination gibt es gerade keine ungesehenen Titel.', '<button class="btn" data-action="rec-reset">Filter zurücksetzen</button>')
-        : emptyHTML('🎬', 'Alles gesehen!', 'Du hast jeden Titel im Katalog bewertet oder eingetragen. Füge eigene Titel hinzu oder verbinde TMDB für Nachschub.', '<a class="btn" href="#katalog">Zum Katalog</a>')}
+    ${UI.homeMode === 'feed'
+      ? fypFeedHTML(recs, profile)
+      : recs.length
+        ? `<div class="grid">${recs.map(r => cardHTML(r.title, { rec: r, quick: true })).join('')}</div>`
+        : filtered
+          ? emptyHTML('🔎', 'Keine passenden Empfehlungen', 'Für diese Filter-Kombination gibt es gerade keine ungesehenen Titel.', '<button class="btn" data-action="rec-reset">Filter zurücksetzen</button>')
+          : emptyHTML('🎬', 'Alles gesehen!', 'Du hast jeden aktuellen Titel bereits eingetragen. Suche im Katalog nach neuen Filmen, Serien oder Anime.', '<a class="btn" href="#katalog">Zum Katalog</a>')}
   </section>`;
 }
 
 function profilePanelHTML(profile) {
-  const genres = Object.keys(profile.genres).map(g => ({ g, w: profile.genreWeight(g), n: profile.genres[g].n }))
+  const genres = Object.keys(profile.genres).map(g => ({ g, w: profile.genreWeight(g) }))
     .sort((a, b) => Math.abs(b.w) - Math.abs(a.w)).slice(0, 8);
   const franchises = Object.values(profile.franchises).map(f => ({ name: f.name, w: profile.franchiseWeight(f.name) }))
-    .filter(f => f.w).sort((a, b) => b.w - a.w).slice(0, 6);
+    .filter(f => Math.abs(f.w) >= 0.05).sort((a, b) => b.w - a.w).slice(0, 8);
+  const moods = Object.keys(profile.moods).map(m => ({ name: m, w: profile.moodWeight(m) }))
+    .filter(m => m.w > 0.1).sort((a, b) => b.w - a.w).slice(0, 5);
   const maxW = Math.max(1, ...genres.map(x => Math.abs(x.w)));
   const bar = w => `<div class="bar"><span class="${w >= 0 ? 'pos' : 'neg'}" style="width:${(Math.abs(w) / maxW * 50).toFixed(1)}%"></span></div>`;
   return `<div class="panel profile-panel">
     <div>
-      <h3>Dein Geschmacksprofil</h3>
+      <h3>Dein Live-Geschmacksprofil</h3>
       ${genres.length ? `<div class="bars">${genres.map(x => `<div class="bar-row"><span>${esc(x.g)}</span>${bar(x.w)}<span class="v">${signed(x.w)}</span></div>`).join('')}</div>`
-        : '<p class="muted small">Noch keine Daten. Bewerte Titel mit Sternen oder 👍/👎.</p>'}
-      ${franchises.length ? `<h3 style="margin-top:16px">Reihen</h3><div class="chips">${franchises.map(f => `<span class="chip ${f.w > 0 ? 'accent' : ''}">${esc(f.name)} ${signed(f.w)}</span>`).join('')}</div>` : ''}
-      ${Store.state.interests.length ? `<h3 style="margin-top:16px">Interessen</h3><div class="chips">${Store.state.interests.map(i => `<span class="chip accent">${esc(i)}</span>`).join('')}</div>` : ''}
+        : '<p class="muted small">Noch keine Signale. Swipe im Für-dich-Feed, starte Titel oder bewerte Filme.</p>'}
+      ${franchises.length ? `<h3 style="margin-top:14px">Reihen</h3><div class="chips">${franchises.map(f => `<span class="chip ${f.w > 0 ? 'accent' : ''}">${esc(f.name)} ${signed(f.w)}</span>`).join('')}</div>` : ''}
+      ${moods.length ? `<h3 style="margin-top:14px">Erkannte Stimmungen</h3><div class="chips">${moods.map(m => `<span class="chip accent">${esc(m.name)}</span>`).join('')}</div>` : ''}
     </div>
     <div>
-      <h3>Gewichtung</h3>
+      <h3>So arbeitet dein TikTok-Algorithmus</h3>
       <ul class="rules">
-        <li><b>Signal pro Titel:</b> Sterne − 3 (1★ = −2 … 5★ = +2), 👍 +1,5, 👎 −2. Ohne Bewertung: gesehen +0,5, pausiert +0,75, Merkliste +0,4, „nicht interessiert“ −0,5.</li>
-        <li><b>Genre-/Reihen-Neigung</b> = Summe der Signale ÷ (Anzahl + 1). Je mehr du bewertest, desto verlässlicher werden die Werte.</li>
-        <li><b>Punkte</b> = Genre-Neigung × 2 + Reihen-Neigung × 3 + Interessen (Titel/Reihe +3,5, Genre +2, Beschreibung +1) + Aktualität (bis +1) + Online-Note von TMDB/TVmaze (−0,5 … +0,8) + Online-Bonus (Kino/Neu/Trend bis +0,4).</li>
-        <li><b>Ausgeschlossen:</b> alles, was in deiner Liste ist – gesehen, pausiert, Merkliste oder abgelehnt.</li>
+        <li><b>Zeitverfall &amp; Live-Vibe:</b> Aktuelle Klicks, Swipes und Streaming-Starts zählen deutlich stärker als alte Bewertungen – deine Stimmung von heute Abend wirkt sofort.</li>
+        <li><b>Implizite Signale:</b> „Auf Netflix/Disney+ starten“ (+2,6) und „+1 Folge“ (+1,9) sind die stärksten Signale; schnelles Wegwischen (−0,9) passt die nächsten Karten direkt an.</li>
+        <li><b>6 Achsen:</b> Genres, 60+ Filmreihen, Stimmungen, Format (Film/Serie/Anime), Ära und Ähnlichkeit zu deinen Top-Favoriten.</li>
+        <li><b>Anti-Blase:</b> Diversitäts-Filter gegen Wiederholungen plus regelmäßige Überraschungs-Wildcards (✨ Neu).</li>
       </ul>
     </div>
   </div>`;
@@ -1818,12 +2320,12 @@ function profilePanelHTML(profile) {
 
 function renderDiscover() {
   const mode = Sources.mode();
-  const tab = UI.discoverTab;
+  const tab = ONLINE_LISTS[UI.discoverTab] ? UI.discoverTab : 'trending';
   const st = Online.lists[tab];
   const anyLoading = Object.values(Online.lists).some(l => l.loading);
   const tabs = `<div class="tabs-scroll"><div class="seg" role="tablist">${Object.keys(ONLINE_LISTS).map(k =>
     `<button role="tab" aria-selected="${k === tab}" class="${k === tab ? 'on' : ''}" data-action="disc-tab" data-value="${k}">${listDef(k).label}</button>`).join('')}</div></div>`;
-  const head = `<div class="page-head"><div><h1>Entdecken</h1><p>Aktuelle Filme und Serien${mode !== 'off' ? ` von ${Sources.name()}` : ''} – passend bewertet für dich.</p></div>
+  const head = `<div class="page-head"><div><h1>Entdecken</h1><p>Aktuelle Filme, Serien &amp; Anime aus ${esc(Sources.name())} – live für dich gerankt.</p></div>
     ${mode !== 'off' ? `<button class="btn" data-action="refresh" ${anyLoading ? 'disabled' : ''}>${icon('refresh', 'i' + (anyLoading ? ' spin' : ''))} Aktualisieren</button>` : ''}</div>`;
 
   const profile = buildProfile();
@@ -1839,7 +2341,7 @@ function renderDiscover() {
     body = skeletonGrid(12);
   } else if (st.error && !st.items.length) {
     body = `<div class="notice err"><span class="ico">⚠️</span><div class="grow">${esc(apiErrorText(st.error))}
-      <div><button class="btn sm" data-action="refresh">Erneut versuchen</button>${st.error.code === 'AUTH' ? ' <a class="btn sm ghost" href="#konto">Schlüssel prüfen</a>' : ''}</div></div></div>`
+      <div><button class="btn sm" data-action="refresh">Erneut versuchen</button></div></div></div>`
       + localFallback('Solange: aus dem lokalen Katalog');
   } else {
     const hide = TAGS[listDef(tab).tag]?.reason;
@@ -1850,9 +2352,9 @@ function renderDiscover() {
     });
     body = `<div class="result-meta">${st.items.length} Titel <span class="dot"></span> ${st.fetchedAt ? `Stand ${timeAgo(st.fetchedAt)}` : ''}${st.fromCache && !st.stale ? ' (aus dem Zwischenspeicher)' : ''}</div>
       ${st.stale ? `<div class="notice warn"><span class="ico">📡</span><div class="grow">${esc(apiErrorText(st.error))} Angezeigt werden zwischengespeicherte Daten.</div></div>` : ''}
-      ${st.items.length ? `<div class="grid">${cards.join('')}</div>` : emptyHTML('🍿', 'Keine Titel', `${esc(Sources.name())} hat für diesen Bereich gerade nichts geliefert.`)}`;
+      ${st.items.length ? `<div class="grid">${cards.join('')}</div>` : emptyHTML('🍿', 'Keine Titel', 'Für diesen Bereich wurden gerade keine Einträge geliefert.')}`;
   }
-  return head + (mode === 'free' ? freeSourceNotice() : '') + tabs + `<div style="margin-top:16px">${body}</div>` + sourceAttribution();
+  return head + tabs + `<div style="margin-top:16px">${body}</div>` + sourceAttribution();
 }
 
 const LIST_FILTERS = {
@@ -1865,7 +2367,7 @@ const LIST_FILTERS = {
 
 function renderList() {
   const all = entriesWith(() => true);
-  return `<div class="page-head"><div><h1>Meine Liste</h1><p>Status, Fortschritt, Notizen und Bewertungen – alles an einem Ort.</p></div>
+  return `<div class="page-head"><div><h1>Meine Liste</h1><p>Status, exakter Fortsetzen-Stand, Streaming-Dienst, Notizen und Bewertungen.</p></div>
       <a class="btn" href="#katalog">${icon('plus')} Titel hinzufügen</a></div>
     <div class="toolbar">
       <div class="tabs-scroll"><div class="seg">${Object.entries(LIST_FILTERS).map(([k, d]) =>
@@ -1884,7 +2386,8 @@ function listResultsHTML(all = entriesWith(() => true)) {
   let rows = all.filter(x => f.pred(x.e));
   if (q) {
     rows = rows.filter(({ t, e }) => {
-      const hay = norm([t.title, t.originalTitle, t.franchise, (t.genres || []).join(' '), t.year, e.note].join(' '));
+      const svc = SERVICE_BY_ID[e.platform]?.name || '';
+      const hay = norm([t.title, t.originalTitle, t.franchise, (t.genres || []).join(' '), t.year, e.note, svc].join(' '));
       return q.split(' ').every(w => hay.includes(w));
     });
   }
@@ -1909,11 +2412,17 @@ function updateListResults() {
 function listRowHTML({ t, e }) {
   const id = esc(t.id);
   const rejected = isRejected(e);
+  const plat = guessPlatform(t, e);
+  const svc = SERVICE_BY_ID[plat];
+  const timeStr = fmtTime(e.positionSec);
   return `<div class="lrow">
     <div class="lthumb" data-action="open" data-id="${id}">${posterHTML(t, 'w185')}</div>
     <div class="linfo">
-      <div class="ltitle" data-action="open" data-id="${id}">${esc(t.title)}</div>
-      <div class="meta">${typeLabel(t)} · ${t.year || '—'}${t.genres.length ? ' · ' + esc(t.genres.slice(0, 3).join(', ')) : ''}${SOURCE_LABEL[t.source] ? ' · ' + SOURCE_LABEL[t.source] : ''}</div>
+      <div class="inline" style="gap:8px;justify-content:space-between">
+        <div class="ltitle" data-action="open" data-id="${id}">${esc(t.title)}</div>
+        ${!rejected && e.status === 'paused' && svc ? `<button class="bridge-cta sm" style="--plat:${svc.color}" data-action="launch-bridge" data-id="${id}" data-value="${plat}">${icon('play')} ${esc(svc.name)}</button>` : ''}
+      </div>
+      <div class="meta">${typeLabel(t)} · ${t.year || '—'}${t.genres.length ? ' · ' + esc(t.genres.slice(0, 3).join(', ')) : ''}${timeStr ? ` · ⏱ ${timeStr}` : ''}${e.platform && SERVICE_BY_ID[e.platform] ? ` · ${SERVICE_BY_ID[e.platform].name}` : ''}</div>
       ${e.note ? `<div class="lrow-note" title="${esc(e.note)}">„${esc(e.note)}“</div>` : ''}
       <div class="lcontrols">
         ${rejected ? `<span class="chip">${e.dismissed ? 'Nicht interessiert' : '👎 Gefällt mir nicht'}</span>
@@ -1934,11 +2443,11 @@ function listRowHTML({ t, e }) {
 
 function renderCatalog() {
   const online = Sources.mode() !== 'off';
-  return `<div class="page-head"><div><h1>Katalog</h1><p>Alle Filme und Serien – durchsuchen, filtern, eigene ergänzen.</p></div>
+  return `<div class="page-head"><div><h1>Katalog</h1><p>Alle Filme, Serien &amp; Anime – durchsuchen, filtern, eigene ergänzen.</p></div>
       <button class="btn primary" data-action="add-title">${icon('plus')} Eigener Titel</button></div>
     <div class="toolbar">
-      <div class="search">${icon('search')}<input id="cat-q" class="input" type="search" placeholder="${online ? 'Titel suchen – auch online …' : 'Titel, Genre oder Reihe suchen …'}" value="${esc(UI.catalogQuery)}" autocomplete="off" aria-label="Suche"></div>
-      <div class="seg">${[['all', 'Alle'], ['movie', 'Filme'], ['tv', 'Serien']].map(([v, l]) => `<button class="${UI.catalogType === v ? 'on' : ''}" data-action="cat-type" data-value="${v}">${l}</button>`).join('')}</div>
+      <div class="search">${icon('search')}<input id="cat-q" class="input" type="search" placeholder="${online ? 'Film, Serie oder Anime online suchen …' : 'Titel, Genre oder Reihe suchen …'}" value="${esc(UI.catalogQuery)}" autocomplete="off" aria-label="Suche"></div>
+      <div class="seg">${[['all', 'Alle'], ['movie', 'Filme'], ['tv', 'Serien'], ['anime', 'Anime']].map(([v, l]) => `<button class="${UI.catalogType === v ? 'on' : ''}" data-action="cat-type" data-value="${v}">${l}</button>`).join('')}</div>
       <select class="input" data-change="cat-genre" aria-label="Genre">
         <option value="">Alle Genres</option>
         ${PICKABLE_GENRES.map(g => `<option ${UI.catalogGenre === g ? 'selected' : ''}>${g}</option>`).join('')}
@@ -1949,7 +2458,7 @@ function renderCatalog() {
 
 function catalogResultsHTML() {
   const q = norm(UI.catalogQuery);
-  const matchesFilter = t => (UI.catalogType === 'all' || t.type === UI.catalogType) && (!UI.catalogGenre || (t.genres || []).includes(UI.catalogGenre));
+  const matchesFilter = t => (UI.catalogType === 'all' || (UI.catalogType === 'anime' ? (t.genres || []).includes('Anime') : t.type === UI.catalogType)) && (!UI.catalogGenre || (t.genres || []).includes(UI.catalogGenre));
   const local = localTitles().filter(t => {
     if (!matchesFilter(t)) return false;
     if (!q) return true;
@@ -1966,7 +2475,7 @@ function catalogResultsHTML() {
     const s = UI.search;
     const localKeys = new Set(localTitles().flatMap(keysOf));
     const online = s.query === UI.catalogQuery.trim() ? s.items.filter(t => matchesFilter(t) && !keysOf(t).some(k => localKeys.has(k))) : [];
-    html += `<div class="section"><div class="section-head"><div><h2>Online bei ${esc(Sources.name())}</h2><p>Öffnen und „Zu meiner Liste hinzufügen“ übernimmt den Titel inkl. Online-ID.</p></div></div>
+    html += `<div class="section"><div class="section-head"><div><h2>Online in ${esc(Sources.name())}</h2><p>Tippe einen Titel an, um deinen Stand zu speichern oder ihn direkt zu starten.</p></div></div>
       ${s.loading || s.query !== UI.catalogQuery.trim() ? skeletonGrid(6)
         : s.error ? `<div class="notice warn"><span class="ico">📡</span><div class="grow">${esc(apiErrorText(s.error))}</div></div>`
         : online.length ? `<div class="grid">${online.map(t => cardHTML(t, { overview: true })).join('')}</div>`
@@ -1996,47 +2505,81 @@ function updateCatalogResults() {
   if (box && UI.view === 'katalog') box.innerHTML = catalogResultsHTML();
 }
 
+function interestsCatalogHTML() {
+  const activeSet = new Set(Store.state.interests.map(norm));
+  const q = norm(UI.interestQuery);
+  const chipBtn = name => {
+    const on = activeSet.has(norm(name));
+    return `<button class="chip toggle ${on ? 'on' : ''}" data-action="toggle-interest" data-value="${esc(name)}" aria-pressed="${on}">${on ? '✓ ' : '+ '}${esc(name)}</button>`;
+  };
+
+  if (q) {
+    const fHits = FRANCHISES.filter(f => norm(f.name).includes(q) || norm(f.cat).includes(q));
+    const gHits = GENRES.filter(g => norm(g).includes(q));
+    const mHits = MOODS.filter(m => norm(m.name).includes(q));
+    const parts = [];
+    if (fHits.length) parts.push(`<div class="interest-group"><h3>Film- &amp; Serienreihen (${fHits.length})</h3><div class="chips">${fHits.map(f => chipBtn(f.name)).join('')}</div></div>`);
+    if (gHits.length) parts.push(`<div class="interest-group"><h3>Genres (${gHits.length})</h3><div class="chips">${gHits.map(chipBtn).join('')}</div></div>`);
+    if (mHits.length) parts.push(`<div class="interest-group"><h3>Stimmungen &amp; Vibes (${mHits.length})</h3><div class="chips">${mHits.map(m => chipBtn(m.name)).join('')}</div></div>`);
+    return parts.join('') || '<p class="muted small" style="margin-top:14px">Kein Treffer – du kannst den Begriff oben direkt als eigenes Interesse hinzufügen.</p>';
+  }
+  if (UI.interestTab === 'genres') {
+    return `<div class="chips" style="margin-top:14px">${GENRES.map(chipBtn).join('')}</div>`;
+  }
+  if (UI.interestTab === 'moods') {
+    return `<div class="chips" style="margin-top:14px">${MOODS.map(m => chipBtn(m.name)).join('')}</div>`;
+  }
+  // Film-, Serien- & Anime-Reihen nach Kategorien gruppiert
+  const cats = [...new Set(FRANCHISES.map(f => f.cat))];
+  return cats.map(cat => {
+    const items = FRANCHISES.filter(f => f.cat === cat);
+    return `<div class="interest-group"><h3>${esc(cat)}</h3><div class="chips">${items.map(f => chipBtn(f.name)).join('')}</div></div>`;
+  }).join('');
+}
+
+function updateInterestsCatalog() {
+  const box = $('#interest-catalog');
+  if (box && UI.view === 'interessen') box.innerHTML = interestsCatalogHTML();
+}
+
 function renderInterests() {
   const interests = Store.state.interests;
   const pool = candidatePool();
-  const suggestions = SUGGESTED_INTERESTS.filter(s => !interests.some(i => norm(i) === norm(s)));
-  return `<div class="page-head"><div><h1>Interessen</h1><p>Was dich begeistert, wird in den Empfehlungen stärker gewichtet.</p></div></div>
-    <div class="panels">
-      <div class="panel">
-        <h2>Meine Interessen</h2>
-        <p>Reihen (z. B. „Marvel“), einzelne Titel („Avengers“), Genres („Krimi“) oder Themen.</p>
-        <form class="inline" data-submit="add-interest" autocomplete="off">
-          <input class="input" name="interest" maxlength="60" placeholder="z. B. John Wick, Sci-Fi, Avengers …" aria-label="Neues Interesse">
-          <button class="btn primary" type="submit">${icon('plus')} Hinzufügen</button>
-        </form>
-        <div class="chips" style="margin-top:16px">
-          ${interests.length ? interests.map(i => {
-            const n = pool.filter(t => matchInterest(i, t)).length;
-            const g = interestGenre(norm(i));
-            return `<span class="chip big">${esc(i)} <span class="faint small">${g ? 'Genre · ' : ''}${n} Treffer</span><button data-action="remove-interest" data-value="${esc(i)}" aria-label="${esc(i)} entfernen">×</button></span>`;
-          }).join('') : '<p class="muted small">Noch keine Interessen eingetragen.</p>'}
-        </div>
-        ${suggestions.length ? `<h3 style="margin:20px 0 8px;font-size:.9rem" class="muted">Vorschläge</h3>
-          <div class="chips">${suggestions.map(s => `<button class="chip add" data-action="add-interest" data-value="${esc(s)}">+ ${esc(s)}</button>`).join('')}</div>` : ''}
+  return `<div class="page-head"><div><h1>Interessen</h1><p>Alle ${GENRES.length} Genres, ${FRANCHISES.length} Film- &amp; Serienreihen und ${MOODS.length} Stimmungen – ein Tipp aktiviert sie sofort im Algorithmus.</p></div></div>
+    <div class="panel">
+      <h2>Aktive Interessen (${interests.length})</h2>
+      <p>Füge eigene Begriffe hinzu oder wähle unten direkt aus allen Genres, Reihen und Vibes.</p>
+      <form class="inline" data-submit="add-interest" autocomplete="off">
+        <input class="input" name="interest" maxlength="60" placeholder="Eigenes Interesse, Schauspieler, Reihe oder Thema …" aria-label="Neues Interesse">
+        <button class="btn primary" type="submit">${icon('plus')} Hinzufügen</button>
+      </form>
+      <div class="chips" style="margin-top:14px">
+        ${interests.length ? interests.map(i => {
+          const n = pool.filter(t => matchInterest(i, t)).length;
+          return `<span class="chip big accent">${esc(i)} <span class="faint small">${n}</span><button data-action="remove-interest" data-value="${esc(i)}" aria-label="${esc(i)} entfernen">×</button></span>`;
+        }).join('') : '<p class="muted small">Noch nichts ausgewählt – tippe unten einfach an, was du feierst!</p>'}
       </div>
-      <div class="panel">
-        <h2>So wirken Interessen</h2>
-        <ul class="rules" style="margin-top:12px">
-          <li><b>+3,5 Punkte</b>, wenn das Interesse im Titel vorkommt oder der Reihe entspricht – „Marvel“ erkennt auch neue Online-Titel wie Avengers, Thor oder Loki.</li>
-          <li><b>+2 Punkte</b>, wenn das Interesse ein Genre ist (z. B. „Krimi“, „Sci-Fi“, „Horror“) und der Titel dazu gehört.</li>
-          <li><b>+1 Punkt</b>, wenn der Begriff in der Beschreibung steht.</li>
-          <li>Mehrere Interessen addieren sich. Die Begründung erscheint direkt auf der Karte, z. B. „weil du Marvel magst“.</li>
-        </ul>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar" style="margin-bottom:8px">
+        <div class="tabs-scroll"><div class="seg" role="tablist">
+          <button role="tab" class="${UI.interestTab === 'franchises' ? 'on' : ''}" data-action="interest-tab" data-value="franchises">Film- &amp; Serienreihen <span class="count">${FRANCHISES.length}</span></button>
+          <button role="tab" class="${UI.interestTab === 'genres' ? 'on' : ''}" data-action="interest-tab" data-value="genres">Alle Genres <span class="count">${GENRES.length}</span></button>
+          <button role="tab" class="${UI.interestTab === 'moods' ? 'on' : ''}" data-action="interest-tab" data-value="moods">Stimmungen &amp; Vibes <span class="count">${MOODS.length}</span></button>
+        </div></div>
+        <div class="search">${icon('search')}<input id="interest-q" class="input" type="search" placeholder="Reihe, Genre oder Stimmung filtern …" value="${esc(UI.interestQuery)}" autocomplete="off" aria-label="Interessen filtern"></div>
       </div>
+      <div id="interest-catalog">${interestsCatalogHTML()}</div>
     </div>`;
 }
 
 function renderAccount() {
   const s = Store.state;
-  const token = Settings.getToken();
   const cacheCount = Cache.keys().length;
   const lastFetch = Math.max(0, ...Object.values(Online.lists).map(l => l.fetchedAt || 0));
-  return `<div class="page-head"><div><h1>Konto & Einstellungen</h1><p>Alle Daten bleiben lokal in diesem Browser.</p></div></div>
+  const myServices = new Set(s.services || []);
+  return `<div class="page-head"><div><h1>Konto &amp; Einstellungen</h1><p>Alle Daten bleiben privat und lokal auf deinem Gerät.</p></div></div>
     <div class="panels">
       <div class="panel">
         <h2>Profil</h2>
@@ -2049,63 +2592,47 @@ function renderAccount() {
           <dt>Gesehen</dt><dd>${Object.values(s.entries).filter(e => e.status === 'seen').length}</dd>
           <dt>Pausiert</dt><dd>${Object.values(s.entries).filter(e => e.status === 'paused').length}</dd>
           <dt>Merkliste</dt><dd>${Object.values(s.entries).filter(e => e.status === 'watchlist').length}</dd>
-          <dt>Eigene Titel</dt><dd>${Object.values(s.titles).filter(t => t.source === 'custom').length}</dd>
           <dt>Interessen</dt><dd>${s.interests.length}</dd>
+          <dt>Algorithmus-Signale</dt><dd>${(s.signals || []).length}</dd>
         </dl>
       </div>
 
       <div class="panel">
-        <h2>TMDB-Verbindung</h2>
-        <p>Read Access Token (v4) oder API-Schlüssel (v3). Wird nur in diesem Browser gespeichert und nicht exportiert.</p>
-        <form data-submit="save-token" autocomplete="off">
-          <div class="inline">
-            <input id="tmdb-token" class="input" name="token" type="${UI.showToken ? 'text' : 'password'}" value="${esc(token)}" placeholder="eyJhbGciOiJIUzI1NiJ9…" spellcheck="false" aria-label="TMDB-Schlüssel">
-            <button class="btn icon" type="button" data-action="toggle-token" title="${UI.showToken ? 'Verbergen' : 'Anzeigen'}" aria-label="Schlüssel anzeigen">${icon('eye')}</button>
-          </div>
-          <div class="inline" style="margin-top:10px">
-            <button class="btn primary" type="submit">Speichern & laden</button>
-            ${token ? `<button class="btn" type="button" data-action="test-token">Verbindung testen</button>
-            <button class="btn ghost" type="button" data-action="remove-token">Entfernen</button>` : ''}
-          </div>
-        </form>
-        <div class="status-line" id="token-status">${token ? `<span class="pos">●</span> Schlüssel hinterlegt${lastFetch ? ` · zuletzt geladen ${timeAgo(lastFetch)}` : ''}` : `<span class="faint">● Kein Schlüssel – ${Settings.freeEnabled() ? 'online laufen iTunes &amp; TVmaze' : 'die App nutzt den lokalen Katalog'}.</span>`}</div>
-        <ol class="steps">
-          <li>Kostenloses Konto auf <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener">themoviedb.org</a> anlegen.</li>
-          <li>Unter <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">Einstellungen → API</a> einen API-Zugang beantragen.</li>
-          <li>Den „API-Lesezugriffstoken“ (Read Access Token) kopieren und hier einfügen.</li>
-        </ol>
-        <p class="attrib" style="margin-top:12px">Diese App nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert. Streaming-Daten: JustWatch.</p>
+        <h2>Meine Streaming-Dienste</h2>
+        <p>Wähle deine Abos – CineMatch priorisiert passende Titel und baut dir 1-Klick-Brücken direkt in die Apps.</p>
+        <div class="plat-picker">
+          ${STREAMING_SERVICES.map(svc => {
+            const on = myServices.has(svc.id);
+            return `<button class="plat-opt ${on ? 'on' : ''}" style="--plat:${svc.color}" data-action="toggle-service" data-value="${svc.id}" aria-pressed="${on}"><span class="plat-dot"></span>${esc(svc.name)}</button>`;
+          }).join('')}
+        </div>
+        <p class="attrib" style="margin-top:12px">Tipp für iPhone: Links zu Netflix, Disney+, Prime Video &amp; Co. öffnen automatisch die installierte App.</p>
       </div>
 
       <div class="panel">
-        <h2>Online-Quellen</h2>
-        <p>Aktiv: <b>${esc(Sources.mode() === 'off' ? 'keine (nur lokaler Katalog)' : Sources.name())}</b></p>
-        <label class="toggle"><input type="checkbox" data-change="free-sources" ${Settings.freeEnabled() ? 'checked' : ''}>
-          <span>Kostenlose Quellen ohne Schlüssel nutzen – <b>iTunes</b> für Filme, <b>TVmaze</b> für Serien</span></label>
+        <h2>Datenbanken (100 % legal &amp; ohne Schlüssel)</h2>
+        <p>Automatisch verbunden – kein Konto und kein API-Schlüssel nötig.</p>
+        <label class="toggle"><input type="checkbox" data-change="online-sources" ${Settings.onlineEnabled() ? 'checked' : ''}>
+          <span>Online-Datenbanken automatisch nutzen${lastFetch ? ` (Stand ${timeAgo(lastFetch)})` : ''}</span></label>
         <ul class="rules">
-          <li><b>Ohne Schlüssel:</b> iTunes-Charts (neu erschienen, demnächst, beliebt), Suche und Apple-TV-Preise; TVmaze liefert aktuelle Serien, Staffeln, Folgen und den Sender bzw. Streamingdienst.</li>
-          <li><b>Mit TMDB-Schlüssel:</b> zusätzlich Kinoprogramm, deutsche Serienbeschreibungen und Streaming-Anbieter in Deutschland (JustWatch). TMDB hat dann Vorrang.</li>
+          <li><b>Apple iTunes (offizielle API):</b> Aktuelle Filme, deutsche Charts, Erscheinungsdaten &amp; Laufzeiten.</li>
+          <li><b>TVmaze (offizielle API, CC BY-SA):</b> Serien, Staffeln, Episodenzahlen &amp; Originalsender/Streamingdienste.</li>
+          <li><b>AniList (offizielle GraphQL-API):</b> Beliebte Anime-Serien &amp; Filme inkl. Bewertungen &amp; offiziellen Trailern.</li>
         </ul>
-        <p class="attrib" style="margin-top:12px">Alle drei Dienste bieten offizielle, kostenlose Schnittstellen. TVmaze-Daten stehen unter CC BY-SA und werden mit Quellenangabe gezeigt; iTunes-Einträge verlinken in den Apple TV Store.</p>
       </div>
 
       <div class="panel">
-        <h2>Backup</h2>
-        <p>Exportiere alles als JSON-Datei, um es auf einem anderen Gerät oder nach einem Neustart wiederherzustellen.</p>
+        <h2>Backup &amp; Daten</h2>
+        <p>Exportiere deine komplette Liste, deinen Fortsetzen-Stand und dein Geschmacksprofil als JSON-Datei.</p>
         <div class="inline">
           <button class="btn" data-action="export">${icon('download')} Exportieren</button>
           <button class="btn" data-action="import">${icon('upload')} Importieren</button>
+          <button class="btn ghost" data-action="clear-cache">Cache leeren (${cacheCount})</button>
         </div>
-        <p class="attrib" style="margin-top:12px">Zuletzt geändert: ${new Date(s.meta.updatedAt).toLocaleString('de-DE')}</p>
-      </div>
-
-      <div class="panel">
-        <h2>Zwischenspeicher & Daten</h2>
-        <p>Online-Ergebnisse werden 6 Stunden zwischengespeichert (${cacheCount} Einträge).</p>
-        <div class="inline">
-          <button class="btn" data-action="clear-cache">Cache leeren</button>
+        <div class="inline" style="margin-top:12px">
           <button class="btn danger" data-action="reset-all">${icon('trash')} Alle Daten löschen</button>
         </div>
+        <p class="attrib" style="margin-top:12px">Zuletzt geändert: ${new Date(s.meta.updatedAt).toLocaleString('de-DE')}</p>
       </div>
     </div>`;
 }
@@ -2115,6 +2642,7 @@ function renderAccount() {
 function openDetail(id) {
   const t = resolveLocal(getTitle(id));
   if (!t) return;
+  logSignal('open', t);
   if (!UI.modal) UI.lastFocus = document.activeElement;
   UI.modal = { id: t.id, posterUrl: posterURL(t, 'w500'), providers: { state: 'idle', data: null } };
   document.body.classList.add('modal-open');
@@ -2125,24 +2653,12 @@ function openDetail(id) {
 
 async function loadDetailExtras(t) {
   const prov = UI.modal.providers;
-  const mode = Sources.mode();
-  if (mode === 'off') { prov.state = 'off'; renderModal(); return; }
+  if (Sources.mode() === 'off') { prov.state = 'off'; renderModal(); return; }
   prov.state = 'loading';
   renderModal();
   try {
-    if (mode === 'tmdb' && t.tmdbId) {
-      try { applyDetails(t, (await TMDB.details(t.type, t.tmdbId)).data); } catch { /* Details sind optional */ }
-    }
-    if (mode === 'tmdb' && t.tmdbId) {
-      const r = await TMDB.providers(t.type, t.tmdbId);
-      Object.assign(prov, { kind: 'tmdb', data: r.data.results?.DE || null });
-    } else if (Settings.freeEnabled() || mode === 'tmdb') {
-      // Ohne TMDB-Verknüpfung: Serien bei TVmaze, Filme bei iTunes nachschlagen (kein Schlüssel nötig)
-      const r = await freeLookup(t);
-      Object.assign(prov, { kind: r?.kind || 'none', data: r?.data || null });
-    } else {
-      Object.assign(prov, { kind: 'none', data: null });
-    }
+    const r = await freeLookup(t);
+    Object.assign(prov, { kind: r?.kind || 'none', data: r?.data || null });
     prov.state = 'done';
   } catch (err) {
     prov.state = 'error';
@@ -2159,39 +2675,26 @@ function closeModal() {
   UI.lastFocus = null;
 }
 
-function providersHTML() {
+function providersHTML(t) {
   const p = UI.modal.providers;
-  if (p.state === 'off') return '<p class="muted small">Online-Quellen sind ausgeschaltet. Aktiviere sie im Konto-Bereich.</p>';
-  if (p.state === 'loading' || p.state === 'idle') return '<p class="muted small">Suche Angebote …</p>';
-  if (p.state === 'error') return `<p class="muted small">Angebote konnten nicht geladen werden. ${esc(apiErrorText(p.error))}</p>`;
-  if (p.kind === 'itunes') return itunesOfferHTML(p.data);
-  if (p.kind === 'tvmaze') return tvmazeOfferHTML(p.data);
-  if (p.kind !== 'tmdb') return '<p class="muted small">Online wurde kein passender Eintrag gefunden.</p>';
-  const de = p.data;
-  const groups = [['flatrate', 'Im Abo'], ['free', 'Kostenlos'], ['ads', 'Mit Werbung'], ['rent', 'Leihen'], ['buy', 'Kaufen']];
-  const rows = de ? groups.filter(([k]) => de[k]?.length).map(([k, label]) => `<div class="prov-group"><span class="prov-label">${label}</span><div class="prov-list">${de[k].map(pv => {
-    const logo = safePath(pv.logo_path);
-    return `<span class="prov">${logo ? `<img src="${TMDB_IMG}w92${logo}" alt="" loading="lazy" onerror="this.remove()">` : ''}${esc(pv.provider_name)}</span>`;
-  }).join('')}</div></div>`).join('') : '';
-  const link = de?.link && /^https:\/\//.test(de.link) ? ` · <a href="${esc(de.link)}" target="_blank" rel="noopener">Alle Angebote ansehen</a>` : '';
-  return (rows || '<p class="muted small">Aktuell sind keine Streaming-Angebote in Deutschland bekannt.</p>')
-    + `<p class="attrib">Streaming-Daten von <a href="https://www.justwatch.com/de" target="_blank" rel="noopener">JustWatch</a> über TMDB${link}</p>`;
-}
-
-function itunesOfferHTML(it) {
-  const money = n => (n ? n.toLocaleString('de-DE', { style: 'currency', currency: it.currency || 'EUR' }) : null);
-  const offers = [money(it.rentalPrice) && `Leihen ${money(it.rentalPrice)}`, money(it.price) && `Kaufen ${money(it.price)}`].filter(Boolean);
-  return `<div class="prov-group"><span class="prov-label">Apple TV</span><div class="prov-list">
-      ${(offers.length ? offers : ['Im iTunes Store']).map(o => `<span class="prov text">${esc(o)}</span>`).join('')}</div></div>
-    <p class="attrib">Daten: Apple iTunes${it.link ? ` · <a href="${esc(it.link)}" target="_blank" rel="noopener">Im Apple TV Store öffnen</a>` : ''}</p>
-    <p class="attrib">Ob der Film bei Netflix, Prime &amp; Co. läuft, zeigt nur der TMDB-Modus.</p>`;
-}
-
-function tvmazeOfferHTML(show) {
-  const where = show.webChannel?.name || show.network?.name;
-  return `<div class="prov-group"><span class="prov-label">Läuft bei</span><div class="prov-list">
-      <span class="prov text">${esc(where || 'unbekannt')}</span></div></div>
-    <p class="attrib">Originalsender bzw. Streamingdienst laut <a href="${esc(safeUrl(show.url) || 'https://www.tvmaze.com')}" target="_blank" rel="noopener">TVmaze</a> (CC BY-SA). In Deutschland kann der Anbieter abweichen.</p>`;
+  let extra = '';
+  if (p.state === 'done' && p.kind === 'itunes' && p.data) {
+    const it = p.data;
+    const money = n => (n ? n.toLocaleString('de-DE', { style: 'currency', currency: it.currency || 'EUR' }) : null);
+    const offers = [money(it.rentalPrice) && `Leihen ${money(it.rentalPrice)}`, money(it.price) && `Kaufen ${money(it.price)}`].filter(Boolean);
+    extra = `<div class="prov-group" style="margin-top:10px"><span class="prov-label">Apple TV</span><div class="prov-list">
+      ${(offers.length ? offers : ['Im Apple TV Store']).map(o => `<span class="prov text">${esc(o)}</span>`).join('')}
+      ${it.link ? `<a class="btn sm ghost" href="${esc(it.link)}" target="_blank" rel="noopener">Store öffnen</a>` : ''}</div></div>`;
+  } else if (p.state === 'done' && p.kind === 'tvmaze' && p.data) {
+    const where = p.data.webChannel?.name || p.data.network?.name;
+    if (where) extra = `<p class="attrib" style="margin-top:8px">Originalsender/Dienst laut <a href="${esc(safeUrl(p.data.url) || 'https://www.tvmaze.com')}" target="_blank" rel="noopener">TVmaze</a> (CC BY-SA): <b>${esc(where)}</b></p>`;
+  } else if (p.state === 'done' && p.kind === 'anilist' && p.data?.link) {
+    extra = `<p class="attrib" style="margin-top:8px">Eintrag auf <a href="${esc(p.data.link)}" target="_blank" rel="noopener">AniList</a></p>`;
+  }
+  return `<div class="inline" style="margin-top:8px">
+    <a class="btn sm ghost" href="${esc(justWatchURL(t))}" target="_blank" rel="noopener">${icon('external')} Wo läuft das? (JustWatch DE)</a>
+    <a class="btn sm ghost" href="${esc(werStreamtURL(t))}" target="_blank" rel="noopener">${icon('external')} WerStreamt.es</a>
+  </div>${extra}`;
 }
 
 function detailBannerHTML(t) {
@@ -2208,7 +2711,10 @@ function detailInfoHTML(t) {
   const count = e && t.episodes?.[e.season];
   const trailerHref = t.trailerKey ? `https://www.youtube.com/watch?v=${encodeURIComponent(t.trailerKey)}` : trailerSearchURL(t);
   const similar = similarTitles(t, 4);
-  const matchLabel = r.score >= 3.5 ? ['Starke Passung', ''] : r.score >= 1.2 ? ['Passt gut', 'mid'] : ['Neutral', 'low'];
+  const plat = guessPlatform(t, e);
+  const svc = SERVICE_BY_ID[plat] || SERVICE_BY_ID.netflix;
+  const pct = e ? progressInfo(t, e) : null;
+  const timeStr = fmtTime(e?.positionSec);
 
   return `<div class="kicker">${typeLabel(t)} · ${t.year || 'Jahr unbekannt'}${t.type === 'tv' && t.seasons ? ` · ${t.seasons} Staffel${t.seasons > 1 ? 'n' : ''}` : ''}${t.type === 'movie' && t.runtime ? ` · ${t.runtime} Min.` : ''}${t.releaseDate && t.releaseDate > localDay() ? ` · ab ${formatLocalDate(t.releaseDate)}` : ''}</div>
     <h2>${esc(t.title)}</h2>
@@ -2216,26 +2722,42 @@ function detailInfoHTML(t) {
     <div class="chips">
       ${(t.genres || []).map(g => `<span class="chip">${esc(g)}</span>`).join('')}
       ${t.franchise ? `<span class="chip accent">Reihe: ${esc(t.franchise)}</span>` : ''}
-      ${t.tmdbRating ? `<span class="chip gold">★ ${fmt1(t.tmdbRating)} ${esc(t.ratingSource || 'TMDB')}</span>` : ''}
+      ${t.tmdbRating ? `<span class="chip gold">★ ${fmt1(t.tmdbRating)} ${esc(t.ratingSource || '')}</span>` : ''}
       ${t.network ? `<span class="chip">📺 ${esc(t.network)}</span>` : ''}
     </div>
     <p class="overview">${esc(t.overview || 'Keine Beschreibung vorhanden.')}</p>
 
     <div class="block">
-      <h4>${e?.status ? 'Status' : 'Zu meiner Liste hinzufügen'}</h4>
-      <div class="inline">
-        <div class="seg">${Object.entries(STATUS).map(([k, l]) => `<button class="${e?.status === k ? 'on' : ''}" data-action="set-status" data-id="${id}" data-value="${k}" aria-pressed="${e?.status === k}">${STATUS_ICON[k]} ${l}</button>`).join('')}</div>
-        <a class="btn sm" href="${esc(trailerHref)}" target="_blank" rel="noopener">${icon('play')} ${t.trailerKey ? 'Trailer ansehen' : 'Trailer suchen'}</a>
+      <h4>Streaming-Brücke · Direkt weiterschauen</h4>
+      <div class="inline" style="margin-bottom:10px">
+        <button class="bridge-cta" style="--plat:${svc.color}" data-action="launch-bridge" data-id="${id}" data-value="${plat}">${icon('play')} ${e?.streamUrl ? `Direkt auf ${esc(svc.name)} starten` : `Auf ${esc(svc.name)} öffnen`}</button>
+        <a class="btn sm" href="${esc(trailerHref)}" target="_blank" rel="noopener">${icon('play')} ${t.trailerKey ? 'Trailer' : 'Trailer suchen'}</a>
       </div>
+      <div class="plat-picker" aria-label="Streaming-Dienst wählen">
+        ${STREAMING_SERVICES.map(s => `<button class="plat-opt ${plat === s.id ? 'on' : ''}" style="--plat:${s.color}" data-action="set-platform" data-id="${id}" data-value="${s.id}"><span class="plat-dot"></span>${esc(s.name)}</button>`).join('')}
+      </div>
+      <label class="field" style="margin-top:10px">Direkt-Link aus ${esc(svc.name)} (optional – für 1-Tap Direktstart)
+        <input class="input sm" style="width:100%" id="detail-stream-url" data-id="${id}" type="url" value="${esc(e?.streamUrl || '')}" placeholder="https://www.netflix.com/watch/… oder https://www.disneyplus.com/…" autocomplete="off">
+      </label>
+      ${providersHTML(t)}
     </div>
 
-    ${t.type === 'tv' && e?.status && e.status !== 'watchlist' ? `<div class="block">
-      <h4>Fortschritt</h4>
-      <div class="inline">
-        <div class="stepper"><button data-action="season-step" data-id="${id}" data-value="-1" aria-label="Staffel zurück">−</button><span>Staffel ${e.season}${t.seasons ? ` / ${t.seasons}` : ''}</span><button data-action="season-step" data-id="${id}" data-value="1" aria-label="Staffel vor">+</button></div>
-        <div class="stepper"><button data-action="ep-step" data-id="${id}" data-value="-1" aria-label="Folge zurück">−</button><span>Folge ${e.episode}${count ? ` / ${count}` : ''}</span><button data-action="ep-step" data-id="${id}" data-value="1" aria-label="Folge vor">+</button></div>
+    <div class="block">
+      <h4>${e?.status ? 'Status &amp; Wo habe ich aufgehört?' : 'Zu meiner Liste hinzufügen'}</h4>
+      <div class="seg">${Object.entries(STATUS).map(([k, l]) => `<button class="${e?.status === k ? 'on' : ''}" data-action="set-status" data-id="${id}" data-value="${k}" aria-pressed="${e?.status === k}">${STATUS_ICON[k]} ${l}</button>`).join('')}</div>
+      ${e?.status !== 'watchlist' ? `
+      <div class="time-row">
+        ${t.type === 'tv' ? `
+          <div class="stepper"><button data-action="season-step" data-id="${id}" data-value="-1" aria-label="Staffel zurück">−</button><span>Staffel ${e?.season || 1}${t.seasons ? ` / ${t.seasons}` : ''}</span><button data-action="season-step" data-id="${id}" data-value="1" aria-label="Staffel vor">+</button></div>
+          <div class="stepper"><button data-action="ep-step" data-id="${id}" data-value="-1" aria-label="Folge zurück">−</button><span>Folge ${e?.episode || 1}${count ? ` / ${count}` : ''}</span><button data-action="ep-step" data-id="${id}" data-value="1" aria-label="Folge vor">+</button></div>
+        ` : ''}
+        <label class="se">⏱ Zeit <input class="time-input" id="detail-time" data-id="${id}" type="text" inputmode="numeric" value="${esc(timeStr)}" placeholder="z. B. 42:15"></label>
+        <button class="btn sm ghost" data-action="time-step" data-id="${id}" data-value="-300">−5m</button>
+        <button class="btn sm" data-action="time-step" data-id="${id}" data-value="300">+5m</button>
+        <button class="btn sm" data-action="time-step" data-id="${id}" data-value="900">+15m</button>
       </div>
-    </div>` : ''}
+      ${pct != null ? `<div class="progress" style="margin-top:10px" title="Fortschritt"><span style="width:${pct.toFixed(1)}%"></span></div>` : ''}` : ''}
+    </div>
 
     <div class="block two">
       <div><h4>Meine Bewertung</h4>${starsHTML(t.id, e?.rating)}</div>
@@ -2252,14 +2774,11 @@ function detailInfoHTML(t) {
 
     <div class="block">
       <h4>${e ? 'Passung zu deinem Geschmack' : 'Warum dieser Titel?'}</h4>
-      ${e ? '<p class="muted small" style="margin-bottom:6px">Steht in deiner Liste und wird daher nicht mehr vorgeschlagen.</p>' : ''}
-      ${r.parts.length ? `<div class="match-row"><span class="match-badge ${matchLabel[1]}">${matchLabel[0]}</span><span class="muted small">Gesamtwertung ${signed(r.score)}</span></div>
-        <table class="breakdown">${r.parts.map(p => `<tr><td>${esc(p.label)}</td><td class="v ${p.value >= 0 ? 'pos' : 'neg'}">${signed(p.value)}</td></tr>`).join('')}
+      <div class="match-row"><span class="match-badge ${r.matchPct >= 78 ? '' : r.matchPct >= 62 ? 'mid' : 'low'}">${r.matchPct}% Match</span><span class="muted small">Gesamtwertung ${signed(r.score)}</span></div>
+      ${r.parts.length ? `<table class="breakdown">${r.parts.map(p => `<tr><td>${esc(p.label)}</td><td class="v ${p.value >= 0 ? 'pos' : 'neg'}">${signed(p.value)}</td></tr>`).join('')}
         <tr class="total"><td>Gesamt</td><td class="v">${signed(r.score)}</td></tr></table>`
-        : '<p class="muted small">Noch keine Übereinstimmung – bewerte mehr Titel oder trage Interessen ein.</p>'}
+        : '<p class="muted small">Noch keine Übereinstimmung – swipe im Für-dich-Feed oder wähle Interessen.</p>'}
     </div>
-
-    <div class="block"><h4>Wo ansehen?</h4>${providersHTML()}</div>
 
     ${similar.length ? `<div class="block">
       <h4>Ähnliche Titel</h4>
@@ -2284,7 +2803,6 @@ function renderModal(full = false) {
   const currentPoster = posterURL(t, 'w500');
   const existingInfo = !full && root.querySelector(`#detail-info[data-modal-id="${CSS.escape(t.id)}"]`);
 
-  // Teil-Update verhindert Bild-Flackern und Fokusverlust im geöffneten Modal
   if (existingInfo) {
     if (UI.modal.posterUrl !== currentPoster) {
       UI.modal.posterUrl = currentPoster;
@@ -2293,9 +2811,10 @@ function renderModal(full = false) {
       if (posterBox) posterBox.innerHTML = posterHTML(t, 'w500');
       if (bannerBox) bannerBox.outerHTML = detailBannerHTML(t);
     }
-    const noteEl = $('#detail-note');
-    const noteFocused = noteEl && document.activeElement === noteEl;
-    if (!noteFocused) existingInfo.innerHTML = detailInfoHTML(t);
+    const activeId = document.activeElement?.id;
+    if (!['detail-note', 'detail-time', 'detail-stream-url'].includes(activeId)) {
+      existingInfo.innerHTML = detailInfoHTML(t);
+    }
     return;
   }
 
@@ -2466,6 +2985,33 @@ function stepEpisode(t, e, delta) {
   return { season, episode };
 }
 
+function launchBridge(t, platId) {
+  if (!t) return;
+  const plat = SERVICE_BY_ID[platId] ? platId : guessPlatform(t, getEntry(t.id));
+  const cur = getEntry(resolveLocal(t).id);
+  const patch = { platform: plat };
+  if (!cur?.status || cur.status === 'watchlist') patch.status = 'paused';
+  const local = setEntry(t, patch);
+  const entry = getEntry(local.id);
+  logSignal('watch_bridge', local);
+  const { url, direct, svc } = bridgeUrl(local, entry, plat);
+  if (!direct && svc && !svc.supportsQuery && navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(local.title).catch(() => {});
+    toast(`„${local.title}“ kopiert – in ${svc.name} einfach einfügen!`, { type: 'ok', ms: 4200 });
+  } else if (svc) {
+    toast(`Öffne ${svc.name} · Stand gespeichert unter „Weiter schauen“.`, { type: 'ok' });
+  }
+  window.open(url, '_blank', 'noopener');
+}
+
+function animateFyp(dir, fn) {
+  const card = $('#fyp-card');
+  if (card) {
+    card.classList.add(dir === 'left' ? 'swipe-left' : 'swipe-right');
+    setTimeout(fn, 190);
+  } else fn();
+}
+
 const ACTIONS = {
   goto: el => { location.hash = '#' + el.dataset.value; },
   'goto-list': el => {
@@ -2479,19 +3025,70 @@ const ACTIONS = {
   'close-modal': () => closeModal(),
   'dialog-result': el => closeDialog(el.dataset.value === '1'),
 
+  'home-mode': el => { UI.homeMode = el.dataset.value === 'grid' ? 'grid' : 'feed'; App.render(); },
+  'fyp-skip': el => {
+    const t = titleFrom(el); if (!t) return;
+    animateFyp('left', () => {
+      logSignal('skip', t);
+      UI.fypSkipped.add(t.id);
+      App.render();
+    });
+  },
+  'fyp-watchlist': el => {
+    const t = titleFrom(el); if (!t) return;
+    animateFyp('right', () => {
+      logSignal('watchlist', t);
+      const local = setEntry(t, { status: 'watchlist' });
+      toast(`„${t.title}“ auf deiner Merkliste.`, { type: 'ok', action: { label: 'Rückgängig', fn: () => restoreEntry(local, null) } });
+    });
+  },
+  'fyp-love': el => {
+    const t = titleFrom(el); if (!t) return;
+    animateFyp('right', () => {
+      logSignal('love', t);
+      setEntry(t, { vote: 'up', status: 'watchlist' });
+      toast('Algorithmus angepasst – mehr in diesem Vibe!', { type: 'ok' });
+    });
+  },
+  'fyp-watch': el => {
+    const t = titleFrom(el); if (!t) return;
+    launchBridge(t, el.dataset.value);
+  },
+  'fyp-reset': () => { UI.fypSkipped.clear(); App.render(); },
+
+  'launch-bridge': el => { const t = titleFrom(el); if (t) launchBridge(t, el.dataset.value); },
+  'set-platform': el => {
+    const t = titleFrom(el); if (!t) return;
+    const plat = el.dataset.value;
+    if (!SERVICE_BY_ID[plat]) return;
+    const cur = getEntry(resolveLocal(t).id);
+    setEntry(t, { platform: plat, status: cur?.status || 'paused' });
+    toast(`Dienst gesetzt: ${SERVICE_BY_ID[plat].name}`, { type: 'ok' });
+  },
+  'time-step': el => {
+    const t = titleFrom(el); if (!t) return;
+    const cur = getEntry(resolveLocal(t).id);
+    const nextSec = clamp((cur?.positionSec || 0) + (+el.dataset.value || 0), 0, 36000);
+    setEntry(t, { positionSec: nextSec, status: cur?.status || 'paused' });
+    if (+el.dataset.value > 0) logSignal('binge', t, 0.9);
+  },
+
   'quick-seen': el => {
     const t = titleFrom(el); if (!t) return;
+    logSignal('seen', t);
     const local = setEntry(t, { status: 'seen' });
     toast(`„${t.title}“ als gesehen markiert.`, { type: 'ok', action: { label: 'Rückgängig', fn: () => restoreEntry(local, null) } });
   },
   'quick-watchlist': el => {
     const t = titleFrom(el); if (!t) return;
+    logSignal('watchlist', t);
     const local = setEntry(t, { status: 'watchlist' });
     toast(`„${t.title}“ steht auf deiner Merkliste.`, { type: 'ok', action: { label: 'Rückgängig', fn: () => restoreEntry(local, null) } });
   },
   'quick-dismiss': el => ACTIONS.dismiss(el),
   dismiss: el => {
     const t = titleFrom(el); if (!t) return;
+    logSignal('dislike', t);
     const prev = getEntry(resolveLocal(t).id);
     const local = setEntry(t, { dismissed: true, status: null });
     if (UI.modal) closeModal();
@@ -2500,12 +3097,13 @@ const ACTIONS = {
   'onboard-vote': el => {
     const t = titleFrom(el); if (!t) return;
     const v = el.dataset.value;
+    logSignal(v === 'up' ? 'like' : 'dislike', t);
     setEntry(t, v === 'up' ? { vote: 'up', status: 'seen' } : { vote: 'down' });
   },
   'onboard-skip': el => { UI.onboardSkipped.add(el.dataset.id); App.render(); },
   'onboard-hide': () => { UI.onboardHidden = true; App.render(); },
   'rec-type': el => { UI.recType = el.dataset.value; App.render(); },
-  'rec-reset': () => { UI.recType = 'all'; UI.recGenre = ''; App.render(); },
+  'rec-reset': () => { UI.recType = 'all'; UI.recGenre = ''; UI.fypSkipped.clear(); App.render(); },
   'open-picker': () => openPicker('recs'),
   'picker-source': el => openPicker(el.dataset.value),
   'picker-reroll': () => openPicker(UI.picker?.source || 'recs', UI.picker?.picked?.title?.id),
@@ -2516,6 +3114,7 @@ const ACTIONS = {
     const e = getEntry(resolveLocal(t).id);
     const value = el.dataset.value;
     const next = e?.status === value ? null : value;
+    if (next) logSignal(next === 'watchlist' ? 'watchlist' : 'seen', t);
     setEntry(t, { status: next });
     if (!e?.status && next) toast(`Zu „${STATUS[next]}“ hinzugefügt.`, { type: 'ok' });
   },
@@ -2523,29 +3122,39 @@ const ACTIONS = {
     const t = titleFrom(el); if (!t) return;
     const v = +el.dataset.value;
     const e = getEntry(resolveLocal(t).id);
-    setEntry(t, { rating: e?.rating === v ? null : v });
+    const next = e?.rating === v ? null : v;
+    if (next) logSignal('rate', t, (next - 3) * 1.1);
+    setEntry(t, { rating: next });
   },
   vote: el => {
     const t = titleFrom(el); if (!t) return;
     const v = el.dataset.value;
     const e = getEntry(resolveLocal(t).id);
-    setEntry(t, { vote: e?.vote === v ? null : v });
+    const next = e?.vote === v ? null : v;
+    if (next) logSignal(next === 'up' ? 'like' : 'dislike', t);
+    setEntry(t, { vote: next });
   },
   'ep-step': el => {
-    const t = titleFrom(el); const e = t && getEntry(t.id); if (!e) return;
-    setEntry(t, stepEpisode(t, e, +el.dataset.value));
+    const t = titleFrom(el); if (!t) return;
+    const cur = getEntry(resolveLocal(t).id) || { season: 1, episode: 1, status: 'paused' };
+    const delta = +el.dataset.value;
+    if (delta > 0) logSignal('binge', t);
+    setEntry(t, { ...stepEpisode(t, cur, delta), positionSec: 0, status: cur.status || 'paused' });
   },
   'season-step': el => {
-    const t = titleFrom(el); const e = t && getEntry(t.id); if (!e) return;
-    const target = e.season + +el.dataset.value;
+    const t = titleFrom(el); if (!t) return;
+    const cur = getEntry(resolveLocal(t).id) || { season: 1, episode: 1, status: 'paused' };
+    const target = cur.season + +el.dataset.value;
     if (target < 1) return;
     if (t.seasons && target > t.seasons) { toast('Das war die letzte bekannte Staffel.'); return; }
-    setEntry(t, { season: target, episode: 1 });
+    if (+el.dataset.value > 0) logSignal('binge', t);
+    setEntry(t, { season: target, episode: 1, positionSec: 0, status: cur.status || 'paused' });
   },
   'mark-seen': el => {
     const t = titleFrom(el); if (!t) return;
-    setEntry(t, { status: 'seen' });
-    toast(`„${t.title}“ als gesehen markiert. Bewerte ihn, um die Vorschläge zu verbessern!`, { type: 'ok' });
+    logSignal('seen', t);
+    setEntry(t, { status: 'seen', positionSec: 0 });
+    toast(`„${t.title}“ als gesehen markiert.`, { type: 'ok' });
   },
   remove: el => {
     const t = titleFrom(el); if (!t) return;
@@ -2565,7 +3174,7 @@ const ACTIONS = {
     if (Sources.mode() !== 'off' && (!st || (!st.items.length && !st.loading))) Online.load(UI.discoverTab).then(() => App.softRender());
     App.render();
   },
-  refresh: async () => { await Online.loadAll(true); toast('Online-Titel aktualisiert.', { type: 'ok' }); },
+  refresh: async () => { await Online.loadAll(true); toast('Datenbanken aktualisiert.', { type: 'ok' }); },
   'list-filter': el => { UI.listFilter = el.dataset.value; App.render(); },
   'cat-type': el => { UI.catalogType = el.dataset.value; $$('.seg button[data-action="cat-type"]').forEach(b => b.classList.toggle('on', b === el)); updateCatalogResults(); },
 
@@ -2580,47 +3189,50 @@ const ACTIONS = {
     toast('Titel gelöscht.');
   },
 
+  'interest-tab': el => {
+    UI.interestTab = el.dataset.value;
+    $$('.seg button[data-action="interest-tab"]').forEach(b => b.classList.toggle('on', b === el));
+    updateInterestsCatalog();
+  },
+  'toggle-interest': el => {
+    const v = el.dataset.value;
+    if (!v) return;
+    const exists = Store.state.interests.some(i => norm(i) === norm(v));
+    if (exists) {
+      Store.update(s => { s.interests = s.interests.filter(i => norm(i) !== norm(v)); });
+    } else {
+      Store.update(s => { s.interests.push(v); });
+    }
+  },
   'add-interest': el => addInterest(el.dataset.value),
   'remove-interest': el => {
     const v = el.dataset.value;
     Store.update(s => { s.interests = s.interests.filter(i => i !== v); });
   },
+  'toggle-service': el => {
+    const id = el.dataset.value;
+    if (!SERVICE_BY_ID[id]) return;
+    Store.update(s => {
+      const set = new Set(s.services || []);
+      if (set.has(id)) set.delete(id); else set.add(id);
+      s.services = [...set];
+    });
+  },
 
-  'toggle-token': () => {
-    UI.showToken = !UI.showToken;
-    const input = $('#tmdb-token');
-    if (input) input.type = UI.showToken ? 'text' : 'password';
-  },
-  'test-token': async () => {
-    const box = $('#token-status');
-    if (box) box.innerHTML = '<span class="faint">Teste Verbindung …</span>';
-    try {
-      await fetchTMDB('/configuration', {}, { cache: false });
-      if (box) box.innerHTML = '<span class="pos">●</span> Verbindung erfolgreich – der Schlüssel funktioniert.';
-    } catch (err) {
-      if (box) box.innerHTML = `<span class="neg">●</span> ${esc(apiErrorText(err))}`;
-    }
-  },
-  'remove-token': () => {
-    Settings.clearToken();
-    Online.reset();
-    toast(`TMDB-Schlüssel entfernt. ${Settings.freeEnabled() ? 'Online-Daten kommen jetzt von iTunes & TVmaze.' : 'Die App nutzt jetzt den lokalen Katalog.'}`);
-    App.render();
-    Online.loadAll().then(enrichCatalog);
-  },
   export: () => exportData(),
   import: () => $('#import-file').click(),
   'clear-cache': () => { Cache.clear(); toast('Zwischenspeicher geleert.', { type: 'ok' }); App.render(); },
   'reset-all': async () => {
     const ok = await confirmDialog({
       title: 'Alle Daten löschen?',
-      text: 'Profil, Liste, Bewertungen, Interessen, eigene Titel, TMDB-Schlüssel und Cache werden unwiderruflich aus diesem Browser entfernt. Erstelle vorher ggf. ein Backup.',
+      text: 'Profil, Liste, Fortsetzen-Stände, Bewertungen, Interessen, eigene Titel und Cache werden unwiderruflich aus diesem Browser entfernt. Erstelle vorher ggf. ein Backup.',
       confirm: 'Endgültig löschen', danger: true, requireText: 'LÖSCHEN',
     });
     if (!ok) return;
     Cache.clear();
-    Settings.clearToken();
     try { localStorage.removeItem(FREE_KEY); } catch { /* ignorieren */ }
+    UI.sessionMomentum = [];
+    UI.fypSkipped.clear();
     Online.reset();
     closeModal();
     await Store.reset();
@@ -2638,6 +3250,13 @@ const saveNote = debounce((id, value) => {
   if (st) st.textContent = value.trim() ? 'Gespeichert' : 'Notiz gelöscht';
   if (UI.view === 'liste') updateListResults();
 }, 350);
+
+const saveStreamUrl = debounce((id, value) => {
+  const t = getTitle(id);
+  if (!t) return;
+  const clean = safeStreamUrl(value);
+  setEntry(t, { streamUrl: clean }, { silent: true });
+}, 400);
 
 const CHANGES = {
   status: el => { const t = titleFrom(el); if (t) setEntry(t, { status: el.value || null }); },
@@ -2657,14 +3276,14 @@ const CHANGES = {
   'rec-genre': el => { UI.recGenre = el.value; App.render(); },
   'list-sort': el => { UI.listSort = el.value; App.render(); },
   'cat-genre': el => { UI.catalogGenre = el.value; updateCatalogResults(); },
-  'free-sources': el => {
-    Settings.setFree(el.checked);
+  'online-sources': el => {
+    Settings.setOnline(el.checked);
     Online.reset();
     App.render();
-    if (Sources.mode() === 'free') {
-      toast('Kostenlose Quellen aktiv – lade iTunes & TVmaze …');
+    if (Sources.mode() === 'online') {
+      toast('Online-Datenbanken aktiv – lade iTunes, TVmaze & AniList …');
       Online.loadAll().then(enrichCatalog);
-    } else if (!el.checked) toast('Kostenlose Quellen ausgeschaltet.');
+    } else toast('Online-Datenbanken ausgeschaltet.');
   },
 };
 
@@ -2678,20 +3297,6 @@ const SUBMITS = {
     const name = form.elements.name.value.trim().slice(0, 40);
     Store.update(s => { s.profile.name = name; });
     toast(name ? `Hallo, ${name}!` : 'Name entfernt.', { type: 'ok' });
-  },
-  'save-token': async form => {
-    const token = form.elements.token.value.trim();
-    if (!token) { toast('Bitte einen Schlüssel eingeben.', { type: 'err' }); return; }
-    if (token.length < 20 || /\s/.test(token)) { toast('Das sieht nicht nach einem gültigen TMDB-Schlüssel aus.', { type: 'err' }); return; }
-    Settings.setToken(token);
-    Online.reset();
-    App.render();
-    toast('Schlüssel gespeichert – lade aktuelle Titel …');
-    await Online.loadAll(true);
-    const err = Online.anyError();
-    if (err) toast(apiErrorText(err), { type: 'err', ms: 6000 });
-    else { toast('TMDB verbunden!', { type: 'ok' }); enrichCatalog(); }
-    if (UI.view === 'konto') App.render();
   },
   'save-title': form => {
     const fd = new FormData(form);
@@ -2786,7 +3391,6 @@ const App = {
     $('#avatar').textContent = (Store.state.profile.name || '?').trim().charAt(0).toUpperCase() || '?';
     if (UI.modal) renderModal();
   },
-  /** Für Hintergrund-Updates: nur Ansichten ohne Texteingaben neu zeichnen. */
   softRender() {
     if (UI.view === 'start' || UI.view === 'entdecken') {
       const y = window.scrollY;
@@ -2820,9 +3424,35 @@ function bindEvents() {
     const el = ev.target.closest('[data-action]');
     if (!el) return;
     const fn = ACTIONS[el.dataset.action];
-    if (fn) { ev.preventDefault(); fn(el, ev); }
+    if (fn) {
+      if (['detail-time', 'detail-stream-url'].includes(document.activeElement?.id)) document.activeElement.blur();
+      ev.preventDefault();
+      fn(el, ev);
+    }
   });
   document.addEventListener('change', ev => {
+    if (ev.target.id === 'detail-time') {
+      const t = titleFrom(ev.target);
+      if (!t) return;
+      const sec = parseTime(ev.target.value);
+      const cur = getEntry(resolveLocal(t).id);
+      ev.target.value = fmtTime(sec);
+      setEntry(t, { positionSec: sec, status: cur?.status || (sec ? 'paused' : null) }, { silent: true });
+      $('#view').innerHTML = VIEWS[UI.view].render();
+      toast(sec ? `Stand gespeichert: ${fmtTime(sec)}` : 'Zeitstempel zurückgesetzt.', { type: 'ok' });
+      return;
+    }
+    if (ev.target.id === 'detail-stream-url') {
+      const t = titleFrom(ev.target);
+      if (!t) return;
+      const raw = ev.target.value.trim();
+      const clean = safeStreamUrl(raw);
+      if (raw && !clean) { toast('Bitte einen gültigen https://-Link einfügen.', { type: 'err' }); return; }
+      setEntry(t, { streamUrl: clean }, { silent: true });
+      $('#view').innerHTML = VIEWS[UI.view].render();
+      if (clean) toast('Direkt-Link gespeichert!', { type: 'ok' });
+      return;
+    }
     const el = ev.target.closest('[data-change]');
     if (el) { CHANGES[el.dataset.change]?.(el); return; }
     if (ev.target.name === 'type' && ev.target.form?.dataset.submit === 'save-title') ev.target.form.dataset.type = ev.target.value;
@@ -2841,6 +3471,11 @@ function bindEvents() {
     } else if (ev.target.id === 'list-q') {
       UI.listQuery = ev.target.value;
       updateListResults();
+    } else if (ev.target.id === 'interest-q') {
+      UI.interestQuery = ev.target.value;
+      updateInterestsCatalog();
+    } else if (ev.target.id === 'detail-stream-url') {
+      saveStreamUrl(ev.target.dataset.id, ev.target.value);
     } else if (ev.target.id === 'detail-note') {
       const box = ev.target.closest('.note-box');
       const countEl = box?.querySelector('.note-meta span:last-child');
@@ -2850,6 +3485,26 @@ function bindEvents() {
       saveNote(ev.target.dataset.id, ev.target.value);
     }
   });
+  // Touch-Swipe im TikTok-Style „Für dich“-Feed (links = weiter, rechts = Mega!)
+  let touchX = 0, touchY = 0;
+  document.addEventListener('touchstart', ev => {
+    if (!ev.target.closest('#fyp-card') || ev.touches.length !== 1) return;
+    touchX = ev.touches[0].clientX;
+    touchY = ev.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', ev => {
+    const card = ev.target.closest('#fyp-card');
+    if (!card || !touchX) return;
+    const dx = (ev.changedTouches[0]?.clientX || 0) - touchX;
+    const dy = (ev.changedTouches[0]?.clientY || 0) - touchY;
+    touchX = 0; touchY = 0;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    const id = card.dataset.id;
+    const fakeEl = { dataset: { id } };
+    if (dx < 0) ACTIONS['fyp-skip'](fakeEl);
+    else ACTIONS['fyp-love'](fakeEl);
+  }, { passive: true });
+
   document.addEventListener('keydown', ev => {
     if (ev.key === 'Escape') {
       if ($('#dialog-root').innerHTML) closeDialog(false);
@@ -2861,6 +3516,7 @@ function bindEvents() {
       ev.preventDefault();
       if (UI.view === 'liste') $('#list-q')?.focus();
       else if (UI.view === 'katalog') $('#cat-q')?.focus();
+      else if (UI.view === 'interessen') $('#interest-q')?.focus();
       else { location.hash = '#katalog'; setTimeout(() => $('#cat-q')?.focus(), 0); }
     }
     if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('.card[data-action="open"]')) {
@@ -2874,7 +3530,6 @@ function bindEvents() {
     if (file) importData(file);
   });
   window.addEventListener('hashchange', () => App.route());
-  // Änderungen aus einem anderen Tab übernehmen
   window.addEventListener('storage', async ev => {
     if (ev.key !== STORAGE_KEY) return;
     try { Store.state = migrate(ev.newValue ? JSON.parse(ev.newValue) : null); App.render(); } catch { /* ignorieren */ }
