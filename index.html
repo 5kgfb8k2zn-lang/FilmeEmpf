@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0c11">
 <meta name="description" content="CineMatch – persönliche Film- und Serienempfehlungen">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CineMatch">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff5f6d'/%3E%3Cstop offset='1' stop-color='%23ffc371'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M12 8.5v15l12-7.5z' fill='%232a1208'/%3E%3C/svg%3E">
 <title>CineMatch</title>
 <style>
 /* =========================================================================
@@ -65,7 +72,7 @@ svg.i { width: 18px; height: 18px; flex: none; }
 .topbar {
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; gap: 22px;
-  padding: 12px 24px;
+  padding: calc(12px + env(safe-area-inset-top)) 24px 12px;
   background: rgba(10, 12, 17, .8);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
@@ -85,7 +92,7 @@ svg.i { width: 18px; height: 18px; flex: none; }
 
 @media (max-width: 860px) {
   .nav { display: none; }
-  .topbar { padding: 10px 16px; justify-content: space-between; }
+  .topbar { padding: calc(10px + env(safe-area-inset-top)) 16px 10px; justify-content: space-between; }
   .view { padding: 18px 16px calc(96px + env(safe-area-inset-bottom)); }
   .bottomnav {
     display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
@@ -171,26 +178,41 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-size: .84rem
 .empty .btn { margin-top: 14px; }
 
 /* ---------- Hero ---------- */
-.hero { display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 22px; border-radius: 18px; background: linear-gradient(135deg, rgba(255, 95, 109, .14), rgba(255, 195, 113, .05) 50%, rgba(106, 168, 255, .06)); border: 1px solid var(--line); }
+.hero { display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 24px; border-radius: 18px; background: linear-gradient(135deg, rgba(255, 95, 109, .14), rgba(255, 195, 113, .06) 52%, rgba(106, 168, 255, .07)); border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
 .hero p { color: var(--muted); margin-top: 4px; }
+.hero-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 .stats { display: flex; gap: 10px; flex-wrap: wrap; }
-.stat { min-width: 84px; padding: 10px 14px; border-radius: 12px; background: rgba(10, 12, 17, .55); border: 1px solid var(--line); }
-.stat b { display: block; font-size: 1.3rem; line-height: 1.1; }
+.stat { min-width: 84px; padding: 10px 14px; border-radius: 12px; background: rgba(10, 12, 17, .55); border: 1px solid var(--line); text-align: left; cursor: pointer; transition: border-color .15s, background .15s, transform .12s; }
+.stat:hover { border-color: var(--line2); background: rgba(20, 24, 34, .82); transform: translateY(-1px); }
+.stat b { display: block; font-size: 1.3rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .stat span { font-size: .74rem; color: var(--muted); font-weight: 600; }
 @media (max-width: 560px) { .stats { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; gap: 8px; } .stat { min-width: 0; padding: 8px 10px; } .hero { padding: 18px; } }
+
+/* ---------- Schnell-Onboarding ---------- */
+.onboard { margin-top: 18px; padding: 18px 20px; border-radius: 16px; background: linear-gradient(135deg, rgba(255, 181, 71, .08), rgba(21, 25, 34, .95) 55%); border: 1px solid var(--line); display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.onboard-left { display: flex; gap: 14px; align-items: center; flex: 1; min-width: 240px; }
+.onboard-poster { position: relative; width: 58px; flex: none; aspect-ratio: 2 / 3; border-radius: 9px; overflow: hidden; background: var(--surface2); box-shadow: 0 8px 20px rgba(0, 0, 0, .4); cursor: pointer; }
+.onboard-poster .ph { font-size: .58rem; padding: 5px; }
+.onboard-meta { min-width: 0; }
+.onboard-kicker { font-size: .74rem; font-weight: 750; text-transform: uppercase; letter-spacing: .06em; color: var(--accent2); margin-bottom: 2px; }
+.onboard-title { font-weight: 800; font-size: 1.02rem; line-height: 1.2; cursor: pointer; }
+.onboard-title:hover { color: var(--accent2); }
+.onboard-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
 /* ---------- Karten ---------- */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 16px; }
 @media (max-width: 560px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
-.card { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; cursor: pointer; transition: transform .16s ease, border-color .16s, box-shadow .16s; outline: none; }
+.card { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; cursor: pointer; transition: transform .18s ease, border-color .18s, box-shadow .18s; outline: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .03); }
 .card:hover, .card:focus-visible { transform: translateY(-3px); border-color: var(--line2); box-shadow: var(--shadow); }
 .card:focus-visible { border-color: var(--accent); }
 .poster { position: relative; aspect-ratio: 2 / 3; background: var(--surface2); overflow: hidden; }
+.poster::after { content: ""; position: absolute; inset: 50% 0 0 0; z-index: 1; background: linear-gradient(to top, rgba(6, 8, 13, .72), transparent); pointer-events: none; }
 .poster img, .ph { position: absolute; inset: 0; width: 100%; height: 100%; }
-.poster img { object-fit: cover; display: block; }
+.poster img { object-fit: cover; display: block; transition: transform .35s ease; }
+.card:hover .poster img { transform: scale(1.04); }
 .ph { display: flex; align-items: flex-end; padding: 12px; font-weight: 800; font-size: 1rem; line-height: 1.15; color: rgba(255, 255, 255, .93); text-shadow: 0 2px 10px rgba(0, 0, 0, .45); overflow: hidden; }
-.ph span { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-.badge { position: absolute; z-index: 2; font-size: .68rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: rgba(5, 6, 10, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); letter-spacing: .01em; }
+.ph span { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; position: relative; z-index: 2; }
+.badge { position: absolute; z-index: 2; font-size: .68rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: rgba(5, 6, 10, .76); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); letter-spacing: .01em; }
 .badge.type { top: 8px; left: 8px; }
 .badge.score { top: 8px; right: 8px; color: var(--warn); }
 .badge.status { bottom: 8px; left: 8px; }
@@ -201,13 +223,15 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-size: .84rem
 .card .ov { color: var(--faint); font-size: .76rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; }
 .reasons { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
 .reason { font-size: .69rem; padding: 2px 8px; border-radius: 999px; background: rgba(255, 140, 90, .11); color: #ffb994; border: 1px solid rgba(255, 140, 90, .24); font-weight: 650; }
-.quick { position: absolute; z-index: 3; right: 8px; bottom: 8px; display: flex; gap: 6px; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }
+.quick { position: absolute; z-index: 3; right: 8px; bottom: 8px; display: flex; gap: 5px; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }
 .card:hover .quick, .card:focus-within .quick { opacity: 1; transform: none; }
 @media (hover: none) { .quick { opacity: 1; transform: none; } }
-.quick button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .14); background: rgba(8, 9, 13, .78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); cursor: pointer; display: grid; place-items: center; font-size: .95rem; color: var(--text); }
-.quick button:hover { background: rgba(255, 107, 91, .85); color: #1d0b06; }
-.quick svg { width: 16px; height: 16px; }
+.quick button { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .16); background: rgba(8, 9, 13, .82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); cursor: pointer; display: grid; place-items: center; font-size: .9rem; color: var(--text); transition: background .14s, color .14s, transform .1s; }
+.quick button:hover { background: rgba(255, 107, 91, .9); color: #1d0b06; transform: scale(1.06); }
+.quick button.ok-btn:hover { background: rgba(61, 220, 151, .9); color: #062115; }
+.quick svg { width: 15px; height: 15px; }
 .card.skeleton { cursor: default; pointer-events: none; }
+.card.skeleton .poster::after { display: none; }
 .card.skeleton .poster, .sk-line { background: linear-gradient(90deg, var(--surface2) 0%, #252b3b 50%, var(--surface2) 100%); background-size: 200% 100%; animation: shimmer 1.3s infinite; }
 .sk-line { height: 10px; border-radius: 6px; margin: 4px 0; }
 @keyframes shimmer { to { background-position: -200% 0; } }
@@ -260,6 +284,7 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-size: .84rem
 .ltitle { font-weight: 750; cursor: pointer; }
 .ltitle:hover { color: var(--accent2); }
 .lcontrols { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 2px; }
+.lrow-note { font-size: .8rem; color: var(--muted); background: var(--bg2); border-left: 2px solid var(--accent2); padding: 4px 10px; border-radius: 0 7px 7px 0; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .se { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--muted); font-weight: 700; }
 .se input { width: 58px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg2); text-align: center; }
 .se input:focus { outline: none; border-color: var(--accent); }
@@ -277,7 +302,7 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-size: .84rem
 .thumbs button.on-down { background: rgba(255, 93, 115, .16); border-color: var(--bad); filter: none; opacity: 1; }
 
 /* ---------- Modal / Dialog ---------- */
-.backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(3, 4, 8, .74); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; padding: 20px; animation: fade .16s ease; }
+.backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(3, 4, 8, .76); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 20px; animation: fade .16s ease; }
 #dialog-root .backdrop { z-index: 60; }
 @keyframes fade { from { opacity: 0; } }
 @keyframes rise { from { transform: translateY(14px); opacity: .4; } }
@@ -287,21 +312,45 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-size: .84rem
 .modal .pad { padding: 22px; }
 .modal .pad h3 { font-size: 1.15rem; margin-bottom: 8px; }
 .modal .pad > p { color: var(--muted); }
-.modal-close { position: absolute; top: 12px; right: 12px; z-index: 5; background: rgba(10, 12, 17, .7) !important; border-radius: 50%; }
+.modal-close { position: absolute; top: 12px; right: 12px; z-index: 5; background: rgba(10, 12, 17, .75) !important; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-radius: 50%; }
 @media (max-width: 640px) {
   .backdrop { padding: 0; align-items: flex-end; }
   .modal { border-radius: 20px 20px 0 0; max-height: 93vh; }
 }
-.detail { display: grid; grid-template-columns: 250px 1fr; gap: 26px; padding: 26px; }
-.detail-poster { position: relative; aspect-ratio: 2 / 3; border-radius: 14px; overflow: hidden; background: var(--surface2); box-shadow: var(--shadow); align-self: start; }
+.detail-banner { position: relative; height: 140px; overflow: hidden; border-radius: 20px 20px 0 0; background: var(--surface2); }
+.detail-banner img { position: absolute; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); object-fit: cover; filter: blur(22px) saturate(1.25) brightness(.55); transform: scale(1.06); }
+.detail-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(16, 19, 26, .25) 0%, var(--bg2) 100%); }
+.detail { position: relative; z-index: 2; display: grid; grid-template-columns: 240px 1fr; gap: 26px; padding: 0 26px 26px; margin-top: -86px; }
+.detail-poster { position: relative; aspect-ratio: 2 / 3; border-radius: 14px; overflow: hidden; background: var(--surface2); box-shadow: 0 18px 42px rgba(0, 0, 0, .65); border: 1px solid rgba(255, 255, 255, .08); align-self: start; }
 .detail-poster .ph { font-size: 1.3rem; }
-.detail-info { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.detail-info h2 { font-size: 1.6rem; line-height: 1.15; padding-right: 36px; }
+.detail-info { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding-top: 12px; }
+.detail-info h2 { font-size: 1.65rem; line-height: 1.15; padding-right: 36px; }
 .kicker { color: var(--accent2); font-weight: 750; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
 .overview { color: #cdd3df; }
 .block { border-top: 1px solid var(--line); padding-top: 12px; }
 .block h4 { font-size: .76rem; text-transform: uppercase; letter-spacing: .07em; color: var(--faint); margin-bottom: 8px; }
 .block.two { display: flex; gap: 26px; flex-wrap: wrap; }
+.match-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.match-badge { font-size: .76rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: rgba(61, 220, 151, .14); color: var(--good); border: 1px solid rgba(61, 220, 151, .32); }
+.match-badge.mid { background: rgba(255, 204, 102, .12); color: var(--warn); border-color: rgba(255, 204, 102, .3); }
+.match-badge.low { background: rgba(154, 163, 181, .12); color: var(--muted); border-color: var(--line2); }
+.note-box { display: flex; flex-direction: column; gap: 8px; }
+.note-box textarea { min-height: 60px; font-size: .88rem; }
+.note-meta { display: flex; align-items: center; justify-content: space-between; font-size: .76rem; color: var(--faint); }
+.similar-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 560px) { .similar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sim-card { display: flex; flex-direction: column; gap: 5px; background: var(--surface); border: 1px solid var(--line); border-radius: 11px; overflow: hidden; cursor: pointer; transition: transform .15s, border-color .15s; text-align: left; padding: 0; }
+.sim-card:hover { transform: translateY(-2px); border-color: var(--line2); }
+.sim-poster { position: relative; aspect-ratio: 2 / 3; background: var(--surface2); overflow: hidden; }
+.sim-poster .ph { font-size: .72rem; padding: 7px; }
+.sim-body { padding: 6px 8px 8px; }
+.sim-body b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .78rem; line-height: 1.2; }
+.sim-body span { display: block; font-size: .7rem; color: var(--muted); margin-top: 2px; }
+.picker-card { display: flex; gap: 18px; align-items: flex-start; margin: 16px 0; padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+.picker-poster { position: relative; width: 110px; flex: none; aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden; background: var(--surface2); cursor: pointer; }
+.picker-poster .ph { font-size: .85rem; padding: 8px; }
+.picker-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 480px) { .picker-card { flex-direction: column; } .picker-poster { width: 120px; } }
 .stepper { display: inline-flex; align-items: center; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
 .stepper button { width: 30px; height: 30px; border-radius: 8px; border: none; background: var(--surface2); cursor: pointer; font-weight: 800; }
 .stepper button:hover { background: var(--line2); }
@@ -323,8 +372,10 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-size: .84rem
 .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-top: 4px; }
 .detail .actions { justify-content: flex-start; border-top: 1px solid var(--line); padding-top: 14px; }
 @media (max-width: 640px) {
-  .detail { grid-template-columns: 1fr; padding: 20px 16px 26px; gap: 16px; }
-  .detail-poster { width: 46%; max-width: 190px; }
+  .detail-banner { height: 105px; }
+  .detail { grid-template-columns: 1fr; padding: 0 16px 26px; gap: 14px; margin-top: -64px; }
+  .detail-poster { width: 44%; max-width: 175px; }
+  .detail-info { padding-top: 0; }
   .detail-info h2 { font-size: 1.35rem; }
 }
 
@@ -517,6 +568,12 @@ const localDay = (offsetDays = 0) => {
   d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
   return d.toISOString().slice(0, 10);
 };
+const formatLocalDate = iso => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+  return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('de-DE') : '';
+};
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const trailerSearchURL = t => `https://www.youtube.com/results?search_query=${encodeURIComponent(`${t.title}${t.year ? ' ' + t.year : ''} Trailer deutsch`)}`;
 function interleave(a, b, ratio = 2) {
   const out = [];
   let i = 0, j = 0;
@@ -549,6 +606,9 @@ const ICONS = {
   search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   x: '<path d="M18 6L6 18M6 6l12 12"/>',
+  check: '<path d="M20 6L9 17l-5-5"/>',
+  shuffle: '<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
+  play: '<path d="M7 4.5v15l12-7.5z"/>',
   bookmark: '<path d="M6 3h12v18l-6-4-6 4z"/>',
   ban: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
   download: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
@@ -583,7 +643,7 @@ function defaultState() {
   return {
     schemaVersion: SCHEMA_VERSION,
     profile: { id: uid(), name: '', createdAt: Date.now() },
-    entries: {},      // titleId → { status, season, episode, rating, vote, dismissed, addedAt, updatedAt }
+    entries: {},      // titleId → { status, season, episode, rating, vote, dismissed, note, addedAt, updatedAt }
     titles: {},       // eigene Titel + übernommene Online-Titel (Snapshot inkl. tmdbId)
     interests: [],
     meta: { updatedAt: Date.now() },
@@ -629,11 +689,12 @@ function migrate(raw) {
     e.rating = clamp(parseInt(e.rating, 10) || 0, 0, 5) || null;
     e.vote = e.vote === 'up' || e.vote === 'down' ? e.vote : null;
     e.dismissed = !!e.dismissed;
+    e.note = typeof e.note === 'string' ? e.note.trim().slice(0, 400) : '';
     e.season = Math.max(1, parseInt(e.season, 10) || 1);
     e.episode = Math.max(1, parseInt(e.episode, 10) || 1);
     e.addedAt = Number(e.addedAt) || Date.now();
     e.updatedAt = Number(e.updatedAt) || e.addedAt;
-    if (!e.status && !e.rating && !e.vote && !e.dismissed) delete s.entries[id];
+    if (!e.status && !e.rating && !e.vote && !e.dismissed && !e.note) delete s.entries[id];
   }
   return s;
 }
@@ -654,12 +715,12 @@ const Store = {
       this.loadError = true;
     }
   },
-  /** Ändert den Zustand über eine Mutator-Funktion, speichert und benachrichtigt die Oberfläche. */
-  update(mutator) {
+  /** Ändert den Zustand über eine Mutator-Funktion, speichert und benachrichtigt optional die Oberfläche. */
+  update(mutator, { silent = false } = {}) {
     mutator(this.state);
     this.state.meta.updatedAt = Date.now();
     this.persist();
-    this.emit();
+    if (!silent) this.emit();
   },
   persist() {
     this.adapter.save(this.state).catch(err => {
@@ -863,14 +924,22 @@ const TMDB = {
     return { ...r, items: (r.data.results || []).map(x => TMDB.normalize(x, def.type)).filter(Boolean) };
   },
   details(type, id) {
-    return fetchTMDB(`/${type}/${id}`, { language: 'de-DE' }, {
+    return fetchTMDB(`/${type}/${id}`, { language: 'de-DE', append_to_response: 'videos', include_video_language: 'de,en' }, {
       ttl: 7 * DAY,
-      transform: d => ({
-        id: d.id, title: d.title, name: d.name, release_date: d.release_date, first_air_date: d.first_air_date,
-        poster_path: d.poster_path, vote_average: d.vote_average, vote_count: d.vote_count, overview: d.overview,
-        genres: d.genres, number_of_seasons: d.number_of_seasons, runtime: d.runtime, tagline: d.tagline,
-        seasons: (d.seasons || []).map(s => ({ season_number: s.season_number, episode_count: s.episode_count })),
-      }),
+      transform: d => {
+        const vids = (d.videos?.results || []).filter(v => v.site === 'YouTube' && /^[A-Za-z0-9_-]{6,20}$/.test(v.key || ''));
+        const trailer = vids.find(v => v.type === 'Trailer' && v.iso_639_1 === 'de')
+          || vids.find(v => v.type === 'Trailer')
+          || vids.find(v => v.type === 'Teaser')
+          || null;
+        return {
+          id: d.id, title: d.title, name: d.name, release_date: d.release_date, first_air_date: d.first_air_date,
+          poster_path: d.poster_path, vote_average: d.vote_average, vote_count: d.vote_count, overview: d.overview,
+          genres: d.genres, number_of_seasons: d.number_of_seasons, runtime: d.runtime, tagline: d.tagline,
+          trailerKey: trailer?.key || null,
+          seasons: (d.seasons || []).map(s => ({ season_number: s.season_number, episode_count: s.episode_count })),
+        };
+      },
     });
   },
   providers(type, id) {
@@ -1169,6 +1238,8 @@ function applyDetails(t, d) {
   }
   if (!(t.genres || []).length && d.genres?.length) patch.genres = genreNames(d.genres.map(g => g.id));
   if (!t.overview && d.overview) patch.overview = d.overview;
+  if (d.runtime && !t.runtime) patch.runtime = d.runtime;
+  if (d.trailerKey) patch.trailerKey = d.trailerKey;
   patchTitle(t, patch);
   return true;
 }
@@ -1228,21 +1299,38 @@ async function enrichCatalog() {
   const mode = Sources.mode();
   if (mode === 'off') return;
   const todo = SAMPLE_CATALOG.filter(t => !t._tried && (mode === 'free' || (t.tmdbId && !t._verified)));
-  let changed = false, stop = false, i = 0;
-  const one = async t => {
-    if (mode === 'tmdb') return applyDetails(t, (await TMDB.details(t.type, t.tmdbId)).data);
-    return !!(await freeLookup(t));
+  if (!todo.length) return;
+  let changed = false;
+  const runBatch = async (items, concurrency, delayMs = 0) => {
+    let i = 0, stop = false;
+    const worker = async () => {
+      while (!stop && i < items.length) {
+        const t = items[i++];
+        t._tried = true;
+        try {
+          const ok = mode === 'tmdb'
+            ? applyDetails(t, (await TMDB.details(t.type, t.tmdbId)).data)
+            : !!(await freeLookup(t));
+          if (ok) changed = true;
+        } catch (err) {
+          if (['AUTH', 'NO_KEY', 'RATE'].includes(err.code)) stop = true;
+        }
+        if (delayMs && !stop && i < items.length) await sleep(delayMs);
+      }
+    };
+    await Promise.all(Array.from({ length: concurrency }, worker));
   };
-  const worker = async () => {
-    while (!stop && i < todo.length) {
-      const t = todo[i++];
-      t._tried = true;
-      try { if (await one(t)) changed = true; }
-      catch (err) { if (['AUTH', 'NO_KEY', 'RATE'].includes(err.code)) stop = true; }
-    }
-  };
-  // iTunes erlaubt nur ca. 20 Anfragen pro Minute → im kostenlosen Modus langsamer
-  await Promise.all(Array.from({ length: mode === 'tmdb' ? 4 : 2 }, worker));
+  if (mode === 'tmdb') {
+    await runBatch(todo, 4);
+  } else {
+    // TVmaze verträgt parallele Abfragen; iTunes hat ein enges Limit (~20/Min.) → einzeln mit Pause
+    const shows = todo.filter(t => t.type === 'tv');
+    const movies = todo.filter(t => t.type === 'movie');
+    await Promise.all([
+      runBatch(shows, 2, 120),
+      runBatch(movies, 1, 350),
+    ]);
+  }
   if (changed) App.softRender();
 }
 
@@ -1268,25 +1356,26 @@ function resolveLocal(t) {
 function snapshot(t) {
   const keys = ['id', 'source', 'type', 'title', 'originalTitle', 'year', 'releaseDate', 'genres', 'overview', 'poster',
     'tmdbRating', 'tmdbVotes', 'ratingSource', 'popularity', 'tmdbId', 'itunesId', 'tvmazeId', 'link', 'network',
-    'price', 'rentalPrice', 'currency', 'seasons', 'episodes', 'franchise'];
+    'price', 'rentalPrice', 'currency', 'seasons', 'episodes', 'franchise', 'runtime', 'trailerKey'];
   return Object.fromEntries(keys.filter(k => t[k] !== undefined).map(k => [k, t[k]]));
 }
 
 /** Setzt/ändert einen Listeneintrag. Online-Titel werden dabei inkl. ihrer ID (TMDB/iTunes/TVmaze) gespeichert. */
-function setEntry(title, patch) {
+function setEntry(title, patch, opts = {}) {
   const t = resolveLocal(title);
   Store.update(s => {
     if (!SAMPLE_BY_ID[t.id] && !s.titles[t.id]) s.titles[t.id] = snapshot(t);
-    const prev = s.entries[t.id] || { status: null, season: 1, episode: 1, rating: null, vote: null, dismissed: false, addedAt: Date.now() };
+    const prev = s.entries[t.id] || { status: null, season: 1, episode: 1, rating: null, vote: null, dismissed: false, note: '', addedAt: Date.now() };
     const e = { ...prev, ...patch, updatedAt: Date.now() };
+    if (typeof e.note === 'string') e.note = e.note.trim().slice(0, 400);
     if (patch.status) e.dismissed = false;
-    if (!e.status && !e.rating && !e.vote && !e.dismissed) {
+    if (!e.status && !e.rating && !e.vote && !e.dismissed && !e.note) {
       delete s.entries[t.id];
       if (isOnlineSource(s.titles[t.id]?.source)) delete s.titles[t.id];
     } else {
       s.entries[t.id] = e;
     }
-  });
+  }, opts);
   return t;
 }
 
@@ -1449,13 +1538,36 @@ function candidatePool() {
 }
 
 /** Empfehlungen: alles, was noch nicht in der Liste ist (gesehen, pausiert, Merkliste, abgelehnt), nach Punkten sortiert. */
-function recommend(limit = 24) {
+function recommend(limit = 24, { type = 'all', genre = '' } = {}) {
   const profile = buildProfile();
-  const recs = candidatePool()
+  const all = candidatePool()
     .filter(t => !getEntry(t.id))
+    .filter(t => (type === 'all' || t.type === type) && (!genre || (t.genres || []).includes(genre)))
     .map(t => scoreTitle(t, profile))
     .sort((a, b) => b.score - a.score || (b.title.popularity || 0) - (a.title.popularity || 0));
-  return { profile, recs: recs.slice(0, limit) };
+  return { profile, recs: all.slice(0, limit), total: all.length };
+}
+
+/** Findet bis zu `limit` ähnliche Titel aus dem Pool (Reihe, gemeinsame Genres, gleicher Typ). */
+function similarTitles(t, limit = 4) {
+  const gSet = new Set(t.genres || []);
+  const tKeys = new Set(keysOf(t));
+  return candidatePool()
+    .filter(c => c.id !== t.id && !keysOf(c).some(k => tKeys.has(k)))
+    .map(c => {
+      let s = 0;
+      if (t.franchise && c.franchise && norm(t.franchise) === norm(c.franchise)) s += 6;
+      const cg = c.genres || [];
+      const overlap = cg.filter(g => gSet.has(g)).length;
+      if (overlap) s += (overlap / Math.sqrt(Math.max(1, gSet.size * cg.length))) * 4;
+      if (c.type === t.type) s += 0.6;
+      if (c.tmdbRating) s += Math.max(0, (c.tmdbRating - 6.5) * 0.15);
+      return { t: c, s };
+    })
+    .filter(x => x.s >= 1.5)
+    .sort((a, b) => b.s - a.s || (b.t.popularity || 0) - (a.t.popularity || 0))
+    .slice(0, limit)
+    .map(x => x.t);
 }
 
 /* =========================================================================
@@ -1465,15 +1577,22 @@ function recommend(limit = 24) {
 const UI = {
   view: 'start',
   discoverTab: 'now_playing',
+  recType: 'all',
+  recGenre: '',
   listFilter: 'all',
   listSort: 'updated',
+  listQuery: '',
   catalogQuery: '',
   catalogType: 'all',
   catalogGenre: '',
   showProfile: false,
   showToken: false,
+  onboardHidden: false,
+  onboardSkipped: new Set(),
   modal: null,          // { id, providers: { state, data } }
+  lastFocus: null,
   dialogClose: null,
+  picker: null,         // { source: 'recs' | 'watchlist', id }
   search: { query: '', items: [], loading: false, error: null },
 };
 
@@ -1498,6 +1617,7 @@ function cardHTML(t, { rec = null, quick = false, overview = false, hideReason =
       ${t.tmdbRating ? `<span class="badge score">★ ${fmt1(t.tmdbRating)}</span>` : ''}
       ${e?.status ? `<span class="badge status s-${e.status}">${STATUS_ICON[e.status]} ${STATUS[e.status]}</span>` : ''}
       ${quick && !e ? `<div class="quick">
+        <button class="ok-btn" data-action="quick-seen" data-id="${esc(t.id)}" title="Als gesehen markieren" aria-label="Als gesehen markieren">${icon('check')}</button>
         <button data-action="quick-watchlist" data-id="${esc(t.id)}" title="Auf die Merkliste" aria-label="Auf die Merkliste">${icon('bookmark')}</button>
         <button data-action="quick-dismiss" data-id="${esc(t.id)}" title="Nicht interessiert" aria-label="Nicht interessiert">👎</button>
       </div>` : ''}
@@ -1583,31 +1703,60 @@ function noKeyNotice(extra = '') {
    8. DARSTELLUNG – Ansichten
    ========================================================================= */
 
+function onboardingHTML(rated) {
+  if (UI.onboardHidden || rated >= 5) return '';
+  const next = SAMPLE_CATALOG.find(t => !getEntry(t.id) && !UI.onboardSkipped.has(t.id));
+  if (!next) return '';
+  const id = esc(next.id);
+  return `<section class="onboard" aria-label="Geschmacks-Check">
+    <div class="onboard-left">
+      <div class="onboard-poster" data-action="open" data-id="${id}">${posterHTML(next, 'w185')}</div>
+      <div class="onboard-meta">
+        <div class="onboard-kicker">Schnell-Start · ${rated} / 5 bewertet</div>
+        <div class="onboard-title" data-action="open" data-id="${id}">${esc(next.title)}</div>
+        <div class="meta">${typeLabel(next)} · ${next.year || '—'}${next.genres?.length ? ' · ' + esc(next.genres.slice(0, 3).join(', ')) : ''}</div>
+      </div>
+    </div>
+    <div class="onboard-actions">
+      <button class="btn sm" data-action="onboard-vote" data-id="${id}" data-value="up">👍 Mag ich</button>
+      <button class="btn sm" data-action="onboard-vote" data-id="${id}" data-value="down">👎 Nichts für mich</button>
+      <button class="btn sm ghost" data-action="onboard-skip" data-id="${id}">Überspringen</button>
+      <button class="btn sm icon ghost" data-action="onboard-hide" title="Ausblenden" aria-label="Schnell-Start ausblenden">${icon('x')}</button>
+    </div>
+  </section>`;
+}
+
 function renderHome() {
   const s = Store.state;
   const name = s.profile.name;
   const paused = entriesWith(e => e.status === 'paused');
-  const { profile, recs } = recommend(24);
+  const { profile, recs, total } = recommend(24, { type: UI.recType, genre: UI.recGenre });
   const count = st => Object.values(s.entries).filter(e => e.status === st).length;
   const rated = Object.values(s.entries).filter(e => e.rating || e.vote).length;
   const mode = Sources.mode();
   const onlineErr = mode !== 'off' ? Online.anyError() : null;
   const loading = mode !== 'off' && Object.values(Online.lists).some(l => l.loading);
+  const filtered = UI.recType !== 'all' || !!UI.recGenre;
 
   return `
   <section class="hero">
     <div>
       <h1>${name ? `Hallo, ${esc(name)} 👋` : 'Willkommen bei CineMatch'}</h1>
       <p>${rated ? 'Deine Vorschläge werden mit jeder Bewertung genauer.' : 'Bewerte Filme und Serien – CineMatch lernt deinen Geschmack.'}</p>
+      <div class="hero-actions">
+        <button class="btn primary sm" data-action="open-picker">${icon('shuffle')} Was schauen wir heute?</button>
+        <a class="btn sm" href="#entdecken">${icon('compass')} Neuheiten entdecken</a>
+      </div>
     </div>
     <div class="stats">
-      <div class="stat"><b>${count('seen')}</b><span>Gesehen</span></div>
-      <div class="stat"><b>${count('paused')}</b><span>Pausiert</span></div>
-      <div class="stat"><b>${count('watchlist')}</b><span>Merkliste</span></div>
-      <div class="stat"><b>${rated}</b><span>Bewertet</span></div>
+      <button class="stat" data-action="goto-list" data-value="seen"><b>${count('seen')}</b><span>Gesehen</span></button>
+      <button class="stat" data-action="goto-list" data-value="paused"><b>${count('paused')}</b><span>Pausiert</span></button>
+      <button class="stat" data-action="goto-list" data-value="watchlist"><b>${count('watchlist')}</b><span>Merkliste</span></button>
+      <button class="stat" data-action="goto-list" data-value="rated"><b>${rated}</b><span>Bewertet</span></button>
     </div>
   </section>
 
+  ${onboardingHTML(rated)}
   ${mode === 'off' ? offNotice() : ''}
   ${onlineErr ? `<div class="notice warn"><span class="ico">📡</span><div class="grow">${esc(apiErrorText(onlineErr))} Die Empfehlungen stammen vorerst aus dem lokalen Katalog.</div></div>` : ''}
 
@@ -1619,14 +1768,24 @@ function renderHome() {
   <section class="section">
     <div class="section-head">
       <div><h2>Empfohlen für dich</h2>
-        <p>${profile.count ? `Basierend auf ${profile.count} Bewertung${profile.count === 1 ? '' : 'en'}/Einträgen${s.interests.length ? ` und ${s.interests.length} Interesse${s.interests.length === 1 ? '' : 'n'}` : ''}` : s.interests.length ? `Basierend auf deinen Interessen – bewerte Titel für mehr Genauigkeit` : 'Noch allgemein – bewerte ein paar Titel oder trage Interessen ein'}${loading ? ' · lade Online-Titel …' : ''}</p>
+        <p>${profile.count ? `Basierend auf ${profile.count} Bewertung${profile.count === 1 ? '' : 'en'}/Einträgen${s.interests.length ? ` und ${s.interests.length} Interesse${s.interests.length === 1 ? '' : 'n'}` : ''}` : s.interests.length ? `Basierend auf deinen Interessen – bewerte Titel für mehr Genauigkeit` : 'Noch allgemein – bewerte ein paar Titel oder trage Interessen ein'}${loading ? ' · lade Online-Titel …' : ''}${filtered ? ` · ${total} Treffer` : ''}</p>
       </div>
       <button class="btn sm ghost" data-action="toggle-profile" aria-expanded="${UI.showProfile}">${UI.showProfile ? 'Erklärung ausblenden' : 'So entstehen die Vorschläge'}</button>
     </div>
     ${UI.showProfile ? profilePanelHTML(profile) : ''}
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Typ filtern">${[['all', 'Alle'], ['movie', 'Filme'], ['tv', 'Serien']].map(([v, l]) => `<button class="${UI.recType === v ? 'on' : ''}" data-action="rec-type" data-value="${v}">${l}</button>`).join('')}</div>
+      <select class="input" data-change="rec-genre" aria-label="Genre filtern">
+        <option value="">Alle Genres</option>
+        ${PICKABLE_GENRES.map(g => `<option ${UI.recGenre === g ? 'selected' : ''}>${g}</option>`).join('')}
+      </select>
+      ${filtered ? '<button class="btn sm ghost" data-action="rec-reset">Filter zurücksetzen</button>' : ''}
+    </div>
     ${recs.length
       ? `<div class="grid">${recs.map(r => cardHTML(r.title, { rec: r, quick: true })).join('')}</div>`
-      : emptyHTML('🎬', 'Alles gesehen!', 'Du hast jeden Titel im Katalog bewertet oder eingetragen. Füge eigene Titel hinzu oder verbinde TMDB für Nachschub.', '<a class="btn" href="#katalog">Zum Katalog</a>')}
+      : filtered
+        ? emptyHTML('🔎', 'Keine passenden Empfehlungen', 'Für diese Filter-Kombination gibt es gerade keine ungesehenen Titel.', '<button class="btn" data-action="rec-reset">Filter zurücksetzen</button>')
+        : emptyHTML('🎬', 'Alles gesehen!', 'Du hast jeden Titel im Katalog bewertet oder eingetragen. Füge eigene Titel hinzu oder verbinde TMDB für Nachschub.', '<a class="btn" href="#katalog">Zum Katalog</a>')}
   </section>`;
 }
 
@@ -1696,34 +1855,55 @@ function renderDiscover() {
   return head + (mode === 'free' ? freeSourceNotice() : '') + tabs + `<div style="margin-top:16px">${body}</div>` + sourceAttribution();
 }
 
+const LIST_FILTERS = {
+  all: { label: 'Alle', pred: e => !isRejected(e) },
+  paused: { label: 'Pausiert', pred: e => e.status === 'paused' },
+  seen: { label: 'Gesehen', pred: e => e.status === 'seen' },
+  watchlist: { label: 'Merkliste', pred: e => e.status === 'watchlist' },
+  rejected: { label: 'Abgelehnt', pred: isRejected },
+};
+
 function renderList() {
   const all = entriesWith(() => true);
-  const filters = {
-    all: { label: 'Alle', pred: e => !isRejected(e) },
-    paused: { label: 'Pausiert', pred: e => e.status === 'paused' },
-    seen: { label: 'Gesehen', pred: e => e.status === 'seen' },
-    watchlist: { label: 'Merkliste', pred: e => e.status === 'watchlist' },
-    rejected: { label: 'Abgelehnt', pred: isRejected },
-  };
-  const f = filters[UI.listFilter] || filters.all;
-  let rows = all.filter(x => f.pred(x.e));
-  if (UI.listSort === 'title') rows.sort((a, b) => a.t.title.localeCompare(b.t.title, 'de'));
-  if (UI.listSort === 'rating') rows.sort((a, b) => (b.e.rating || 0) - (a.e.rating || 0) || (b.e.vote === 'up') - (a.e.vote === 'up'));
-  if (UI.listSort === 'year') rows.sort((a, b) => (b.t.year || 0) - (a.t.year || 0));
-
-  return `<div class="page-head"><div><h1>Meine Liste</h1><p>Status, Fortschritt und Bewertungen – alles an einem Ort.</p></div>
+  return `<div class="page-head"><div><h1>Meine Liste</h1><p>Status, Fortschritt, Notizen und Bewertungen – alles an einem Ort.</p></div>
       <a class="btn" href="#katalog">${icon('plus')} Titel hinzufügen</a></div>
     <div class="toolbar">
-      <div class="tabs-scroll"><div class="seg">${Object.entries(filters).map(([k, d]) =>
+      <div class="tabs-scroll"><div class="seg">${Object.entries(LIST_FILTERS).map(([k, d]) =>
         `<button class="${k === UI.listFilter ? 'on' : ''}" data-action="list-filter" data-value="${k}">${d.label} <span class="count">${all.filter(x => d.pred(x.e)).length}</span></button>`).join('')}</div></div>
+      <div class="search">${icon('search')}<input id="list-q" class="input" type="search" placeholder="In meiner Liste suchen …" value="${esc(UI.listQuery)}" autocomplete="off" aria-label="Liste durchsuchen"></div>
       <select class="input" data-change="list-sort" aria-label="Sortierung" style="width:auto">
         ${[['updated', 'Zuletzt geändert'], ['title', 'Titel A–Z'], ['rating', 'Bewertung'], ['year', 'Erscheinungsjahr']].map(([v, l]) => `<option value="${v}" ${UI.listSort === v ? 'selected' : ''}>${l}</option>`).join('')}
       </select>
     </div>
-    ${rows.length ? `<div class="list">${rows.map(listRowHTML).join('')}</div>`
-      : emptyHTML(UI.listFilter === 'rejected' ? '🙅' : '📼', UI.listFilter === 'rejected' ? 'Nichts abgelehnt' : 'Hier ist noch nichts',
-        UI.listFilter === 'rejected' ? 'Titel, die du mit 👎 oder „Nicht interessiert“ markierst, landen hier.' : 'Öffne einen Titel und setze einen Status, um ihn hier zu sehen.',
-        '<a class="btn primary" href="#katalog">Katalog durchsuchen</a>')}`;
+    <div id="list-results">${listResultsHTML(all)}</div>`;
+}
+
+function listResultsHTML(all = entriesWith(() => true)) {
+  const f = LIST_FILTERS[UI.listFilter] || LIST_FILTERS.all;
+  const q = norm(UI.listQuery);
+  let rows = all.filter(x => f.pred(x.e));
+  if (q) {
+    rows = rows.filter(({ t, e }) => {
+      const hay = norm([t.title, t.originalTitle, t.franchise, (t.genres || []).join(' '), t.year, e.note].join(' '));
+      return q.split(' ').every(w => hay.includes(w));
+    });
+  }
+  if (UI.listSort === 'title') rows.sort((a, b) => a.t.title.localeCompare(b.t.title, 'de'));
+  if (UI.listSort === 'rating') rows.sort((a, b) => (b.e.rating || 0) - (a.e.rating || 0) || (b.e.vote === 'up') - (a.e.vote === 'up'));
+  if (UI.listSort === 'year') rows.sort((a, b) => (b.t.year || 0) - (a.t.year || 0));
+
+  if (!rows.length) {
+    if (q) return emptyHTML('🔎', 'Kein Treffer in deiner Liste', `Für „${esc(UI.listQuery.trim())}“ wurde nichts gefunden.`);
+    return emptyHTML(UI.listFilter === 'rejected' ? '🙅' : '📼', UI.listFilter === 'rejected' ? 'Nichts abgelehnt' : 'Hier ist noch nichts',
+      UI.listFilter === 'rejected' ? 'Titel, die du mit 👎 oder „Nicht interessiert“ markierst, landen hier.' : 'Öffne einen Titel und setze einen Status, um ihn hier zu sehen.',
+      '<a class="btn primary" href="#katalog">Katalog durchsuchen</a>');
+  }
+  return `${q ? `<div class="result-meta">${rows.length} Treffer in deiner Liste</div>` : ''}<div class="list">${rows.map(listRowHTML).join('')}</div>`;
+}
+
+function updateListResults() {
+  const box = $('#list-results');
+  if (box && UI.view === 'liste') box.innerHTML = listResultsHTML();
 }
 
 function listRowHTML({ t, e }) {
@@ -1734,6 +1914,7 @@ function listRowHTML({ t, e }) {
     <div class="linfo">
       <div class="ltitle" data-action="open" data-id="${id}">${esc(t.title)}</div>
       <div class="meta">${typeLabel(t)} · ${t.year || '—'}${t.genres.length ? ' · ' + esc(t.genres.slice(0, 3).join(', ')) : ''}${SOURCE_LABEL[t.source] ? ' · ' + SOURCE_LABEL[t.source] : ''}</div>
+      ${e.note ? `<div class="lrow-note" title="${esc(e.note)}">„${esc(e.note)}“</div>` : ''}
       <div class="lcontrols">
         ${rejected ? `<span class="chip">${e.dismissed ? 'Nicht interessiert' : '👎 Gefällt mir nicht'}</span>
           <button class="btn sm" data-action="restore" data-id="${id}">Wieder vorschlagen</button>` : `
@@ -1934,9 +2115,11 @@ function renderAccount() {
 function openDetail(id) {
   const t = resolveLocal(getTitle(id));
   if (!t) return;
-  UI.modal = { id: t.id, providers: { state: 'idle', data: null } };
+  if (!UI.modal) UI.lastFocus = document.activeElement;
+  UI.modal = { id: t.id, posterUrl: posterURL(t, 'w500'), providers: { state: 'idle', data: null } };
   document.body.classList.add('modal-open');
-  renderModal();
+  renderModal(true);
+  $('#modal-root .modal-close')?.focus();
   loadDetailExtras(t);
 }
 
@@ -1972,6 +2155,8 @@ function closeModal() {
   UI.modal = null;
   $('#modal-root').innerHTML = '';
   document.body.classList.remove('modal-open');
+  if (UI.lastFocus && document.contains(UI.lastFocus)) UI.lastFocus.focus();
+  UI.lastFocus = null;
 }
 
 function providersHTML() {
@@ -2009,73 +2194,179 @@ function tvmazeOfferHTML(show) {
     <p class="attrib">Originalsender bzw. Streamingdienst laut <a href="${esc(safeUrl(show.url) || 'https://www.tvmaze.com')}" target="_blank" rel="noopener">TVmaze</a> (CC BY-SA). In Deutschland kann der Anbieter abweichen.</p>`;
 }
 
-function renderModal() {
-  const root = $('#modal-root');
-  if (!UI.modal) { root.innerHTML = ''; return; }
-  const t = getTitle(UI.modal.id);
-  if (!t) { closeModal(); return; }
+function detailBannerHTML(t) {
+  const url = posterURL(t, 'w500');
+  const hue = hashHue(t.title);
+  const bg = `background:linear-gradient(135deg,hsl(${hue} 48% 24%),hsl(${(hue + 50) % 360} 50% 11%))`;
+  return `<div class="detail-banner" style="${bg}">${url ? `<img src="${esc(url)}" alt="" onerror="this.remove()">` : ''}</div>`;
+}
+
+function detailInfoHTML(t) {
   const e = getEntry(t.id);
   const id = esc(t.id);
   const r = scoreTitle(t, buildProfile());
   const count = e && t.episodes?.[e.season];
-  const scrollTop = root.querySelector('.modal')?.scrollTop || 0;
+  const trailerHref = t.trailerKey ? `https://www.youtube.com/watch?v=${encodeURIComponent(t.trailerKey)}` : trailerSearchURL(t);
+  const similar = similarTitles(t, 4);
+  const matchLabel = r.score >= 3.5 ? ['Starke Passung', ''] : r.score >= 1.2 ? ['Passt gut', 'mid'] : ['Neutral', 'low'];
 
+  return `<div class="kicker">${typeLabel(t)} · ${t.year || 'Jahr unbekannt'}${t.type === 'tv' && t.seasons ? ` · ${t.seasons} Staffel${t.seasons > 1 ? 'n' : ''}` : ''}${t.type === 'movie' && t.runtime ? ` · ${t.runtime} Min.` : ''}${t.releaseDate && t.releaseDate > localDay() ? ` · ab ${formatLocalDate(t.releaseDate)}` : ''}</div>
+    <h2>${esc(t.title)}</h2>
+    ${t.originalTitle && norm(t.originalTitle) !== norm(t.title) ? `<div class="meta">Originaltitel: ${esc(t.originalTitle)}</div>` : ''}
+    <div class="chips">
+      ${(t.genres || []).map(g => `<span class="chip">${esc(g)}</span>`).join('')}
+      ${t.franchise ? `<span class="chip accent">Reihe: ${esc(t.franchise)}</span>` : ''}
+      ${t.tmdbRating ? `<span class="chip gold">★ ${fmt1(t.tmdbRating)} ${esc(t.ratingSource || 'TMDB')}</span>` : ''}
+      ${t.network ? `<span class="chip">📺 ${esc(t.network)}</span>` : ''}
+    </div>
+    <p class="overview">${esc(t.overview || 'Keine Beschreibung vorhanden.')}</p>
+
+    <div class="block">
+      <h4>${e?.status ? 'Status' : 'Zu meiner Liste hinzufügen'}</h4>
+      <div class="inline">
+        <div class="seg">${Object.entries(STATUS).map(([k, l]) => `<button class="${e?.status === k ? 'on' : ''}" data-action="set-status" data-id="${id}" data-value="${k}" aria-pressed="${e?.status === k}">${STATUS_ICON[k]} ${l}</button>`).join('')}</div>
+        <a class="btn sm" href="${esc(trailerHref)}" target="_blank" rel="noopener">${icon('play')} ${t.trailerKey ? 'Trailer ansehen' : 'Trailer suchen'}</a>
+      </div>
+    </div>
+
+    ${t.type === 'tv' && e?.status && e.status !== 'watchlist' ? `<div class="block">
+      <h4>Fortschritt</h4>
+      <div class="inline">
+        <div class="stepper"><button data-action="season-step" data-id="${id}" data-value="-1" aria-label="Staffel zurück">−</button><span>Staffel ${e.season}${t.seasons ? ` / ${t.seasons}` : ''}</span><button data-action="season-step" data-id="${id}" data-value="1" aria-label="Staffel vor">+</button></div>
+        <div class="stepper"><button data-action="ep-step" data-id="${id}" data-value="-1" aria-label="Folge zurück">−</button><span>Folge ${e.episode}${count ? ` / ${count}` : ''}</span><button data-action="ep-step" data-id="${id}" data-value="1" aria-label="Folge vor">+</button></div>
+      </div>
+    </div>` : ''}
+
+    <div class="block two">
+      <div><h4>Meine Bewertung</h4>${starsHTML(t.id, e?.rating)}</div>
+      <div><h4>Gefällt mir?</h4>${thumbsHTML(t.id, e?.vote)}</div>
+    </div>
+
+    <div class="block">
+      <h4>Persönliche Notiz</h4>
+      <div class="note-box">
+        <textarea class="input" id="detail-note" data-id="${id}" maxlength="400" placeholder="z. B. Empfehlung von …, Lieblingsszene, Staffel-Tipp …" aria-label="Persönliche Notiz">${esc(e?.note || '')}</textarea>
+        <div class="note-meta"><span id="note-status">${e?.note ? 'Gespeichert' : 'Wird automatisch gespeichert'}</span><span>${(e?.note || '').length} / 400</span></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h4>${e ? 'Passung zu deinem Geschmack' : 'Warum dieser Titel?'}</h4>
+      ${e ? '<p class="muted small" style="margin-bottom:6px">Steht in deiner Liste und wird daher nicht mehr vorgeschlagen.</p>' : ''}
+      ${r.parts.length ? `<div class="match-row"><span class="match-badge ${matchLabel[1]}">${matchLabel[0]}</span><span class="muted small">Gesamtwertung ${signed(r.score)}</span></div>
+        <table class="breakdown">${r.parts.map(p => `<tr><td>${esc(p.label)}</td><td class="v ${p.value >= 0 ? 'pos' : 'neg'}">${signed(p.value)}</td></tr>`).join('')}
+        <tr class="total"><td>Gesamt</td><td class="v">${signed(r.score)}</td></tr></table>`
+        : '<p class="muted small">Noch keine Übereinstimmung – bewerte mehr Titel oder trage Interessen ein.</p>'}
+    </div>
+
+    <div class="block"><h4>Wo ansehen?</h4>${providersHTML()}</div>
+
+    ${similar.length ? `<div class="block">
+      <h4>Ähnliche Titel</h4>
+      <div class="similar-grid">${similar.map(s => `<button class="sim-card" data-action="open" data-id="${esc(s.id)}">
+        <div class="sim-poster">${posterHTML(s, 'w185')}</div>
+        <div class="sim-body"><b>${esc(s.title)}</b><span>${typeLabel(s)} · ${s.year || '—'}</span></div>
+      </button>`).join('')}</div>
+    </div>` : ''}
+
+    <div class="actions">
+      ${!e ? `<button class="btn" data-action="dismiss" data-id="${id}">👎 Nicht interessiert</button>` : `<button class="btn ghost" data-action="remove" data-id="${id}">${icon('x')} Aus Liste entfernen</button>`}
+      ${t.source === 'custom' ? `<button class="btn ghost" data-action="edit-title" data-id="${id}">${icon('edit')} Bearbeiten</button>
+      <button class="btn danger" data-action="delete-title" data-id="${id}">${icon('trash')} Titel löschen</button>` : ''}
+    </div>`;
+}
+
+function renderModal(full = false) {
+  const root = $('#modal-root');
+  if (!UI.modal) { root.innerHTML = ''; return; }
+  const t = getTitle(UI.modal.id);
+  if (!t) { closeModal(); return; }
+  const currentPoster = posterURL(t, 'w500');
+  const existingInfo = !full && root.querySelector(`#detail-info[data-modal-id="${CSS.escape(t.id)}"]`);
+
+  // Teil-Update verhindert Bild-Flackern und Fokusverlust im geöffneten Modal
+  if (existingInfo) {
+    if (UI.modal.posterUrl !== currentPoster) {
+      UI.modal.posterUrl = currentPoster;
+      const posterBox = root.querySelector('.detail-poster');
+      const bannerBox = root.querySelector('.detail-banner');
+      if (posterBox) posterBox.innerHTML = posterHTML(t, 'w500');
+      if (bannerBox) bannerBox.outerHTML = detailBannerHTML(t);
+    }
+    const noteEl = $('#detail-note');
+    const noteFocused = noteEl && document.activeElement === noteEl;
+    if (!noteFocused) existingInfo.innerHTML = detailInfoHTML(t);
+    return;
+  }
+
+  UI.modal.posterUrl = currentPoster;
   root.innerHTML = `<div class="backdrop" data-backdrop>
     <div class="modal" role="dialog" aria-modal="true" aria-label="${esc(t.title)}">
       <button class="btn icon ghost modal-close" data-action="close-modal" aria-label="Schließen">${icon('x')}</button>
+      ${detailBannerHTML(t)}
       <div class="detail">
         <div class="detail-poster">${posterHTML(t, 'w500')}</div>
-        <div class="detail-info">
-          <div class="kicker">${typeLabel(t)} · ${t.year || 'Jahr unbekannt'}${t.type === 'tv' && t.seasons ? ` · ${t.seasons} Staffel${t.seasons > 1 ? 'n' : ''}` : ''}${t.releaseDate && t.releaseDate > new Date().toISOString().slice(0, 10) ? ` · ab ${new Date(t.releaseDate).toLocaleDateString('de-DE')}` : ''}</div>
-          <h2>${esc(t.title)}</h2>
-          ${t.originalTitle && norm(t.originalTitle) !== norm(t.title) ? `<div class="meta">Originaltitel: ${esc(t.originalTitle)}</div>` : ''}
-          <div class="chips">
-            ${(t.genres || []).map(g => `<span class="chip">${esc(g)}</span>`).join('')}
-            ${t.franchise ? `<span class="chip accent">Reihe: ${esc(t.franchise)}</span>` : ''}
-            ${t.tmdbRating ? `<span class="chip gold">★ ${fmt1(t.tmdbRating)} ${esc(t.ratingSource || 'TMDB')}</span>` : ''}
-            ${t.network ? `<span class="chip">📺 ${esc(t.network)}</span>` : ''}
+        <div class="detail-info" id="detail-info" data-modal-id="${esc(t.id)}">${detailInfoHTML(t)}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- Zufallsauswahl („Was schauen wir heute?“) ---------- */
+
+function pickFromSource(source, excludeId = null) {
+  let pool;
+  if (source === 'watchlist') {
+    pool = entriesWith(e => e.status === 'watchlist').map(x => ({ title: x.t, reasons: ['auf deiner Merkliste'] }));
+  } else {
+    pool = recommend(16, { type: UI.recType, genre: UI.recGenre }).recs;
+  }
+  if (!pool.length) return null;
+  const filtered = pool.length > 1 && excludeId ? pool.filter(x => x.title.id !== excludeId) : pool;
+  const list = filtered.length ? filtered : pool;
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+function openPicker(source = 'recs', excludeId = null) {
+  const picked = pickFromSource(source, excludeId);
+  UI.picker = { source, picked };
+  UI.dialogClose = null;
+  renderPicker();
+}
+
+function renderPicker() {
+  if (!UI.picker) return;
+  const { source, picked } = UI.picker;
+  const t = picked?.title;
+  const wlCount = entriesWith(e => e.status === 'watchlist').length;
+  $('#dialog-root').innerHTML = `<div class="backdrop" data-dialog-backdrop>
+    <div class="modal medium" role="dialog" aria-modal="true" aria-label="Was schauen wir heute?">
+      <button class="btn icon ghost modal-close" data-action="dialog-result" data-value="0" aria-label="Schließen">${icon('x')}</button>
+      <div class="pad">
+        <h3>Was schauen wir heute?</h3>
+        <p class="small">Ein zufälliger Favorit aus deinen Top-Vorschlägen oder deiner Merkliste.</p>
+        <div class="seg" style="margin-top:12px">
+          <button class="${source === 'recs' ? 'on' : ''}" data-action="picker-source" data-value="recs">Top-Empfehlungen</button>
+          <button class="${source === 'watchlist' ? 'on' : ''}" data-action="picker-source" data-value="watchlist">Merkliste <span class="count">${wlCount}</span></button>
+        </div>
+        ${t ? `<div class="picker-card">
+          <div class="picker-poster" data-action="picker-open" data-id="${esc(t.id)}">${posterHTML(t, 'w342')}</div>
+          <div class="picker-info">
+            <div class="kicker">${typeLabel(t)} · ${t.year || '—'}${t.tmdbRating ? ` · ★ ${fmt1(t.tmdbRating)}` : ''}</div>
+            <h3>${esc(t.title)}</h3>
+            <div class="meta">${esc((t.genres || []).slice(0, 3).join(', '))}</div>
+            ${t.overview ? `<p class="small muted" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(t.overview)}</p>` : ''}
+            ${picked.reasons?.length ? `<div class="reasons">${picked.reasons.map(r => `<span class="reason">${esc(r)}</span>`).join('')}</div>` : ''}
           </div>
-          <p class="overview">${esc(t.overview || 'Keine Beschreibung vorhanden.')}</p>
-
-          <div class="block">
-            <h4>${e?.status ? 'Status' : 'Zu meiner Liste hinzufügen'}</h4>
-            <div class="seg">${Object.entries(STATUS).map(([k, l]) => `<button class="${e?.status === k ? 'on' : ''}" data-action="set-status" data-id="${id}" data-value="${k}" aria-pressed="${e?.status === k}">${STATUS_ICON[k]} ${l}</button>`).join('')}</div>
-          </div>
-
-          ${t.type === 'tv' && e?.status && e.status !== 'watchlist' ? `<div class="block">
-            <h4>Fortschritt</h4>
-            <div class="inline">
-              <div class="stepper"><button data-action="season-step" data-id="${id}" data-value="-1" aria-label="Staffel zurück">−</button><span>Staffel ${e.season}${t.seasons ? ` / ${t.seasons}` : ''}</span><button data-action="season-step" data-id="${id}" data-value="1" aria-label="Staffel vor">+</button></div>
-              <div class="stepper"><button data-action="ep-step" data-id="${id}" data-value="-1" aria-label="Folge zurück">−</button><span>Folge ${e.episode}${count ? ` / ${count}` : ''}</span><button data-action="ep-step" data-id="${id}" data-value="1" aria-label="Folge vor">+</button></div>
-            </div>
-          </div>` : ''}
-
-          <div class="block two">
-            <div><h4>Meine Bewertung</h4>${starsHTML(t.id, e?.rating)}</div>
-            <div><h4>Gefällt mir?</h4>${thumbsHTML(t.id, e?.vote)}</div>
-          </div>
-
-          <div class="block">
-            <h4>${e ? 'Passung zu deinem Geschmack' : 'Warum dieser Titel?'}</h4>
-            ${e ? '<p class="muted small" style="margin-bottom:6px">Steht in deiner Liste und wird daher nicht mehr vorgeschlagen.</p>' : ''}
-            ${r.parts.length ? `<table class="breakdown">${r.parts.map(p => `<tr><td>${esc(p.label)}</td><td class="v ${p.value >= 0 ? 'pos' : 'neg'}">${signed(p.value)}</td></tr>`).join('')}
-              <tr class="total"><td>Gesamt</td><td class="v">${signed(r.score)}</td></tr></table>`
-              : '<p class="muted small">Noch keine Übereinstimmung – bewerte mehr Titel oder trage Interessen ein.</p>'}
-          </div>
-
-          <div class="block"><h4>Wo ansehen?</h4>${providersHTML()}</div>
-
-          <div class="actions">
-            ${!e ? `<button class="btn" data-action="dismiss" data-id="${id}">👎 Nicht interessiert</button>` : `<button class="btn ghost" data-action="remove" data-id="${id}">${icon('x')} Aus Liste entfernen</button>`}
-            ${t.source === 'custom' ? `<button class="btn ghost" data-action="edit-title" data-id="${id}">${icon('edit')} Bearbeiten</button>
-            <button class="btn danger" data-action="delete-title" data-id="${id}">${icon('trash')} Titel löschen</button>` : ''}
-          </div>
+        </div>` : `<div class="empty" style="margin:16px 0;padding:24px"><p>${source === 'watchlist' ? 'Deine Merkliste ist noch leer.' : 'Keine passenden Vorschläge gefunden.'}</p></div>`}
+        <div class="actions">
+          <button class="btn ghost" data-action="dialog-result" data-value="0">Schließen</button>
+          ${t ? `<button class="btn" data-action="picker-reroll">${icon('shuffle')} Nächster Vorschlag</button>
+          <button class="btn primary" data-action="picker-open" data-id="${esc(t.id)}">Details öffnen</button>` : ''}
         </div>
       </div>
     </div>
   </div>`;
-  const m = root.querySelector('.modal');
-  if (m) m.scrollTop = scrollTop;
 }
 
 /* ---------- Dialoge ---------- */
@@ -2083,6 +2374,7 @@ function renderModal() {
 function closeDialog(result = false) {
   const fn = UI.dialogClose;
   UI.dialogClose = null;
+  UI.picker = null;
   $('#dialog-root').innerHTML = '';
   if (fn) fn(result);
 }
@@ -2176,10 +2468,22 @@ function stepEpisode(t, e, delta) {
 
 const ACTIONS = {
   goto: el => { location.hash = '#' + el.dataset.value; },
+  'goto-list': el => {
+    const v = el.dataset.value;
+    if (v === 'rated') { UI.listFilter = 'all'; UI.listSort = 'rating'; }
+    else { UI.listFilter = LIST_FILTERS[v] ? v : 'all'; }
+    if (location.hash === '#liste') App.render();
+    else location.hash = '#liste';
+  },
   open: el => openDetail(el.dataset.id),
   'close-modal': () => closeModal(),
   'dialog-result': el => closeDialog(el.dataset.value === '1'),
 
+  'quick-seen': el => {
+    const t = titleFrom(el); if (!t) return;
+    const local = setEntry(t, { status: 'seen' });
+    toast(`„${t.title}“ als gesehen markiert.`, { type: 'ok', action: { label: 'Rückgängig', fn: () => restoreEntry(local, null) } });
+  },
   'quick-watchlist': el => {
     const t = titleFrom(el); if (!t) return;
     const local = setEntry(t, { status: 'watchlist' });
@@ -2193,6 +2497,20 @@ const ACTIONS = {
     if (UI.modal) closeModal();
     toast(`„${t.title}“ wird nicht mehr vorgeschlagen.`, { action: { label: 'Rückgängig', fn: () => restoreEntry(local, prev) } });
   },
+  'onboard-vote': el => {
+    const t = titleFrom(el); if (!t) return;
+    const v = el.dataset.value;
+    setEntry(t, v === 'up' ? { vote: 'up', status: 'seen' } : { vote: 'down' });
+  },
+  'onboard-skip': el => { UI.onboardSkipped.add(el.dataset.id); App.render(); },
+  'onboard-hide': () => { UI.onboardHidden = true; App.render(); },
+  'rec-type': el => { UI.recType = el.dataset.value; App.render(); },
+  'rec-reset': () => { UI.recType = 'all'; UI.recGenre = ''; App.render(); },
+  'open-picker': () => openPicker('recs'),
+  'picker-source': el => openPicker(el.dataset.value),
+  'picker-reroll': () => openPicker(UI.picker?.source || 'recs', UI.picker?.picked?.title?.id),
+  'picker-open': el => { const id = el.dataset.id; closeDialog(false); openDetail(id); },
+
   'set-status': el => {
     const t = titleFrom(el); if (!t) return;
     const e = getEntry(resolveLocal(t).id);
@@ -2312,15 +2630,31 @@ const ACTIONS = {
 };
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+const saveNote = debounce((id, value) => {
+  const t = getTitle(id);
+  if (!t) return;
+  setEntry(t, { note: value }, { silent: true });
+  const st = $('#note-status');
+  if (st) st.textContent = value.trim() ? 'Gespeichert' : 'Notiz gelöscht';
+  if (UI.view === 'liste') updateListResults();
+}, 350);
+
 const CHANGES = {
   status: el => { const t = titleFrom(el); if (t) setEntry(t, { status: el.value || null }); },
   season: el => {
     const t = titleFrom(el); if (!t) return;
     let v = Math.max(1, parseInt(el.value, 10) || 1);
     if (t.seasons) v = Math.min(v, t.seasons);
-    setEntry(t, { season: v });
+    el.value = v;
+    setEntry(t, { season: v }, { silent: true });
   },
-  episode: el => { const t = titleFrom(el); if (t) setEntry(t, { episode: Math.max(1, parseInt(el.value, 10) || 1) }); },
+  episode: el => {
+    const t = titleFrom(el); if (!t) return;
+    const v = Math.max(1, parseInt(el.value, 10) || 1);
+    el.value = v;
+    setEntry(t, { episode: v }, { silent: true });
+  },
+  'rec-genre': el => { UI.recGenre = el.value; App.render(); },
   'list-sort': el => { UI.listSort = el.value; App.render(); },
   'cat-genre': el => { UI.catalogGenre = el.value; updateCatalogResults(); },
   'free-sources': el => {
@@ -2461,6 +2795,7 @@ const App = {
       return;
     }
     if (UI.view === 'katalog') updateCatalogResults();
+    if (UI.view === 'liste') updateListResults();
     if (UI.modal) renderModal();
   },
   route() {
@@ -2503,12 +2838,30 @@ function bindEvents() {
       UI.catalogQuery = ev.target.value;
       updateCatalogResults();
       runSearch();
+    } else if (ev.target.id === 'list-q') {
+      UI.listQuery = ev.target.value;
+      updateListResults();
+    } else if (ev.target.id === 'detail-note') {
+      const box = ev.target.closest('.note-box');
+      const countEl = box?.querySelector('.note-meta span:last-child');
+      const stEl = $('#note-status');
+      if (countEl) countEl.textContent = `${ev.target.value.length} / 400`;
+      if (stEl) stEl.textContent = 'Speichert …';
+      saveNote(ev.target.dataset.id, ev.target.value);
     }
   });
   document.addEventListener('keydown', ev => {
     if (ev.key === 'Escape') {
       if ($('#dialog-root').innerHTML) closeDialog(false);
       else if (UI.modal) closeModal();
+    }
+    if (ev.key === '/' && !ev.ctrlKey && !ev.metaKey && !ev.altKey
+      && !$('#dialog-root').innerHTML && !UI.modal
+      && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) {
+      ev.preventDefault();
+      if (UI.view === 'liste') $('#list-q')?.focus();
+      else if (UI.view === 'katalog') $('#cat-q')?.focus();
+      else { location.hash = '#katalog'; setTimeout(() => $('#cat-q')?.focus(), 0); }
     }
     if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('.card[data-action="open"]')) {
       ev.preventDefault();
